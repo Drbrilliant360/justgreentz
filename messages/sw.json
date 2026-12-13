@@ -156,7 +156,9 @@
     "Gallery": {
       "eyebrow": "Picha",
       "title": "Matukio ya kazi zetu",
-      "follow": "Tufuate {handle}"
+      "follow": "Tufuate {handle}",
+      "postAlt": "Chapisho la Instagram la {handle}",
+      "video": "Video"
     },
     "Partners": {
       "title": "Mitandao na wadau"

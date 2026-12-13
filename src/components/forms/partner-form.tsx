@@ -20,6 +20,7 @@ export function PartnerForm() {
   const t = useTranslations();
   const f = useActionForm({
     formId: "partner",
+    successEvent: "partner_submit_success",
     schema: partnerSchema,
     action: submitPartner,
     defaultValues: {

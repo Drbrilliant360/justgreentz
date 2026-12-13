@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/analytics/analytics";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -91,6 +92,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             prefill={settings?.whatsappPrefillText}
           />
           <JsonLd data={ngoJsonLd(settings)} />
+          <Analytics enabled={process.env.VERCEL === "1"} />
         </NextIntlClientProvider>
       </body>
     </html>

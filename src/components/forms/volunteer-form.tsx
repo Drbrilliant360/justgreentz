@@ -35,6 +35,7 @@ export function VolunteerForm({
   const t = useTranslations();
   const f = useActionForm({
     formId: "volunteer",
+    successEvent: "volunteer_submit_success",
     schema: volunteerSchema,
     action: submitVolunteer,
     defaultValues: {

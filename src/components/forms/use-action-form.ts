@@ -18,6 +18,7 @@ import {
   type UseFormWatch,
 } from "react-hook-form";
 import type { z } from "zod";
+import { trackEvent, type AnalyticsEvent } from "@/lib/analytics/events";
 import type { ActionResult, FormAction } from "@/lib/forms/types";
 
 /**
@@ -30,11 +31,14 @@ export function useActionForm<Input extends FieldValues, Output>({
   schema,
   action,
   defaultValues,
+  successEvent,
 }: {
   formId: string;
   schema: z.ZodType<Output, Input>;
   action: FormAction;
   defaultValues: Record<string, unknown>;
+  /** Analytics event sent once when the submission succeeds (SPEC §19). */
+  successEvent: AnalyticsEvent;
 }) {
   const t = useTranslations("Forms");
   const tCommon = useTranslations("Common");
@@ -62,7 +66,9 @@ export function useActionForm<Input extends FieldValues, Output>({
   useEffect(() => {
     if (!state) return;
     (state.ok ? successRef : summaryRef).current?.focus();
-  }, [state]);
+    // A repeat sign-up is not a new conversion.
+    if (state.ok && state.notice !== "duplicate") trackEvent(successEvent);
+  }, [state, successEvent]);
 
   const translate = (code: string) => {
     const [key = "invalid", count] = code.split(":");

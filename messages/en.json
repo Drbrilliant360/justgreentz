@@ -156,7 +156,9 @@
     "Gallery": {
       "eyebrow": "Gallery",
       "title": "Moments from our work",
-      "follow": "Follow {handle}"
+      "follow": "Follow {handle}",
+      "postAlt": "Instagram post by {handle}",
+      "video": "Video"
     },
     "Partners": {
       "title": "Networks & partners"

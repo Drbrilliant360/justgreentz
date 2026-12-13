@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionCard, PartnerLogo } from "@/components/cards/cards";
 import { Section, SectionHeading } from "@/components/layout/section";
 import { CmsImage } from "@/components/media/cms-image";
+import { InstagramGrid } from "@/components/media/instagram-grid";
 import { NextEventCard } from "@/components/events/next-event-card";
 import { BlueCommunityBand } from "@/components/sections/blue-community-band";
 import { FounderQuote } from "@/components/sections/founder-quote";
@@ -23,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/locale";
 import { getHomePage } from "@/lib/content";
+import { getInstagramMedia } from "@/lib/instagram/fetch-media";
 import { joinCleanupHref } from "@/lib/constants/navigation";
 import { site } from "@/lib/constants/site";
 import { urlFor } from "@/lib/sanity/image";
@@ -47,7 +49,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
-  const [t, data] = await Promise.all([getTranslations(), getHomePage(locale)]);
+  const [t, data, instagram] = await Promise.all([
+    getTranslations(),
+    getHomePage(locale),
+    getInstagramMedia(),
+  ]);
 
   const home = data?.home;
   const hero = home?.hero;
@@ -190,26 +196,38 @@ export default async function HomePage({ params }: Props) {
         </Section>
       )}
 
-      {gallery.length > 0 && (
+      {/* S9 — live Instagram posts; the CMS gallery is the fallback (SPEC §13). */}
+      {(instagram.length > 0 || gallery.length > 0) && (
         <Section tone="sand-alt">
           <SectionHeading
             tone="sand-alt"
             eyebrow={t("Home.Gallery.eyebrow")}
             title={t("Home.Gallery.title")}
           />
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-            {gallery.map((item) => (
-              <li key={item._id}>
-                <CmsImage
-                  image={item.image}
-                  placeholderLabel={item.caption ?? ""}
-                  ratio="1/1"
-                  sizes="(min-width: 768px) 33vw, 50vw"
-                  className="rounded-md"
-                />
-              </li>
-            ))}
-          </ul>
+          {instagram.length > 0 ? (
+            <InstagramGrid
+              posts={instagram}
+              fallbackAlt={t("Home.Gallery.postAlt", {
+                handle: site.instagramHandle,
+              })}
+              videoLabel={t("Home.Gallery.video")}
+              externalLabel={t("Common.externalLink")}
+            />
+          ) : (
+            <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+              {gallery.map((item) => (
+                <li key={item._id}>
+                  <CmsImage
+                    image={item.image}
+                    placeholderLabel={item.caption ?? ""}
+                    ratio="1/1"
+                    sizes="(min-width: 768px) 33vw, 50vw"
+                    className="rounded-md"
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
           <Button asChild variant="outline" className="mt-8">
             <a
               href={site.instagramUrl}
