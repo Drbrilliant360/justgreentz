@@ -20,8 +20,9 @@ test("Home falls back to the gallery section without an Instagram token", async 
   });
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
+  // Scoped to #main: the footer carries its own Instagram link.
   await expect(
-    page.getByRole("link", { name: /Follow @justgreentz/ }),
+    page.locator("#main").getByRole("link", { name: /Follow @justgreentz/ }),
   ).toBeVisible();
   await expect(page.locator('a[href*="instagram.com/p/"]')).toHaveCount(0);
   expect(errors).toEqual([]);
