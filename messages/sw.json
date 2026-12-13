@@ -160,10 +160,21 @@
     },
     "Partners": {
       "title": "Mitandao na wadau"
+    },
+    "NextEvent": {
+      "eyebrow": "Tukio lijalo",
+      "title": "Ungana nasi kazini.",
+      "register": "Jisajili",
+      "startsIn": "Linaanza baada ya",
+      "days": "{count, plural, one {siku #} other {siku #}}",
+      "hours": "{count, plural, one {saa #} other {saa #}}",
+      "emptyTitle": "Hakuna usafi uliopangwa kwa sasa.",
+      "emptyText": "Kuwa wa kwanza kujua tukio lijalo litakapotangazwa.",
+      "notify": "Pata taarifa",
+      "allEvents": "Tazama matukio yote"
     }
   },
   "Pages": {
-    "comingSoon": "Ukurasa huu unaandaliwa. Tafadhali rudi tena hivi karibuni.",
     "about": {
       "title": "Kuhusu JustGreenTz",
       "lede": "Shirika la mazingira linaloongozwa na vijana na wanawake, lililoanzishwa Tanzania Mei 2025."
@@ -237,13 +248,16 @@
       "chooseOne": "Chagua angalau jibu moja.",
       "consent": "Tafadhali kubali Taarifa ya Faragha ili kuendelea.",
       "guardianRequired": "Wanaojitolea walio chini ya miaka 18 wanahitaji taarifa za mzazi au mlezi.",
-      "invalid": "Tafadhali kagua sehemu hii."
+      "invalid": "Tafadhali kagua sehemu hii.",
+      "groupSize": "Andika namba kuanzia 1 hadi 20.",
+      "guardianConsent": "Walio chini ya miaka 18 wanahitaji ridhaa ya mzazi au mlezi."
     },
     "formErrors": {
       "turnstile": "Hatukuweza kukamilisha ukaguzi wa usalama. Tafadhali jaribu tena.",
       "rateLimited": "Majaribio ni mengi mno. Tafadhali subiri dakika chache kisha ujaribu tena.",
       "unavailable": "Fomu hii haipatikani kwa sasa. Tafadhali wasiliana nasi kupitia Instagram.",
-      "generic": "Hitilafu imetokea upande wetu. Tafadhali jaribu tena."
+      "generic": "Hitilafu imetokea upande wetu. Tafadhali jaribu tena.",
+      "registrationClosed": "Usajili wa tukio hili umefungwa."
     },
     "errorSummary": "{count, plural, one {Tafadhali rekebisha sehemu #} other {Tafadhali rekebisha sehemu #}}",
     "sending": "Inatuma…",
@@ -256,7 +270,79 @@
     "after": "Baada"
   },
   "Events": {
-    "seatsLeft": "{count, plural, =0 {Imejaa — jiunge na orodha ya kusubiri} one {Nafasi # imebaki} other {Nafasi # zimebaki}}"
+    "seatsLeft": "{count, plural, =0 {Imejaa — jiunge na orodha ya kusubiri} one {Nafasi # imebaki} other {Nafasi # zimebaki}}",
+    "tabs": {
+      "label": "Matukio yajayo au yaliyopita",
+      "upcoming": "Yajayo",
+      "past": "Yaliyopita"
+    },
+    "filter": {
+      "label": "Chuja matukio",
+      "type": "Aina",
+      "region": "Mkoa",
+      "allTypes": "Aina zote",
+      "allRegions": "Mikoa yote",
+      "apply": "Chuja"
+    },
+    "types": {
+      "cleanup": "Usafi",
+      "workshop": "Warsha",
+      "school_visit": "Ziara ya shule",
+      "campaign": "Kampeni",
+      "webinar": "Semina ya mtandaoni"
+    },
+    "emptyUpcoming": "Hakuna tukio lililopangwa kwa sasa. Tufuate Instagram ili kupata taarifa za tukio lijalo.",
+    "emptyPast": "Bado hakuna matukio yaliyopita ya kuonyesha.",
+    "detail": {
+      "when": "Tarehe na muda",
+      "where": "Mahali",
+      "meetingPoint": "Mahali pa kukutana",
+      "whatToBring": "Vitu vya kuja navyo",
+      "map": "Ramani",
+      "openOsm": "Tazama kwenye OpenStreetMap",
+      "openGoogle": "Fungua kwenye Google Maps",
+      "organiser": "Una swali kuhusu tukio hili?",
+      "register": "Jisajili",
+      "registerTitle": "Jisajili kwa tukio hili",
+      "full": "Tukio hili limejaa. Jisajili ili kuingia kwenye orodha ya kusubiri.",
+      "closed": "Usajili umefungwa.",
+      "deadline": "Muda wa mwisho wa usajili umepita.",
+      "started": "Tukio hili limeshaanza.",
+      "past": "Tukio hili limeshafanyika.",
+      "deadlineNote": "Jisajili kabla ya {date}",
+      "recap": "Yaliyojiri",
+      "gallery": "Picha",
+      "program": "Sehemu ya programu yetu:",
+      "addToCalendar": "Weka kwenye kalenda",
+      "ics": "Faili la kalenda (.ics)",
+      "google": "Google Calendar",
+      "shareText": "Ungana nami kwenye {title} pamoja na JustGreenTz",
+      "allEvents": "Matukio yote",
+      "about": "Kuhusu tukio hili"
+    },
+    "form": {
+      "fields": {
+        "fullName": "Jina kamili",
+        "phone": "Namba ya simu",
+        "email": "Barua pepe",
+        "groupSize": "Idadi ya watu",
+        "organization": "Taasisi au shule",
+        "ageRange": "Umri",
+        "guardianConsent": "Mzazi au mlezi wangu amekubali nishiriki",
+        "whatsappOptIn": "Nitumie vikumbusho kupitia WhatsApp"
+      },
+      "groupSizeHint": "Ukiwemo wewe. Kuanzia 1 hadi 20.",
+      "emailHint": "Tutakutumia uthibitisho hapa.",
+      "submit": "Jisajili",
+      "success": {
+        "title": "Umesajiliwa!",
+        "text": "Tunatarajia kukuona. Weka tukio kwenye kalenda yako ili usilikose.",
+        "waitlistTitle": "Uko kwenye orodha ya kusubiri.",
+        "waitlistText": "Tukio hili limejaa. Tutawasiliana nawe nafasi ikipatikana.",
+        "duplicate": "Tayari umesajiliwa.",
+        "shareWhatsapp": "Shiriki kupitia WhatsApp"
+      }
+    }
   },
   "About": {
     "story": "Historia yetu",
@@ -552,6 +638,33 @@
       "expires": "Kiungo hiki kinatumika kwa saa 72.",
       "ignore": "Ikiwa hukuomba hili, puuza barua pepe hii na hutaunganishwa.",
       "unsubscribe": "Jiondoe"
+    },
+    "eventConfirmation": {
+      "subject": "Umesajiliwa: {title}",
+      "heading": "Umesajiliwa",
+      "body": "Nafasi yako kwenye {title} imethibitishwa.",
+      "calendar": "Tumeambatisha faili la kalenda ili uweke tukio kwenye simu yako.",
+      "view": "Tazama taarifa za tukio"
+    },
+    "eventWaitlist": {
+      "subject": "Uko kwenye orodha ya kusubiri: {title}",
+      "heading": "Uko kwenye orodha ya kusubiri",
+      "body": "{title} limejaa, kwa hiyo tumekuweka kwenye orodha ya kusubiri. Tutawasiliana nawe nafasi ikipatikana.",
+      "view": "Tazama taarifa za tukio"
+    },
+    "eventNotify": {
+      "subject": "Usajili mpya: {name}",
+      "heading": "Usajili mpya wa tukio",
+      "intro": "Mtu amejisajili kwa tukio kupitia tovuti.",
+      "event": "Tukio",
+      "status": "Hali",
+      "registered": "Amesajiliwa",
+      "waitlisted": "Orodha ya kusubiri"
+    },
+    "eventFields": {
+      "when": "Lini",
+      "where": "Wapi",
+      "people": "Watu"
     }
   }
 }

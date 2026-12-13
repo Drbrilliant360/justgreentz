@@ -39,7 +39,8 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 | 2 — CMS & content model       | Built; not yet run against a real Sanity project            |
 | 3 — Core pages                | Done (placeholder content)                                  |
 | 4 — Forms, database & email   | Built; real Neon, Resend and Turnstile not yet connected    |
-| 5–8                           | Not started                                                 |
+| 5 — Events & registration     | Built; calendar file not yet imported into a real calendar  |
+| 6–8                           | Not started                                                 |
 
 ## Connecting Sanity (one-time)
 

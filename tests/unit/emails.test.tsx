@@ -1,5 +1,10 @@
 import { render } from "@react-email/render";
 import { describe, expect, it } from "vitest";
+import {
+  eventConfirmation,
+  eventNotify,
+  eventWaitlist,
+} from "@/emails/event-emails";
 import { contactNotify } from "@/emails/contact-notify";
 import { contactReceived } from "@/emails/contact-received";
 import { newsletterConfirm } from "@/emails/newsletter-confirm";
@@ -13,6 +18,15 @@ const rows = [
   ["Phone", "+255712345678"],
   ["Email", undefined],
 ] as const;
+
+const eventDetails = {
+  name: "Asha",
+  title: "Beach cleanup",
+  when: "6 Mar 2027, 09:00 EAT",
+  where: "Coco Beach",
+  people: 3,
+  url: "https://example.org/events/beach-cleanup",
+};
 
 describe("email templates", () => {
   it.each(["en", "sw"] as const)(
@@ -30,6 +44,9 @@ describe("email templates", () => {
           unsubscribeUrl:
             "https://example.org/newsletter/unsubscribe?token=def",
         }),
+        eventConfirmation(locale, eventDetails),
+        eventWaitlist(locale, eventDetails),
+        eventNotify(locale, { name: "Asha Juma", rows }),
       ];
       for (const { subject, body } of templates) {
         expect(subject.length).toBeGreaterThan(5);

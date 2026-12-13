@@ -8,6 +8,7 @@ import {
   useCallback,
   useEffect,
   useRef,
+  useSyncExternalStore,
   type FormEvent,
 } from "react";
 import {
@@ -47,6 +48,12 @@ export function useActionForm<Input extends FieldValues, Output>({
     defaultValues: defaultValues as never,
     shouldFocusError: false,
   });
+  // True once React has attached to the form; lets tests (and CSS) know it is interactive.
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
   const successRef = useRef<HTMLElement>(null);
@@ -110,6 +117,7 @@ export function useActionForm<Input extends FieldValues, Output>({
       action: formAction,
       onSubmit,
       noValidate: true,
+      "data-hydrated": hydrated || undefined,
     },
     formError:
       state && !state.ok && !hasClientErrors ? state.formError : undefined,

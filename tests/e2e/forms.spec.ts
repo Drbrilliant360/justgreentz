@@ -33,8 +33,8 @@ test.beforeEach(async ({ page }) => {
 
 async function ready(page: Page, url: string) {
   await page.goto(url);
-  // Wait for hydration so react-hook-form is attached before typing.
-  await page.waitForLoadState("networkidle");
+  // Wait until React has attached to the forms before typing.
+  await page.locator("form[data-hydrated]").first().waitFor();
 }
 
 test.describe("contact form", () => {
