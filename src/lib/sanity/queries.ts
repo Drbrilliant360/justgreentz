@@ -86,6 +86,7 @@ export const siteSettingsQuery = defineQuery(`*[_type == "siteSettings"][0]{
   "mission": coalesce(select($locale == "sw" => mission.sw), mission.en),
   "vision": coalesce(select($locale == "sw" => vision.sw), vision.en),
   values[]{_key, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},
+  objectives[]{_key, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},
   foundedDate,
   registrationNumber,
   email,

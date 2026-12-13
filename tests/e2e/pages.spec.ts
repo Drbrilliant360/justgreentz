@@ -186,3 +186,24 @@ test("no payment or donation wording on any content page", async ({ page }) => {
     ).not.toMatch(/donat|m-pesa|payment|changia|mchango/);
   }
 });
+
+test("About lists the six objectives in order, in both languages", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const section = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "Our objectives" }) });
+  const titles = section.locator("ol > li h3");
+  await expect(titles).toHaveCount(6);
+  await expect(titles.first()).toHaveText("Empower Communities");
+  await expect(titles.last()).toHaveText(
+    "Inspire Environmental Responsibility",
+  );
+
+  await page.goto("/sw/about");
+  await expect(
+    page.getByRole("heading", { name: "Malengo yetu" }),
+  ).toBeVisible();
+  await expect(page.getByText("Kuwezesha Jamii")).toBeVisible();
+});

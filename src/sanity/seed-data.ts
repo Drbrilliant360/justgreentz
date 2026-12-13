@@ -97,6 +97,69 @@ export const seedDocuments: Doc[] = [
     values: withKeys([
       { _type: "value", title: tbc("Value"), text: tbc("Value description") },
     ]),
+    // Supplied by JustGreenTz (English). Kiswahili drafted, awaiting native review.
+    objectives: withKeys([
+      {
+        _type: "objective",
+        title: { en: "Empower Communities", sw: "Kuwezesha Jamii" },
+        text: {
+          en: "Equip youth, women, persons with disabilities, and people from all backgrounds with the skills, knowledge, and resources needed to drive environmental, WASH, climate, and sustainable development initiatives in their communities.",
+          sw: "Kuwapa vijana, wanawake, watu wenye ulemavu na watu wa asili zote ujuzi, maarifa na rasilimali wanazohitaji ili kuongoza mipango ya mazingira, WASH, tabianchi na maendeleo endelevu katika jamii zao.",
+        },
+      },
+      {
+        _type: "objective",
+        title: { en: "Promote Sustainability", sw: "Kukuza Uendelevu" },
+        text: {
+          en: "Protect natural resources, improve access to clean water and sanitation, support renewable energy solutions, reduce waste and environmental degradation, and strengthen climate resilience.",
+          sw: "Kulinda maliasili, kuboresha upatikanaji wa maji safi na usafi wa mazingira, kuunga mkono suluhisho za nishati jadidifu, kupunguza taka na uharibifu wa mazingira, na kuimarisha ustahimilivu dhidi ya mabadiliko ya tabianchi.",
+        },
+      },
+      {
+        _type: "objective",
+        title: {
+          en: "Advocate for Environmental and Social Justice",
+          sw: "Kutetea Haki ya Mazingira na ya Kijamii",
+        },
+        text: {
+          en: "Champion policies and actions that ensure equitable access to a safe, healthy, and sustainable environment, clean water, sanitation, clean energy, and opportunities for all.",
+          sw: "Kupigania sera na hatua zinazohakikisha upatikanaji wa haki wa mazingira salama, yenye afya na endelevu, maji safi, usafi wa mazingira, nishati safi na fursa kwa wote.",
+        },
+      },
+      {
+        _type: "objective",
+        title: {
+          en: "Foster Collaboration and Inclusion",
+          sw: "Kukuza Ushirikiano na Ujumuishi",
+        },
+        text: {
+          en: "Build strong partnerships among communities, organizations, institutions, and stakeholders while ensuring meaningful participation of all people, regardless of gender, age, race, ethnicity, ability, or background.",
+          sw: "Kujenga ushirikiano imara kati ya jamii, mashirika, taasisi na wadau, huku tukihakikisha ushiriki wenye maana wa watu wote bila kujali jinsia, umri, rangi, kabila, uwezo au asili.",
+        },
+      },
+      {
+        _type: "objective",
+        title: {
+          en: "Advance Circular Economy and Creative Innovation",
+          sw: "Kuendeleza Uchumi Mzunguko na Ubunifu",
+        },
+        text: {
+          en: "Promote waste reduction, recycling, upcycling, and waste-to-art initiatives that transform waste into valuable resources, create livelihoods, and encourage environmental stewardship.",
+          sw: "Kuhamasisha upunguzaji wa taka, urejelezaji, uongezaji thamani wa taka na mipango ya kugeuza taka kuwa sanaa, inayobadilisha taka kuwa rasilimali zenye thamani, kuunda ajira na kuhimiza utunzaji wa mazingira.",
+        },
+      },
+      {
+        _type: "objective",
+        title: {
+          en: "Inspire Environmental Responsibility",
+          sw: "Kuhamasisha Uwajibikaji kwa Mazingira",
+        },
+        text: {
+          en: "Raise awareness and encourage individuals, communities, and institutions to adopt sustainable practices that protect the environment, conserve water resources, reduce waste, and support renewable energy adoption.",
+          sw: "Kuongeza uelewa na kuwahimiza watu binafsi, jamii na taasisi kufuata mienendo endelevu inayolinda mazingira, kuhifadhi vyanzo vya maji, kupunguza taka na kuunga mkono matumizi ya nishati jadidifu.",
+        },
+      },
+    ]),
     foundedDate: "2025-05-01",
     socials: { instagram: "https://www.instagram.com/justgreentz/" },
     blueCommunity: {

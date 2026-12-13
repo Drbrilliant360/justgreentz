@@ -4,6 +4,7 @@ import { TeamCard } from "@/components/cards/cards";
 import { Section, SectionHeading } from "@/components/layout/section";
 import { CmsImage } from "@/components/media/cms-image";
 import { LeafFrame } from "@/components/media/leaf-frame";
+import { Reveal } from "@/components/media/reveal";
 import { BlueCommunityBand } from "@/components/sections/blue-community-band";
 import { PageHero } from "@/components/sections/hero";
 import {
@@ -48,6 +49,9 @@ export default async function AboutPage({ params }: Props) {
   const founder = data?.founder;
   const team = data?.team ?? [];
   const values = (settings?.values ?? []).filter((value) => value.title);
+  const objectives = (settings?.objectives ?? []).filter(
+    (objective) => objective.title,
+  );
   const statements = [
     { title: t("About.mission"), text: settings?.mission },
     { title: t("About.vision"), text: settings?.vision },
@@ -119,6 +123,35 @@ export default async function AboutPage({ params }: Props) {
               </div>
             )}
           </div>
+        </Section>
+      )}
+
+      {objectives.length > 0 && (
+        <Section>
+          <SectionHeading title={t("About.objectives")} />
+          <ol className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+            {objectives.map((objective, index) => (
+              <li key={objective._key}>
+                <Reveal
+                  index={index % 3}
+                  className="h-full rounded-leaf bg-white p-6 shadow-card md:p-8"
+                >
+                  <span
+                    aria-hidden
+                    className="flex size-12 items-center justify-center rounded-pill bg-leaf-100 font-display text-xl font-extrabold text-forest-900"
+                  >
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-4 type-h4 text-forest-900">
+                    {objective.title}
+                  </h3>
+                  {objective.text && (
+                    <p className="mt-2 text-ink-600">{objective.text}</p>
+                  )}
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </Section>
       )}
 
