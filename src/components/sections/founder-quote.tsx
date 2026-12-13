@@ -20,13 +20,13 @@ export function FounderQuote({
   return (
     <Section tone="sand-alt">
       <figure className="grid items-center gap-8 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14">
-        <LeafFrame animated>
+        <LeafFrame animated className="max-md:max-w-56">
           <CmsImage
             image={photo}
             fallback={personPhoto(name)}
             placeholderLabel={name}
             ratio="4/5"
-            sizes="(min-width: 768px) 288px, 100vw"
+            sizes="(min-width: 768px) 288px, 224px"
           />
         </LeafFrame>
         <div>

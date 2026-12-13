@@ -52,8 +52,8 @@ export async function SiteFooter({ settings }: { settings: FooterSettings }) {
   return (
     <footer className="on-dark bg-forest-950 text-sand-50">
       <Container className="py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
             <Logo onDark />
             <p className="mt-4 max-w-xs text-mist-300">{t("mission")}</p>
             <a
@@ -95,7 +95,7 @@ export async function SiteFooter({ settings }: { settings: FooterSettings }) {
             </ul>
           </nav>
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h2 className="mb-3 type-eyebrow text-lime-300">{t("contact")}</h2>
             <ul>
               {contact.map(({ icon: Icon, label, href }) => (

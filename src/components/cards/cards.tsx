@@ -203,18 +203,30 @@ export function ActionCard({
   icon: LucideIcon;
 }) {
   return (
-    <article className={cn(cardBase, "rounded-lg p-8")}>
-      <Icon aria-hidden strokeWidth={1.75} className="size-8 text-leaf-700" />
-      <h3 className="card-title mt-4 type-h3">
-        <Link href={href} className={cardLink}>
-          {title}
-        </Link>
-      </h3>
-      <p className="mt-2 flex-1 text-ink-600">{text}</p>
+    // Phones: icon, text and arrow in one row. From md up: stacked, as designed.
+    <article
+      className={cn(
+        cardBase,
+        "rounded-lg p-6 max-md:flex-row max-md:items-center max-md:gap-4 md:p-8",
+      )}
+    >
+      <Icon
+        aria-hidden
+        strokeWidth={1.75}
+        className="size-8 shrink-0 text-leaf-700"
+      />
+      <div className="flex flex-1 flex-col">
+        <h3 className="card-title type-h3 md:mt-4">
+          <Link href={href} className={cardLink}>
+            {title}
+          </Link>
+        </h3>
+        <p className="mt-1 flex-1 text-ink-600 md:mt-2">{text}</p>
+      </div>
       <ArrowRight
         aria-hidden
         strokeWidth={1.75}
-        className="mt-6 size-6 text-leaf-700 transition-transform duration-150 ease-brand group-hover:translate-x-1"
+        className="size-6 shrink-0 text-leaf-700 transition-transform duration-150 ease-brand group-hover:translate-x-1 md:mt-6"
       />
     </article>
   );

@@ -139,20 +139,22 @@ export default async function AboutPage({ params }: Props) {
               <li key={objective._key}>
                 <Reveal
                   index={index % 3}
-                  className="h-full rounded-leaf bg-white p-6 shadow-card md:p-8"
+                  className="flex h-full gap-4 rounded-leaf bg-white p-5 shadow-card md:block md:p-8"
                 >
                   <span
                     aria-hidden
-                    className="flex size-12 items-center justify-center rounded-pill bg-leaf-100 font-display text-xl font-extrabold text-forest-900"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-leaf-100 font-display text-lg font-extrabold text-forest-900 md:size-12 md:text-xl"
                   >
                     {index + 1}
                   </span>
-                  <h3 className="mt-4 type-h4 text-forest-900">
-                    {objective.title}
-                  </h3>
-                  {objective.text && (
-                    <p className="mt-2 text-ink-600">{objective.text}</p>
-                  )}
+                  <div>
+                    <h3 className="type-h4 text-forest-900 md:mt-4">
+                      {objective.title}
+                    </h3>
+                    {objective.text && (
+                      <p className="mt-2 text-ink-600">{objective.text}</p>
+                    )}
+                  </div>
                 </Reveal>
               </li>
             ))}
@@ -163,13 +165,13 @@ export default async function AboutPage({ params }: Props) {
       {hasRichText(about?.founderMessage) && founder?.name && (
         <Section>
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14">
-            <LeafFrame animated>
+            <LeafFrame animated className="max-md:max-w-56">
               <CmsImage
                 image={founder.photo}
                 fallback={personPhoto(founder.name)}
                 placeholderLabel={founder.name}
                 ratio="4/5"
-                sizes="(min-width: 768px) 288px, 100vw"
+                sizes="(min-width: 768px) 288px, 224px"
               />
             </LeafFrame>
             <div>

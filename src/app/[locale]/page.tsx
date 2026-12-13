@@ -144,6 +144,7 @@ export default async function HomePage({ params }: Props) {
             programs={programs}
             cta={t("Common.learnMore")}
             fallbacks={programPhotos}
+            scrollOnMobile
           />
         </Section>
       )}
