@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { unsubscribeNewsletter } from "@/app/actions/newsletter";
 import { FormStatus } from "@/components/forms/form-field";
+import { SubmitButton } from "@/components/forms/submit-button";
 import { Section } from "@/components/layout/section";
 import { PageHero } from "@/components/sections/hero";
 import { Button } from "@/components/ui/button";
@@ -40,9 +41,10 @@ export default async function NewsletterUnsubscribePage({
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
   const { token, done } = await searchParams;
-  const [t, tConfirm] = await Promise.all([
+  const [t, tConfirm, tCommon] = await Promise.all([
     getTranslations("Newsletter.unsubscribe"),
     getTranslations("Newsletter.confirm"),
+    getTranslations("Common"),
   ]);
 
   const db = getDb();
@@ -69,9 +71,9 @@ export default async function NewsletterUnsubscribePage({
               <p className="type-body-lg text-ink-900">{t("prompt")}</p>
               <input type="hidden" name="token" value={token} />
               <input type="hidden" name="locale" value={locale} />
-              <Button type="submit" size="lg">
+              <SubmitButton size="lg" pendingLabel={tCommon("working")}>
                 {t("button")}
-              </Button>
+              </SubmitButton>
             </form>
           ) : (
             <FormStatus variant="error" title={t("invalidTitle")}>

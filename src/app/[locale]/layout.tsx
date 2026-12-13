@@ -5,6 +5,7 @@ import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { Analytics } from "@/components/analytics/analytics";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
+import { NavigationProgress } from "@/components/layout/navigation-progress";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
@@ -75,6 +76,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           >
             {t("skipToContent")}
           </a>
+          <NavigationProgress label={t("loadingPage")} />
           {bar?.enabled && bar.text && (
             <AnnouncementBar
               text={bar.text}

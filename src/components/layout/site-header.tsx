@@ -55,7 +55,7 @@ export function SiteHeader() {
 
         <NavigationMenu.Root
           aria-label={t("mainNav")}
-          className="relative hidden lg:block"
+          className="relative hidden xl:block"
           delayDuration={100}
         >
           <NavigationMenu.List className="flex items-center">
@@ -114,12 +114,12 @@ export function SiteHeader() {
         </NavigationMenu.Root>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher onDark={onDark} className="hidden lg:block" />
+          <LanguageSwitcher onDark={onDark} className="hidden xl:block" />
           <Button
             asChild
             size="sm"
             variant={onDark ? "onDark" : "primary"}
-            className="hidden lg:inline-flex"
+            className="hidden xl:inline-flex"
           >
             <Link
               href={joinCleanupHref}
@@ -132,7 +132,7 @@ export function SiteHeader() {
             asChild
             size="sm"
             variant={onDark ? "onDark" : "primary"}
-            className="lg:hidden"
+            className="xl:hidden"
           >
             <Link
               href={joinCleanupHref}
@@ -142,7 +142,7 @@ export function SiteHeader() {
               {t("ctaShort")}
             </Link>
           </Button>
-          <div className="lg:hidden">
+          <div className="xl:hidden">
             <MobileNav onDark={onDark} />
           </div>
         </div>

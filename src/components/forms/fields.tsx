@@ -192,7 +192,7 @@ export function FormFooter({
         locale={f.locale}
         resetSignal={f.state && !f.state.ok ? f.state : undefined}
       />
-      <Button type="submit" size="lg" disabled={f.pending}>
+      <Button type="submit" size="lg" loading={f.pending}>
         {f.pending ? f.sendingLabel : submitLabel}
       </Button>
     </>

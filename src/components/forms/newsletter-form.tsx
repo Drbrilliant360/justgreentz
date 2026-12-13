@@ -28,7 +28,14 @@ export function NewsletterForm() {
   const [state, formAction, pending] = useActionState<
     ActionResult | null,
     FormData
-  >(subscribeNewsletter, null);
+  >(async (previous, formData) => {
+    try {
+      return await subscribeNewsletter(previous, formData);
+    } catch {
+      // The request never reached the server (offline, dropped connection).
+      return { ok: false, formError: t("Forms.formErrors.network") };
+    }
+  }, null);
   // True once React has attached to the form; lets tests know it is interactive.
   const hydrated = useSyncExternalStore(
     () => () => {},
@@ -91,7 +98,7 @@ export function NewsletterForm() {
           aria-invalid={error ? true : undefined}
           aria-describedby="newsletter-status"
         />
-        <Button type="submit" variant="onDark" disabled={pending}>
+        <Button type="submit" variant="onDark" loading={pending}>
           {pending ? t("Forms.sending") : t("Footer.subscribe")}
         </Button>
       </div>

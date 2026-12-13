@@ -168,3 +168,22 @@
   color: var(--color-water-800);
   font-weight: 700;
 }
+
+/* Page-navigation progress bar: creeps towards the end while the next page loads. */
+@keyframes nav-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+.nav-progress {
+  transform-origin: left;
+  animation: nav-progress 8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress {
+    transform: scaleX(0.92);
+  }
+}
