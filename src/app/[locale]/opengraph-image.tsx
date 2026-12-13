@@ -7,12 +7,13 @@ import { site } from "@/lib/constants/site";
 
 /*
  * Default share image for every page without its own cover (SPEC §15): forest
- * background, the mark and the site name in Bricolage. The image renderer cannot read
+ * background, the official mark and the site name in Bricolage. The image renderer cannot read
  * CSS variables, so the three brand colours of globals.css are repeated here.
  */
 const FOREST_900 = "#0f3d2e";
 const LIME_300 = "#c8e26b";
 const SAND_50 = "#faf6ee";
+const WHITE = "#ffffff";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -32,7 +33,7 @@ export default async function OpenGraphImage({
         "src/assets/fonts/bricolage-grotesque-latin-700-normal.woff",
       ),
     ),
-    readFile(join(process.cwd(), "public/brand/logo-mark.svg"), "base64"),
+    readFile(join(process.cwd(), "public/brand/logo-mark.png"), "base64"),
   ]);
 
   return new ImageResponse(
@@ -50,12 +51,24 @@ export default async function OpenGraphImage({
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-        <img
-          src={`data:image/svg+xml;base64,${mark}`}
-          width={88}
-          height={88}
-          alt=""
-        />
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 104,
+            height: 104,
+            borderRadius: 52,
+            background: WHITE,
+          }}
+        >
+          <img
+            src={`data:image/png;base64,${mark}`}
+            width={84}
+            height={84}
+            alt=""
+          />
+        </div>
         <div style={{ fontSize: 48 }}>{site.name}</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>

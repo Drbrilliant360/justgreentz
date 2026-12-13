@@ -140,7 +140,7 @@ export default async function DesignSystemPage({
       <Section className="py-12 md:py-16 lg:py-16">
         <h2 className="mb-8 type-h2 text-forest-900">Foundations</h2>
 
-        <Block title="Logo (placeholder until JGTZ supplies one)">
+        <Block title="Logo">
           <div className="flex flex-wrap items-center gap-6">
             <Logo />
             <span className="on-dark rounded-md bg-forest-900 p-4">
