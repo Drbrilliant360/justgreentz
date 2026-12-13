@@ -117,7 +117,7 @@ test("news list filters by category and the article has Article structured data"
   await expect(page).toHaveURL(/category=story/);
   await expect(page.locator("article")).toHaveCount(1);
 
-  await page.goto("/news/tbc-sample-post-1");
+  await page.goto("/news/sample-post-1");
   const article = (await jsonLd(page)).find(
     (item) => item["@type"] === "Article",
   );
@@ -164,7 +164,7 @@ test("hreflang, canonical and sitemap cover both languages", async ({
     "/about<",
     "/sw/about<",
     "/our-work/water-justice<",
-    "/sw/news/tbc-sample-post-1<",
+    "/sw/news/sample-post-1<",
   ]) {
     expect(sitemap).toContain(path);
   }

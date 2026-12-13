@@ -8,7 +8,7 @@ import postgres from "postgres";
  * (6 March 2027, 09:00 EAT, 30 seats). Seed text is marked "TBC:" on purpose.
  */
 
-const SLUG = "tbc-sample-cleanup";
+const SLUG = "sample-cleanup";
 const EVENT_ID = "event-sample";
 const DATABASE_URL = process.env.DATABASE_URL;
 
