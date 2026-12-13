@@ -6,3 +6,5 @@ playwright-report
 test-results
 SPEC.md
 CLAUDE.md
+src/lib/sanity/types.ts
+src/lib/sanity/schema.json
