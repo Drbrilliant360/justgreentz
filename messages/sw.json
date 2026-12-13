@@ -58,7 +58,6 @@
     "newsletterText": "Usafi, matukio na simulizi — moja kwa moja kwenye barua pepe yako.",
     "emailLabel": "Barua pepe",
     "subscribe": "Jiunge",
-    "newsletterSoon": "Usajili wa jarida utafunguliwa hivi karibuni. Kwa sasa tufuate kwenye Instagram.",
     "rights": "© {year} JustGreenTz",
     "registration": "Namba ya Usajili {number}",
     "privacy": "Faragha",
@@ -227,7 +226,29 @@
     "consent": "Ninakubali JustGreenTz kutumia taarifa zangu kama ilivyoelezwa katika <link>Taarifa ya Faragha</link>.",
     "phoneHint": "Kwa mfano 0712 345 678",
     "successTitle": "Asante!",
-    "errorTitle": "Tafadhali kagua fomu"
+    "errorTitle": "Tafadhali kagua fomu",
+    "errors": {
+      "required": "Sehemu hii inahitajika.",
+      "email": "Andika barua pepe sahihi.",
+      "phone": "Andika namba ya simu ya Tanzania, kwa mfano 0712 345 678.",
+      "tooShort": "Tafadhali andika angalau herufi {count}.",
+      "tooLong": "Tafadhali usizidi herufi {count}.",
+      "choose": "Chagua jibu moja.",
+      "chooseOne": "Chagua angalau jibu moja.",
+      "consent": "Tafadhali kubali Taarifa ya Faragha ili kuendelea.",
+      "guardianRequired": "Wanaojitolea walio chini ya miaka 18 wanahitaji taarifa za mzazi au mlezi.",
+      "invalid": "Tafadhali kagua sehemu hii."
+    },
+    "formErrors": {
+      "turnstile": "Hatukuweza kukamilisha ukaguzi wa usalama. Tafadhali jaribu tena.",
+      "rateLimited": "Majaribio ni mengi mno. Tafadhali subiri dakika chache kisha ujaribu tena.",
+      "unavailable": "Fomu hii haipatikani kwa sasa. Tafadhali wasiliana nasi kupitia Instagram.",
+      "generic": "Hitilafu imetokea upande wetu. Tafadhali jaribu tena."
+    },
+    "errorSummary": "{count, plural, one {Tafadhali rekebisha sehemu #} other {Tafadhali rekebisha sehemu #}}",
+    "sending": "Inatuma…",
+    "securityCheck": "Ukaguzi wa usalama",
+    "consentLabel": "Taarifa ya Faragha"
   },
   "Media": {
     "beforeAfterLabel": "Onyesha zaidi picha ya kabla au ya baada",
@@ -300,8 +321,6 @@
     "schoolsText": "Tunatoa elimu shuleni na vyuoni kuhusu uchafuzi wa plastiki, maji na hatua za tabianchi. Tuulize kuhusu ziara.",
     "schoolsCta": "Uliza kuhusu ziara",
     "faq": "Maswali yanayoulizwa mara kwa mara",
-    "formSoon": "Usajili wa mtandaoni utafunguliwa hivi karibuni. Kwa sasa, tutumie ujumbe.",
-    "contactCta": "Wasiliana nasi",
     "stepsTitle": "Nini cha kutarajia",
     "steps": {
       "one": "Jisajili",
@@ -354,14 +373,185 @@
       "other": "Nyingine"
     },
     "send": "Tuma ujumbe",
-    "soon": "Kutuma ujumbe kupitia fomu hii kutafunguliwa hivi karibuni. Kwa sasa, tafadhali wasiliana nasi kupitia Instagram.",
     "mediaNote": "Wanahabari: chagua Vyombo vya habari kama mada.",
     "detailsTitle": "Mawasiliano",
     "hours": "Saa za ofisi",
-    "whatsapp": "Ongea kwa WhatsApp"
+    "whatsapp": "Ongea kwa WhatsApp",
+    "messageHint": "Kati ya herufi 10 na 2,000.",
+    "success": {
+      "title": "Asante — ujumbe wako umetumwa.",
+      "text": "Tutakujibu kwa barua pepe."
+    }
   },
   "Legal": {
     "lastUpdated": "Imesasishwa {date}",
     "pending": "Ukurasa huu unakamilishwa pamoja na timu ya JustGreenTz."
+  },
+  "Volunteer": {
+    "formTitle": "Jisajili kujitolea",
+    "fields": {
+      "fullName": "Jina kamili",
+      "phone": "Namba ya simu",
+      "email": "Barua pepe",
+      "ageRange": "Umri",
+      "guardianName": "Jina la mzazi au mlezi",
+      "guardianPhone": "Namba ya simu ya mzazi au mlezi",
+      "region": "Mkoa",
+      "institution": "Shule, chuo au mahali pa kazi",
+      "interests": "Ungependa kusaidia katika nini?",
+      "availability": "Unapatikana lini?",
+      "skills": "Ujuzi au uzoefu ambao ungependa kuutumia",
+      "howHeard": "Ulitufahamu vipi?",
+      "whatsappOptIn": "Nitumie taarifa kupitia WhatsApp"
+    },
+    "hints": {
+      "guardian": "Kwa kuwa una umri chini ya miaka 18, tunahitaji mzazi au mlezi tunayeweza kuwasiliana naye.",
+      "skills": "Isizidi herufi 500."
+    },
+    "choose": "Chagua…",
+    "ageRanges": {
+      "under_18": "Chini ya miaka 18",
+      "18_24": "18–24",
+      "25_34": "25–34",
+      "35_plus": "Miaka 35 au zaidi"
+    },
+    "interests": {
+      "events_cleanups": "Matukio na usafi",
+      "social_media": "Mitandao ya kijamii na maudhui",
+      "research_data": "Utafiti na takwimu",
+      "logistics": "Uratibu na usafirishaji"
+    },
+    "availability": {
+      "weekdays": "Siku za kazi",
+      "weekends": "Mwisho wa wiki",
+      "school_holidays": "Likizo za shule",
+      "remote": "Kwa mbali, nikiwa nyumbani"
+    },
+    "howHeard": {
+      "instagram": "Instagram",
+      "friend": "Rafiki",
+      "school_university": "Shule au chuo",
+      "event": "Tukio",
+      "blue_community": "Blue Community",
+      "other": "Nyingine"
+    },
+    "submit": "Jisajili",
+    "success": {
+      "title": "Asante kwa kujisajili!",
+      "text": "Tumepokea taarifa zako. Tutawasiliana nawe kupitia WhatsApp au simu kuhusu jinsi ya kushiriki shughuli yako ya kwanza.",
+      "whatsappGroup": "Jiunge na kundi letu la WhatsApp la wanaojitolea"
+    },
+    "duplicate": "Tayari uko kwenye orodha yetu ya wanaojitolea — tutawasiliana nawe."
+  },
+  "Partner": {
+    "formTitle": "Tueleze kuhusu taasisi yako",
+    "fields": {
+      "organizationName": "Jina la taasisi",
+      "contactName": "Jina lako",
+      "role": "Nafasi yako",
+      "email": "Barua pepe",
+      "phone": "Namba ya simu",
+      "orgType": "Aina ya taasisi",
+      "interests": "Ungependa kushirikiana nasi vipi?",
+      "message": "Ujumbe"
+    },
+    "hints": {
+      "message": "Kati ya herufi 20 na 2,000."
+    },
+    "choose": "Chagua…",
+    "orgTypes": {
+      "ngo": "Asasi isiyo ya kiserikali au kikundi cha jamii",
+      "company": "Kampuni",
+      "school_university": "Shule au chuo",
+      "government": "Serikali au taasisi ya umma",
+      "media": "Vyombo vya habari",
+      "other": "Nyingine"
+    },
+    "interests": {
+      "event_collaboration": "Ushirikiano katika matukio",
+      "in_kind": "Msaada wa vifaa, ukumbi au usafiri",
+      "technical_expertise": "Utaalamu wa kiufundi",
+      "research_data": "Utafiti na takwimu",
+      "media_communications": "Habari na mawasiliano",
+      "school_programme": "Programu ya shule au chuo"
+    },
+    "submit": "Tuma ombi",
+    "success": {
+      "title": "Asante — tumepokea ombi lako.",
+      "text": "Timu yetu italisoma na kukujibu kwa barua pepe."
+    }
+  },
+  "Newsletter": {
+    "success": "Karibu umalize — fungua barua pepe yako na uthibitishe anwani yako.",
+    "confirm": {
+      "title": "Jarida",
+      "successTitle": "Umejiunga.",
+      "successText": "Asante kwa kuthibitisha. Tutakutumia habari pindi zitakapopatikana.",
+      "invalidTitle": "Kiungo hiki hakitumiki tena.",
+      "invalidText": "Viungo vya uthibitisho hutumika kwa saa 72. Tafadhali jiunge tena kupitia sehemu ya chini ya ukurasa wowote.",
+      "home": "Rudi mwanzo"
+    },
+    "unsubscribe": {
+      "title": "Jiondoe",
+      "prompt": "Ungependa kuacha kupokea jarida la JustGreenTz kwenye barua pepe hii?",
+      "button": "Jiondoe",
+      "doneTitle": "Umejiondoa.",
+      "doneText": "Hutapokea tena jarida letu. Unaweza kujiunga tena wakati wowote.",
+      "invalidTitle": "Kiungo hiki si sahihi.",
+      "invalidText": "Hatukupata usajili unaohusiana na kiungo hiki. Ukiendelea kupokea barua pepe zetu, tafadhali wasiliana nasi."
+    }
+  },
+  "Emails": {
+    "common": {
+      "greeting": "Habari {name},",
+      "signoff": "Timu ya JustGreenTz",
+      "footer": "Unapokea barua pepe hii kwa sababu fomu ilijazwa kwenye tovuti ya JustGreenTz.",
+      "instagram": "Tufuate {handle} kwenye Instagram",
+      "reply": "Taarifa zako zikibadilika, jibu barua pepe hii utujulishe.",
+      "yes": "Ndiyo",
+      "no": "Hapana"
+    },
+    "volunteerWelcome": {
+      "subject": "Asante kwa kujitolea na JustGreenTz",
+      "heading": "Asante kwa kujisajili",
+      "thanks": "Asante kwa kujitolea muda wako kwa JustGreenTz. Tumepokea taarifa zako.",
+      "next": "Kinachofuata: tutawasiliana nawe kupitia WhatsApp au simu kuhusu jinsi ya kushiriki shughuli yako ya kwanza."
+    },
+    "volunteerNotify": {
+      "subject": "Mjitoleaji mpya: {name}",
+      "heading": "Usajili mpya wa kujitolea",
+      "intro": "Mtu amejisajili kujitolea kupitia tovuti."
+    },
+    "partnerReceived": {
+      "subject": "Tumepokea ombi lako la ushirikiano",
+      "heading": "Asante kwa kuwasiliana nasi",
+      "thanks": "Asante kwa nia yako ya kushirikiana na JustGreenTz. Tumepokea ombi lako.",
+      "next": "Timu yetu italisoma na kukujibu kupitia barua pepe hii."
+    },
+    "partnerNotify": {
+      "subject": "Ombi jipya la ushirikiano: {name}",
+      "heading": "Ombi jipya la ushirikiano",
+      "intro": "Taasisi imetuma ombi la ushirikiano kupitia tovuti. Jibu barua pepe hii ili kuwajibu."
+    },
+    "contactReceived": {
+      "subject": "Tumepokea ujumbe wako",
+      "heading": "Asante kwa ujumbe wako",
+      "thanks": "Tumepokea ujumbe wako kwa JustGreenTz.",
+      "next": "Tutakujibu kupitia barua pepe hii."
+    },
+    "contactNotify": {
+      "subject": "Ujumbe mpya kutoka kwa {name}",
+      "heading": "Ujumbe mpya",
+      "intro": "Mtu ametuma ujumbe kupitia fomu ya mawasiliano ya tovuti. Jibu barua pepe hii ili kumjibu."
+    },
+    "newsletterConfirm": {
+      "subject": "Thibitisha kujiunga na jarida la JustGreenTz",
+      "heading": "Thibitisha barua pepe yako",
+      "body": "Tafadhali thibitisha kwamba unataka kupokea jarida la JustGreenTz kwenye anwani hii.",
+      "button": "Thibitisha kujiunga",
+      "expires": "Kiungo hiki kinatumika kwa saa 72.",
+      "ignore": "Ikiwa hukuomba hili, puuza barua pepe hii na hutaunganishwa.",
+      "unsubscribe": "Jiondoe"
+    }
   }
 }

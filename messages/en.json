@@ -58,7 +58,6 @@
     "newsletterText": "Cleanups, events and stories — straight to your inbox.",
     "emailLabel": "Email address",
     "subscribe": "Subscribe",
-    "newsletterSoon": "Newsletter sign-up opens soon. Follow us on Instagram in the meantime.",
     "rights": "© {year} JustGreenTz",
     "registration": "Registration No. {number}",
     "privacy": "Privacy",
@@ -227,7 +226,29 @@
     "consent": "I agree to JustGreenTz using my details as described in the <link>Privacy Notice</link>.",
     "phoneHint": "For example 0712 345 678",
     "successTitle": "Thank you!",
-    "errorTitle": "Please check the form"
+    "errorTitle": "Please check the form",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a Tanzanian mobile number, for example 0712 345 678.",
+      "tooShort": "Please write at least {count} characters.",
+      "tooLong": "Please keep this to {count} characters or fewer.",
+      "choose": "Choose an option.",
+      "chooseOne": "Choose at least one option.",
+      "consent": "Please agree to the Privacy Notice to continue.",
+      "guardianRequired": "Volunteers under 18 need a parent or guardian's details.",
+      "invalid": "Please check this field."
+    },
+    "formErrors": {
+      "turnstile": "We could not complete the security check. Please try again.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "unavailable": "This form is not available right now. Please reach us on Instagram.",
+      "generic": "Something went wrong on our side. Please try again."
+    },
+    "errorSummary": "{count, plural, one {Please fix # field} other {Please fix # fields}}",
+    "sending": "Sending…",
+    "securityCheck": "Security check",
+    "consentLabel": "Privacy Notice"
   },
   "Media": {
     "beforeAfterLabel": "Show more of the before or after photo",
@@ -300,8 +321,6 @@
     "schoolsText": "We run awareness sessions in schools and universities on plastic pollution, water and climate action. Ask us about a visit.",
     "schoolsCta": "Ask about a visit",
     "faq": "Frequently asked questions",
-    "formSoon": "Online sign-up opens soon. Until then, send us a message.",
-    "contactCta": "Contact us",
     "stepsTitle": "What to expect",
     "steps": {
       "one": "Sign up",
@@ -354,14 +373,185 @@
       "other": "Other"
     },
     "send": "Send message",
-    "soon": "Sending messages from this form opens soon. Until then, please reach us on Instagram.",
     "mediaNote": "Journalists: choose Media as the subject.",
     "detailsTitle": "Contact details",
     "hours": "Office hours",
-    "whatsapp": "Chat on WhatsApp"
+    "whatsapp": "Chat on WhatsApp",
+    "messageHint": "Between 10 and 2,000 characters.",
+    "success": {
+      "title": "Thank you — your message is on its way.",
+      "text": "We will reply by email."
+    }
   },
   "Legal": {
     "lastUpdated": "Last updated {date}",
     "pending": "This page is being finalised with the JustGreenTz team."
+  },
+  "Volunteer": {
+    "formTitle": "Sign up to volunteer",
+    "fields": {
+      "fullName": "Full name",
+      "phone": "Phone number",
+      "email": "Email",
+      "ageRange": "Age",
+      "guardianName": "Parent or guardian's name",
+      "guardianPhone": "Parent or guardian's phone number",
+      "region": "Region",
+      "institution": "School, university or workplace",
+      "interests": "What would you like to help with?",
+      "availability": "When are you available?",
+      "skills": "Skills or experience you would like to share",
+      "howHeard": "How did you hear about us?",
+      "whatsappOptIn": "Send me updates on WhatsApp"
+    },
+    "hints": {
+      "guardian": "Because you are under 18, we need a parent or guardian we can contact.",
+      "skills": "Up to 500 characters."
+    },
+    "choose": "Choose…",
+    "ageRanges": {
+      "under_18": "Under 18",
+      "18_24": "18–24",
+      "25_34": "25–34",
+      "35_plus": "35 or older"
+    },
+    "interests": {
+      "events_cleanups": "Events & cleanups",
+      "social_media": "Social media & content",
+      "research_data": "Research & data",
+      "logistics": "Logistics"
+    },
+    "availability": {
+      "weekdays": "Weekdays",
+      "weekends": "Weekends",
+      "school_holidays": "School holidays",
+      "remote": "Remotely, from home"
+    },
+    "howHeard": {
+      "instagram": "Instagram",
+      "friend": "A friend",
+      "school_university": "School or university",
+      "event": "An event",
+      "blue_community": "Blue Community",
+      "other": "Other"
+    },
+    "submit": "Sign up",
+    "success": {
+      "title": "Thank you for signing up!",
+      "text": "We have your details. We will contact you on WhatsApp or by phone about how to join your first activity.",
+      "whatsappGroup": "Join our volunteer WhatsApp group"
+    },
+    "duplicate": "You're already on our volunteer list — we'll be in touch."
+  },
+  "Partner": {
+    "formTitle": "Tell us about your organization",
+    "fields": {
+      "organizationName": "Organization name",
+      "contactName": "Your name",
+      "role": "Your role",
+      "email": "Email",
+      "phone": "Phone number",
+      "orgType": "Type of organization",
+      "interests": "How would you like to work with us?",
+      "message": "Message"
+    },
+    "hints": {
+      "message": "Between 20 and 2,000 characters."
+    },
+    "choose": "Choose…",
+    "orgTypes": {
+      "ngo": "NGO or community group",
+      "company": "Company",
+      "school_university": "School or university",
+      "government": "Government or public body",
+      "media": "Media",
+      "other": "Other"
+    },
+    "interests": {
+      "event_collaboration": "Event collaboration",
+      "in_kind": "In-kind support: materials, venue or transport",
+      "technical_expertise": "Technical expertise",
+      "research_data": "Research & data",
+      "media_communications": "Media & communications",
+      "school_programme": "School or university programme"
+    },
+    "submit": "Send inquiry",
+    "success": {
+      "title": "Thank you — we have your inquiry.",
+      "text": "Our team will read it and reply by email."
+    }
+  },
+  "Newsletter": {
+    "success": "Almost there — check your inbox and confirm your email address.",
+    "confirm": {
+      "title": "Newsletter",
+      "successTitle": "You're subscribed.",
+      "successText": "Thank you for confirming. You will hear from us when there is news to share.",
+      "invalidTitle": "This link is no longer valid.",
+      "invalidText": "Confirmation links work for 72 hours. Please subscribe again from the bottom of any page.",
+      "home": "Back to home"
+    },
+    "unsubscribe": {
+      "title": "Unsubscribe",
+      "prompt": "Stop receiving the JustGreenTz newsletter at this email address?",
+      "button": "Unsubscribe",
+      "doneTitle": "You have been unsubscribed.",
+      "doneText": "You will not receive our newsletter any more. You can subscribe again at any time.",
+      "invalidTitle": "This link is not valid.",
+      "invalidText": "We could not find a subscription for this link. If you still receive our emails, please contact us."
+    }
+  },
+  "Emails": {
+    "common": {
+      "greeting": "Hello {name},",
+      "signoff": "The JustGreenTz team",
+      "footer": "You are receiving this email because a form was filled in on the JustGreenTz website.",
+      "instagram": "Follow {handle} on Instagram",
+      "reply": "If any of your details change, reply to this email and let us know.",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "volunteerWelcome": {
+      "subject": "Thank you for volunteering with JustGreenTz",
+      "heading": "Thank you for signing up",
+      "thanks": "Thank you for offering your time to JustGreenTz. We have received your details.",
+      "next": "What happens next: we will contact you on WhatsApp or by phone about how to join your first activity."
+    },
+    "volunteerNotify": {
+      "subject": "New volunteer: {name}",
+      "heading": "New volunteer sign-up",
+      "intro": "Someone signed up to volunteer on the website."
+    },
+    "partnerReceived": {
+      "subject": "We received your partnership inquiry",
+      "heading": "Thank you for reaching out",
+      "thanks": "Thank you for your interest in working with JustGreenTz. We have received your inquiry.",
+      "next": "Our team will read it and reply to this email address."
+    },
+    "partnerNotify": {
+      "subject": "New partnership inquiry: {name}",
+      "heading": "New partnership inquiry",
+      "intro": "An organization sent a partnership inquiry on the website. Reply to this email to answer them."
+    },
+    "contactReceived": {
+      "subject": "We received your message",
+      "heading": "Thank you for your message",
+      "thanks": "We have received your message to JustGreenTz.",
+      "next": "We will reply to this email address."
+    },
+    "contactNotify": {
+      "subject": "New contact message from {name}",
+      "heading": "New contact message",
+      "intro": "Someone sent a message from the website contact form. Reply to this email to answer them."
+    },
+    "newsletterConfirm": {
+      "subject": "Confirm your JustGreenTz newsletter subscription",
+      "heading": "Confirm your email address",
+      "body": "Please confirm that you want to receive the JustGreenTz newsletter at this address.",
+      "button": "Confirm subscription",
+      "expires": "This link works for 72 hours.",
+      "ignore": "If you did not ask for this, you can ignore this email and you will not be subscribed.",
+      "unsubscribe": "Unsubscribe"
+    }
   }
 }

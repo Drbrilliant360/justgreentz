@@ -28,8 +28,12 @@ export default defineConfig({
   webServer: {
     command: `pnpm build && pnpm start --port ${PORT}`,
     url: `http://localhost:${PORT}`,
-    // Test-only value so the webhook's signature check can be exercised.
-    env: { SANITY_REVALIDATE_SECRET: "e2e-test-secret" },
+    // Test-only values: the webhook's signature check and the rate-limit salt.
+    // DATABASE_URL is inherited from the environment; form tests skip without it.
+    env: {
+      SANITY_REVALIDATE_SECRET: "e2e-test-secret",
+      RATE_LIMIT_SALT: "e2e-test-salt",
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
   },

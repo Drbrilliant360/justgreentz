@@ -12,6 +12,13 @@ const optional = z.preprocess(
   z.string().optional(),
 );
 
+const requiredInProduction = (name: string) =>
+  isProduction
+    ? z
+        .string({ error: `${name} is required in production` })
+        .min(1, `${name} is required in production`)
+    : optional;
+
 const schema = z.object({
   NEXT_PUBLIC_SITE_URL: isProduction
     ? z.url({
@@ -30,14 +37,17 @@ const schema = z.object({
   SANITY_API_READ_TOKEN: optional,
   SANITY_API_WRITE_TOKEN: optional,
   SANITY_REVALIDATE_SECRET: optional,
-  // Phase 4 — database, email, anti-spam
-  DATABASE_URL: optional,
-  RESEND_API_KEY: optional,
-  EMAIL_FROM: optional,
-  EMAIL_NOTIFY_TO: optional,
-  NEXT_PUBLIC_TURNSTILE_SITE_KEY: optional,
-  TURNSTILE_SECRET_KEY: optional,
-  RATE_LIMIT_SALT: optional,
+  // Phase 4 — database, email, anti-spam. Required in production so the public
+  // forms can never go live half-configured; optional elsewhere (forms degrade).
+  DATABASE_URL: requiredInProduction("DATABASE_URL"),
+  RESEND_API_KEY: requiredInProduction("RESEND_API_KEY"),
+  EMAIL_FROM: requiredInProduction("EMAIL_FROM"),
+  EMAIL_NOTIFY_TO: requiredInProduction("EMAIL_NOTIFY_TO"),
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: requiredInProduction(
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
+  ),
+  TURNSTILE_SECRET_KEY: requiredInProduction("TURNSTILE_SECRET_KEY"),
+  RATE_LIMIT_SALT: requiredInProduction("RATE_LIMIT_SALT"),
   // Phase 6 — Instagram
   INSTAGRAM_INITIAL_ACCESS_TOKEN: optional,
   INSTAGRAM_TOKEN_KEY: optional,

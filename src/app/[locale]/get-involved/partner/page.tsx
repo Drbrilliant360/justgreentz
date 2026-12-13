@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Section, SectionHeading } from "@/components/layout/section";
 import { PageHero } from "@/components/sections/hero";
-import { SignUpSoon } from "@/components/sections/sign-up-intro";
+import { PartnerForm } from "@/components/forms/partner-form";
 import { toLocale } from "@/i18n/locale";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -75,7 +75,10 @@ export default async function PartnerPage({ params }: Props) {
             </li>
           ))}
         </ul>
-        <SignUpSoon subject="partnership" />
+        <h2 className="mb-6 type-h2 text-forest-900">
+          {t("Partner.formTitle")}
+        </h2>
+        <PartnerForm />
       </Section>
     </>
   );

@@ -9,7 +9,6 @@ import {
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
-import { ConsentCheckbox } from "@/components/forms/consent-checkbox";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Section } from "@/components/layout/section";
 import { PageHero } from "@/components/sections/hero";
@@ -17,7 +16,6 @@ import { Button } from "@/components/ui/button";
 import { toLocale } from "@/i18n/locale";
 import { getSiteSettings } from "@/lib/content";
 import { site } from "@/lib/constants/site";
-import { contactSubjects } from "@/lib/validation/contact";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -66,25 +64,6 @@ export default async function ContactPage({ params }: Props) {
     },
   ].filter((item) => !!item);
 
-  const labels = {
-    name: t("Contact.name"),
-    email: t("Contact.email"),
-    phone: t("Contact.phone"),
-    phoneHint: t("Forms.phoneHint"),
-    subject: t("Contact.subject"),
-    choose: t("Contact.choose"),
-    subjects: Object.fromEntries(
-      contactSubjects.map((subject) => [
-        subject,
-        t(`Contact.subjects.${subject}`),
-      ]),
-    ) as Record<(typeof contactSubjects)[number], string>,
-    message: t("Contact.message"),
-    send: t("Contact.send"),
-    required: t("Common.required"),
-    soon: t("Contact.soon"),
-  };
-
   return (
     <>
       <PageHero
@@ -99,10 +78,7 @@ export default async function ContactPage({ params }: Props) {
             </h2>
             <p className="mb-8 text-ink-600">{t("Contact.mediaNote")}</p>
             <Suspense>
-              <ContactForm
-                labels={labels}
-                consent={<ConsentCheckbox id="contact-consent" />}
-              />
+              <ContactForm />
             </Suspense>
           </div>
           <aside>
