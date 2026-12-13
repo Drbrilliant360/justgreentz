@@ -5,6 +5,7 @@ import { routing } from "./i18n/routing";
 export default createMiddleware(routing);
 
 export const config = {
-  // Everything except API routes, Studio, admin, Next internals and files with an extension.
-  matcher: "/((?!api|studio|admin|_next|_vercel|.*\\..*).*)",
+  // Everything except API routes, Studio, admin, Next internals, files with an extension
+  // and the share image (crawlers must get it without a locale redirect).
+  matcher: "/((?!api|studio|admin|_next|_vercel|.*opengraph-image|.*\\..*).*)",
 };

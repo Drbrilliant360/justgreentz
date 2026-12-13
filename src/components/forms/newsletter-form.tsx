@@ -1,31 +1,57 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { subscribeNewsletter } from "@/app/actions/newsletter";
 import { Honeypot } from "@/components/forms/form-field";
 import { TurnstileField } from "@/components/forms/turnstile-field";
-import { useActionForm } from "@/components/forms/use-action-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { newsletterSchema } from "@/lib/validation/newsletter";
+import { trackEvent } from "@/lib/analytics/events";
+import type { ActionResult } from "@/lib/forms/types";
 
-/** Footer newsletter sign-up with double opt-in (SPEC §11.6). Sits on the dark footer. */
+/**
+ * Footer newsletter sign-up with double opt-in (SPEC §11.6). Sits on the dark footer.
+ *
+ * It is on every page, so unlike the full forms it ships no validation library: the
+ * Server Action validates the one field and returns the translated message (SPEC §17).
+ */
 export function NewsletterForm() {
   const t = useTranslations();
-  const f = useActionForm({
-    formId: "newsletter",
-    successEvent: "newsletter_subscribe",
-    schema: newsletterSchema,
-    action: subscribeNewsletter,
-    defaultValues: { email: "" },
-  });
-  const { focusSummaryNode, focusSuccessNode } = f;
-  const error = f.error("email") ?? f.formError;
+  const locale = useLocale();
+  const [state, formAction, pending] = useActionState<
+    ActionResult | null,
+    FormData
+  >(subscribeNewsletter, null);
+  // True once React has attached to the form; lets tests know it is interactive.
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  // Controlled, so the address survives the form reset that follows a failed attempt.
+  const [email, setEmail] = useState("");
+  const statusRef = useRef<HTMLParagraphElement>(null);
+  const successRef = useRef<HTMLParagraphElement>(null);
 
-  if (f.state?.ok) {
+  // Move focus to the outcome so screen-reader and keyboard users are not left behind.
+  useEffect(() => {
+    if (!state) return;
+    (state.ok ? successRef : statusRef).current?.focus();
+    if (state.ok && state.notice !== "duplicate")
+      trackEvent("newsletter_subscribe");
+  }, [state]);
+
+  if (state?.ok) {
     return (
       <p
-        ref={focusSuccessNode}
+        ref={successRef}
         tabIndex={-1}
         role="status"
         className="max-w-md type-body font-bold text-lime-300"
@@ -35,39 +61,50 @@ export function NewsletterForm() {
     );
   }
 
+  const error = state
+    ? (state.fieldErrors?.email?.[0] ?? state.formError)
+    : undefined;
+
   return (
-    <form {...f.formProps} className="w-full max-w-md">
+    <form
+      action={formAction}
+      noValidate
+      data-hydrated={hydrated || undefined}
+      className="w-full max-w-md"
+    >
       <label
-        htmlFor={f.id("email")}
+        htmlFor="newsletter-email"
         className="mb-1.5 block type-small font-bold text-sand-50"
       >
         {t("Footer.emailLabel")}{" "}
-        <span className="font-medium">{f.requiredLabel}</span>
+        <span className="font-medium">{t("Common.required")}</span>
       </label>
       <div className="flex flex-col gap-3 sm:flex-row">
         <Input
-          id={f.id("email")}
+          id="newsletter-email"
+          name="email"
           type="email"
           autoComplete="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
           aria-required
           aria-invalid={error ? true : undefined}
           aria-describedby="newsletter-status"
-          {...f.register("email")}
         />
-        <Button type="submit" variant="onDark" disabled={f.pending}>
-          {f.pending ? f.sendingLabel : t("Footer.subscribe")}
+        <Button type="submit" variant="onDark" disabled={pending}>
+          {pending ? t("Forms.sending") : t("Footer.subscribe")}
         </Button>
       </div>
       <Honeypot />
-      <input type="hidden" name="locale" value={f.locale} />
+      <input type="hidden" name="locale" value={locale} />
       <TurnstileField
-        label={f.securityLabel}
-        locale={f.locale}
-        resetSignal={f.state && !f.state.ok ? f.state : undefined}
+        label={t("Forms.securityCheck")}
+        locale={locale}
+        resetSignal={state && !state.ok ? state : undefined}
       />
       <p
         id="newsletter-status"
-        ref={focusSummaryNode}
+        ref={statusRef}
         tabIndex={-1}
         role="alert"
         className="mt-2 min-h-5 type-small font-bold text-lime-300 outline-none"

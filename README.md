@@ -32,16 +32,17 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 
 ## Status
 
-| Phase (SPEC §21)              | State                                                       |
-| ----------------------------- | ----------------------------------------------------------- |
-| 0 — Foundation                | Done, except the Vercel project (needs the owner's account) |
-| 1 — Design system & app shell | Done                                                        |
-| 2 — CMS & content model       | Built; not yet run against a real Sanity project            |
-| 3 — Core pages                | Done (placeholder content)                                  |
-| 4 — Forms, database & email   | Built; real Neon, Resend and Turnstile not yet connected    |
-| 5 — Events & registration     | Built; calendar file not yet imported into a real calendar  |
-| 6 — Instagram & integrations  | Built; never run with a real Instagram token or on Vercel   |
-| 7–8                           | Not started                                                 |
+| Phase (SPEC §21)               | State                                                       |
+| ------------------------------ | ----------------------------------------------------------- |
+| 0 — Foundation                 | Done, except the Vercel project (needs the owner's account) |
+| 1 — Design system & app shell  | Done                                                        |
+| 2 — CMS & content model        | Built; not yet run against a real Sanity project            |
+| 3 — Core pages                 | Done (placeholder content)                                  |
+| 4 — Forms, database & email    | Built; real Neon, Resend and Turnstile not yet connected    |
+| 5 — Events & registration      | Built; calendar file not yet imported into a real calendar  |
+| 6 — Instagram & integrations   | Built; never run with a real Instagram token or on Vercel   |
+| 7 — Admin dashboard (optional) | Not started (needs a decision)                              |
+| 8 — Hardening & launch         | Headers, share image and handover docs done; launch pending |
 
 ## Connecting Sanity (one-time)
 
