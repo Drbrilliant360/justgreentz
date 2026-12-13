@@ -50,3 +50,50 @@ test("marked clicks send analytics events with no personal data", async ({
   const seen = await page.evaluate(() => sessionStorage.getItem("seen"));
   expect(JSON.parse(seen ?? "[]")).toEqual(["cta_join_cleanup_click"]);
 });
+
+test("security headers are set on pages and the Studio is not locked down", async ({
+  request,
+}) => {
+  const page = await request.get("/about");
+  const headers = page.headers();
+  const csp = headers["content-security-policy"] ?? "";
+  for (const part of [
+    "default-src 'self'",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+    "https://challenges.cloudflare.com",
+    "https://cdn.sanity.io",
+    "https://tile.openstreetmap.org",
+  ]) {
+    expect(csp).toContain(part);
+  }
+  expect(csp).not.toContain("unsafe-eval");
+  expect(headers["strict-transport-security"]).toContain("max-age=");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(headers["permissions-policy"]).toContain("camera=()");
+  expect(headers["x-powered-by"]).toBeUndefined();
+
+  const studio = await request.get("/studio");
+  expect(studio.headers()["content-security-policy"]).toBe(
+    "frame-ancestors 'self'",
+  );
+});
+
+test("every page has a share image that loads without a redirect", async ({
+  page,
+  request,
+}) => {
+  for (const route of ["/about", "/sw/about"]) {
+    await page.goto(route);
+    const url = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute("content");
+    expect(url).toBeTruthy();
+    const response = await request.get(new URL(url ?? "").pathname, {
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("image/png");
+  }
+});
