@@ -295,7 +295,15 @@
     "celebration": "Young climate activists celebrating together at The Climate Hub",
     "sdgPartners": "Partners and young people holding a Sustainable Development Goals banner",
     "marketOutreach": "A JustGreenTz volunteer with a megaphone talking with traders at a market",
-    "youthConference": "Participants listening at the Local Conference of Youth Tanzania"
+    "youthConference": "Participants listening at the Local Conference of Youth Tanzania",
+    "reportTeam": "Eight JustGreenTz team members in white JustGreenTz T-shirts giving a thumbs up",
+    "sayNoToPlastics": "Gloved hands held together with “Say no to plastics” written across them",
+    "schoolClimateSigns": "School students and JustGreenTz volunteers holding signs such as “Climate action now”, “Protect the planet” and “Go green”",
+    "sdgSigns": "Maria Mukami holding Sustainable Development Goal signs for Climate Action and Partnerships for the Goals",
+    "kindnessInAction": "Volunteers and partners standing behind bags of collected goods at the Kindness in Action charity event",
+    "awards2025": "The Ladies Connect Awards 2025 trophy for Best Female Environmental Activist beside the Tanzania Emerging Youth Awards winner card for Maria Mukami",
+    "teamOffice": "Ten JustGreenTz team members standing together outside an office building",
+    "handsCircle": "Gloved hands of cleanup volunteers joined in a circle against the sky"
   },
   "Nature": {
     "kilimanjaro": "Mount Kilimanjaro above the clouds",
@@ -400,7 +408,8 @@
     "groups": {
       "leadership": "Leadership",
       "team": "Team",
-      "advisors": "Advisors"
+      "advisors": "Advisors",
+      "ambassadors": "Ambassadors"
     },
     "details": "Organization details",
     "founded": "Founded",
@@ -445,7 +454,13 @@
     "listTitle": "All locations",
     "beforeAfter": "Before & after",
     "reports": "Reports & documents",
-    "download": "Download PDF"
+    "download": "Download PDF",
+    "localReports": {
+      "annual-report-2025": {
+        "title": "JustGreenTz 2025 Annual Report",
+        "description": "An overview of our work, achievements and lessons learned during 2025."
+      }
+    }
   },
   "GetInvolved": {
     "rolesTitle": "Volunteer roles",

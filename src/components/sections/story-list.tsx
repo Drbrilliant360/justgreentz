@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { StoryCard } from "@/components/cards/cards";
 import { Reveal } from "@/components/media/reveal";
 import { CmsImage, type CmsImageData } from "@/components/media/cms-image";
@@ -5,6 +6,7 @@ import {
   naturePhotos,
   storyFallbackPhotos,
 } from "@/lib/constants/nature-photos";
+import { photos, postPhotos } from "@/lib/constants/photos";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
@@ -45,7 +47,15 @@ export function StoryList({
   categoryLabel: (category: string | null) => string;
   scrollOnMobile?: boolean;
 }) {
-  return (
+  const alt = useTranslations("Photos");
+  const fallback = (slug: string | null) => {
+    const photoKey = postPhotos[slug ?? ""];
+    return photoKey ? { ...photos[photoKey], alt: alt(photoKey) } : undefined;
+  };
+  // In the mobile swipe strip, cards start off-screen sideways and would never be
+  // scrolled into view vertically, so the strip is revealed as one piece.
+  const Card = scrollOnMobile ? "div" : Reveal;
+  const list = (
     <ul
       className={cn(
         scrollOnMobile
@@ -60,7 +70,10 @@ export function StoryList({
             scrollOnMobile && "w-[80%] shrink-0 snap-start md:w-auto",
           )}
         >
-          <Reveal index={index % 3} className="h-full">
+          <Card
+            {...(scrollOnMobile ? {} : { index: index % 3 })}
+            className="h-full"
+          >
             <StoryCard
               title={post.title ?? ""}
               excerpt={post.excerpt ?? ""}
@@ -73,16 +86,17 @@ export function StoryList({
               image={
                 <CmsImage
                   image={post.image}
+                  fallback={fallback(post.slug) ?? fallbackPhoto(index)}
                   placeholderLabel={post.title ?? ""}
-                  fallback={fallbackPhoto(index)}
                   ratio="3/2"
                   sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 80vw"
                 />
               }
             />
-          </Reveal>
+          </Card>
         </li>
       ))}
     </ul>
   );
+  return scrollOnMobile ? <Reveal>{list}</Reveal> : list;
 }

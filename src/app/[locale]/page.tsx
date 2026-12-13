@@ -27,7 +27,7 @@ import { toLocale } from "@/i18n/locale";
 import { getHomePage } from "@/lib/content";
 import { getInstagramMedia } from "@/lib/instagram/fetch-media";
 import { joinCleanupHref } from "@/lib/constants/navigation";
-import { galleryPhotos } from "@/lib/constants/photos";
+import { galleryPhotos, partnerLogos } from "@/lib/constants/photos";
 import { site } from "@/lib/constants/site";
 import { getPhotos, getProgramPhotos } from "@/lib/photos";
 import { urlFor } from "@/lib/sanity/image";
@@ -283,6 +283,14 @@ export default async function HomePage({ params }: Props) {
                       alt={partner.name ?? ""}
                       loading="lazy"
                       className="h-12 w-auto"
+                    />
+                  ) : partnerLogos[partner.name ?? ""] ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- small logo; next/image would not shrink it further
+                    <img
+                      {...partnerLogos[partner.name ?? ""]}
+                      alt={partner.name ?? ""}
+                      loading="lazy"
+                      className="h-12 w-auto mix-blend-multiply"
                     />
                   ) : (
                     <span

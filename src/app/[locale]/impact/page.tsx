@@ -13,7 +13,7 @@ import {
 import { CtaBand, Timeline } from "@/components/sections/page-sections";
 import { toLocale } from "@/i18n/locale";
 import { getImpactPage } from "@/lib/content";
-import { pageHeroPhotos, photos } from "@/lib/constants/photos";
+import { localReports, pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { formatDate } from "@/lib/utils";
 import { ctaBandPhotos, naturePhotos } from "@/lib/constants/nature-photos";
@@ -58,9 +58,21 @@ export default async function ImpactPage({ params }: Props) {
       : [],
   );
   const pairs = (data?.beforeAfter ?? []).filter((pair) => pair.title);
-  const reports = (data?.reports ?? []).filter(
+  const cmsReports = (data?.reports ?? []).filter(
     (report) => report.title && report.url,
   );
+  // Until a report is uploaded in the CMS, offer the copies stored with the site.
+  const reports =
+    cmsReports.length > 0
+      ? cmsReports.map((report) => ({ ...report, url: `${report.url}?dl=` }))
+      : localReports.map((report) => ({
+          _id: report.id,
+          title: t(`Impact.localReports.${report.id}.title`),
+          description: t(`Impact.localReports.${report.id}.description`),
+          year: report.year,
+          url: report.url,
+          size: report.size,
+        }));
   const milestones = data?.about?.milestones ?? [];
   const regions = [
     ...new Set(locations.map((location) => location.region ?? "")),
@@ -228,7 +240,8 @@ export default async function ImpactPage({ params }: Props) {
                     <p className="mt-2 text-ink-600">{report.description}</p>
                   )}
                   <a
-                    href={`${report.url}?dl=`}
+                    href={report.url}
+                    download
                     className="mt-2 inline-flex min-h-11 items-center font-bold text-leaf-700 underline underline-offset-4 hover:text-forest-900"
                   >
                     {t("Impact.download")}

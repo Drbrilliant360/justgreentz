@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Container } from "@/components/layout/container";
 import { Section, SectionHeading } from "@/components/layout/section";
+import { photos, postPhotos } from "@/lib/constants/photos";
 import { CmsImage } from "@/components/media/cms-image";
 import { LeafFrame } from "@/components/media/leaf-frame";
 import { publishablePosts, StoryList } from "@/components/sections/story-list";
@@ -61,6 +62,7 @@ export default async function ArticlePage({ params }: Props) {
     getPost(locale, slug),
   ]);
   if (!post?.title) notFound();
+  const coverKey = postPhotos[slug];
 
   const category =
     post.category === "story" ||
@@ -133,6 +135,12 @@ export default async function ArticlePage({ params }: Props) {
           <LeafFrame className="parallax mt-8">
             <CmsImage
               image={post.image}
+              fallback={
+                coverKey && {
+                  ...photos[coverKey],
+                  alt: t(`Photos.${coverKey}`),
+                }
+              }
               placeholderLabel={post.title}
               ratio="16/9"
               sizes="(min-width: 896px) 832px, 100vw"

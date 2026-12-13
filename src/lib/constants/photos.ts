@@ -119,18 +119,151 @@ export const photos = {
     blurDataURL:
       "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMAAgAA4BaJQBOgCHM+//gAP7VDYAcnMEgiZRvTNdgg16RjcnyEZiweug0nw7cxvPeKihpdnDyqfZE4AA=",
   },
+  // Cropped from the JustGreenTz 2025 Annual Report (150 dpi pages; ask JGTZ for originals).
+  reportTeam: {
+    src: "/images/photos/report-team-thumbs-up.jpg",
+    width: 915,
+    height: 675,
+    blurDataURL:
+      "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoMAAkABABoJYwCdAEQ/iB+tTdwAAD9dyiPioPP6jYnNxltW2MhCgXcA3Bhu3HpUDnmvjcHvuHziqJuvSlEcSsljktWAwwAAAA=",
+  },
+  sayNoToPlastics: {
+    src: "/images/photos/say-no-to-plastics.jpg",
+    width: 562,
+    height: 557,
+    blurDataURL:
+      "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAgCdASoMAAwABABoJaACdIExF8hMl5TMGgAA/k0Bikcp2+uQW+qq7Znc2DMhwioPhzeNhJznlMvTR9z9E5jGnu9XHXJ1A+z5O8PswAA=",
+  },
+  schoolClimateSigns: {
+    src: "/images/photos/school-climate-signs.jpg",
+    width: 1240,
+    height: 663,
+    blurDataURL:
+      "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoMAAYABABoJYwCdADZlOfgAP61Y57CctRp9ZVPSFVcLlDWCk6ieyRhTMPXM6XaeRICBg1sAAA=",
+  },
+  sdgSigns: {
+    src: "/images/photos/sdg-climate-partnerships.jpg",
+    width: 1240,
+    height: 705,
+    blurDataURL:
+      "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoMAAcABABoJYgCdACpjGb3oAD+eOwePMTMjDZhxHCyL26QzeXLeFGisUP+M+EGn6z8xZkR6PTQAgCv1Tkn0ktBFaCbzgUsAAA=",
+  },
+  kindnessInAction: {
+    src: "/images/photos/kindness-in-action.jpg",
+    width: 594,
+    height: 383,
+    blurDataURL:
+      "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAgCdASoMAAgABABoJZACdAYp5banzOjIAAD0avuiLsr7Tx3uQUcmeBqvta7oFSaUCuetQBRjx/C7Xz+uE3jUPCAx3dfmxP1oAA==",
+  },
+  awards2025: {
+    src: "/images/photos/awards-2025.jpg",
+    width: 975,
+    height: 597,
+    blurDataURL:
+      "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAQCdASoMAAcABABoJQBOgBIgQgAAzXTFoK9W9BjLZb+3Pp03NfrM+FfbZIiF/YrmKxlCg4pziYLFNrBF8AAA",
+  },
+  teamOffice: {
+    src: "/images/photos/team-office.jpg",
+    width: 909,
+    height: 787,
+    blurDataURL:
+      "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoMAAoABABoJYwAApvsZl0AAP66hH8AGHI+ieTLv6iYpqHlRd/tDw0lruKMVlDuQ9VdXHIYn7PizbIH/tAAAA==",
+  },
+  handsCircle: {
+    src: "/images/photos/hands-circle.jpg",
+    width: 528,
+    height: 525,
+    blurDataURL:
+      "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAAwABABoJYwCdACUebgMgYAA++SbLWFNukURSVKESbPuBwmPtF+CXxSRCOup56SfJyl3jFfrEB691YMoAAAA",
+  },
 } as const satisfies Record<string, PhotoSource>;
 
 export type PhotoKey = keyof typeof photos;
 
 /** Card and detail-page photo per program slug (see the seed programs). */
 export const programPhotos: Partial<Record<string, PhotoKey>> = {
-  "plastic-free-communities": "wasteBins",
-  "water-justice": "oceanBootcamp",
-  "climate-education": "energyExchange",
-  "community-outreach": "communitySession",
+  "community-environmental-action": "wasteBins",
+  "climate-education": "schoolClimateSigns",
   "youth-women-leadership": "youngWomen",
+  partnerships: "kindnessInAction",
+  "water-justice": "oceanBootcamp",
 };
+
+/** Cover photo per news post slug while the CMS post has none. */
+export const postPhotos: Partial<Record<string, PhotoKey>> = {
+  "annual-report-2025": "reportTeam",
+  "two-awards-2025": "awards2025",
+  "ambassador-spotlight-debora-saguda": "sayNoToPlastics",
+  "kindness-in-action-season-2": "kindnessInAction",
+};
+
+const slugify = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-");
+
+/** Team and ambassador portraits from the 2025 Annual Report, keyed by the person's name. */
+const portraitNames = [
+  "Maria Mukami",
+  "Peter Mhando",
+  "Tumaini Kimbisa",
+  "Mary Raphael",
+  "Isihaka Zahiri",
+  "Irene Fadhili",
+  "Rahma Muhibu",
+  "Veronica Mnonje",
+  "Rich Benedicto",
+  "Anwar Ghusub Salum",
+  "Ummy Ramadhan",
+  "Brian Mapendo",
+  "Noreen Arnold Kimaro",
+  "Harrison Roman Mallya",
+  "Debora Edward Saguda",
+  "Luqmani Ally Seif",
+];
+
+/** A person's portrait while the CMS has no photo for them; the alt text is their name. */
+export function personPhoto(name: string | null | undefined) {
+  return name && portraitNames.includes(name)
+    ? { src: `/images/team/${slugify(name)}.jpg`, alt: name }
+    : undefined;
+}
+
+/** Partner logos as printed in the 2025 Annual Report, keyed by partner name. */
+export const partnerLogos: Partial<
+  Record<string, { src: string; width: number; height: number }>
+> = {
+  "AfriLead EduTourism Network": {
+    src: "/images/partners/afrilead.png",
+    width: 372,
+    height: 162,
+  },
+  ImpactMakers: {
+    src: "/images/partners/impactmakers.png",
+    width: 352,
+    height: 195,
+  },
+  "Social Aid Organization (SAO)": {
+    src: "/images/partners/sao.png",
+    width: 255,
+    height: 210,
+  },
+  Mojafam: { src: "/images/partners/mojafam.png", width: 237, height: 204 },
+  "YUNA UDSM Chapter": {
+    src: "/images/partners/yuna-udsm.png",
+    width: 204,
+    height: 198,
+  },
+  AfriNova: { src: "/images/partners/afrinova.png", width: 401, height: 180 },
+  MTanzania: { src: "/images/partners/mtanzania.png", width: 442, height: 132 },
+};
+
+/** Reports served from /public while none is uploaded in the CMS. */
+export const localReports = [
+  {
+    id: "annual-report-2025",
+    year: 2025,
+    url: "/reports/justgreentz-annual-report-2025.pdf",
+    size: 7_050_174,
+  },
+] as const;
 
 /** Home gallery while no gallery items are published in the CMS. */
 export const galleryPhotos: readonly PhotoKey[] = [
@@ -144,9 +277,9 @@ export const galleryPhotos: readonly PhotoKey[] = [
 
 /** Background photo for each inner page hero. */
 export const pageHeroPhotos = {
-  about: "teamGathering",
+  about: "reportTeam",
   ourWork: "marketCleanup",
-  impact: "sdgPartners",
+  impact: "sdgSigns",
   getInvolved: "treePlanting",
   volunteer: "seedlings",
   partner: "teamGathering",
