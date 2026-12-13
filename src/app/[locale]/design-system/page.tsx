@@ -61,7 +61,7 @@ export const metadata: Metadata = {
  * Internal reference page (SPEC §5.7): dev and preview only, noindex. Its labels are
  * developer documentation, so they are English-only and live here rather than in
  * messages/*.json. Sample content is either real draft copy from the messages files or
- * clearly marked "TBC:".
+ * obviously generic sample text.
  */
 const swatches = [
   ["forest-950", "bg-forest-950"],
@@ -119,7 +119,7 @@ export default async function DesignSystemPage({
   return (
     <>
       <AnnouncementBar
-        text="TBC: Announcement bar text"
+        text="Announcement bar text"
         href="/events"
         dismissLabel={t("Common.dismiss")}
       />
@@ -236,7 +236,7 @@ export default async function DesignSystemPage({
           <form className="grid max-w-3xl gap-6 md:grid-cols-2">
             <FormField
               id="ds-name"
-              label="TBC: Full name"
+              label="Full name"
               required
               requiredLabel={required}
             >
@@ -244,7 +244,7 @@ export default async function DesignSystemPage({
             </FormField>
             <FormField
               id="ds-phone"
-              label="TBC: Phone"
+              label="Phone"
               required
               requiredLabel={required}
               hint={t("Forms.phoneHint")}
@@ -260,7 +260,7 @@ export default async function DesignSystemPage({
               id="ds-email"
               label={t("Footer.emailLabel")}
               requiredLabel={required}
-              error="TBC: Error message example"
+              error="Error message example"
             >
               <Input
                 id="ds-email"
@@ -273,7 +273,7 @@ export default async function DesignSystemPage({
             </FormField>
             <FormField
               id="ds-region"
-              label="TBC: Region"
+              label="Region"
               required
               requiredLabel={required}
             >
@@ -288,7 +288,7 @@ export default async function DesignSystemPage({
             </FormField>
             <FormField
               id="ds-message"
-              label="TBC: Message"
+              label="Message"
               requiredLabel={required}
               className="md:col-span-2"
             >
@@ -296,14 +296,14 @@ export default async function DesignSystemPage({
             </FormField>
             <FormField
               id="ds-disabled"
-              label="TBC: Disabled field"
+              label="Disabled field"
               requiredLabel={required}
             >
               <Input id="ds-disabled" disabled defaultValue="—" />
             </FormField>
             <div className="md:col-span-2">
               <CheckboxGroup
-                legend="TBC: Interests"
+                legend="Interests"
                 name="ds-interests"
                 required
                 requiredLabel={required}
@@ -318,10 +318,10 @@ export default async function DesignSystemPage({
             </div>
             <div className="md:col-span-2">
               <RadioGroup
-                legend="TBC: Age range"
+                legend="Age range"
                 name="ds-age"
                 requiredLabel={required}
-                error="TBC: Group error example"
+                error="Group error example"
                 options={[
                   { value: "under_18", label: "< 18" },
                   { value: "18_24", label: "18–24" },
@@ -340,7 +340,7 @@ export default async function DesignSystemPage({
         <Block title="Form status panels">
           <div className="grid max-w-3xl gap-4 md:grid-cols-2">
             <FormStatus variant="success" title={t("Forms.successTitle")}>
-              <p>TBC: What happens next.</p>
+              <p>What happens next.</p>
             </FormStatus>
             <FormStatus variant="error" title={t("Forms.errorTitle")} />
           </div>
@@ -352,13 +352,13 @@ export default async function DesignSystemPage({
               items={[
                 {
                   id: "a",
-                  question: "TBC: Frequently asked question one?",
-                  answer: <p>TBC: Answer one.</p>,
+                  question: "Frequently asked question one?",
+                  answer: <p>Answer one.</p>,
                 },
                 {
                   id: "b",
-                  question: "TBC: Frequently asked question two?",
-                  answer: <p>TBC: Answer two.</p>,
+                  question: "Frequently asked question two?",
+                  answer: <p>Answer two.</p>,
                 },
               ]}
             />
@@ -411,8 +411,8 @@ export default async function DesignSystemPage({
         <Block title="StoryCard · EventCard · TeamCard · PartnerLogo">
           <div className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
             <StoryCard
-              title="TBC: Sample story title"
-              excerpt="TBC: One or two lines introducing the story."
+              title="Sample story title"
+              excerpt="One or two lines introducing the story."
               href="/news"
               category={t("Header.nav.news")}
               date={formatDate(sampleDate, locale)}
@@ -421,25 +421,25 @@ export default async function DesignSystemPage({
             />
             <div className="grid content-start gap-6">
               <EventCard
-                title="TBC: Sample cleanup"
+                title="Sample cleanup"
                 href="/events"
-                type="TBC: Cleanup"
+                type="Cleanup"
                 day="01"
                 month="Jun"
                 dateTime={sampleDate}
                 when={`${formatDate(sampleDate, locale)}, 09:00 EAT`}
-                place="TBC: Place"
+                place="Place"
                 seats={t("Events.seatsLeft", { count: 12 })}
               />
               <EventCard
-                title="TBC: Sample full event"
+                title="Sample full event"
                 href="/events"
-                type="TBC: Workshop"
+                type="Workshop"
                 day="14"
                 month="Jun"
                 dateTime="2026-06-14T06:00:00Z"
                 when="14 Jun 2026, 09:00 EAT"
-                place="TBC: Place"
+                place="Place"
                 seats={t("Events.seatsLeft", { count: 0 })}
               />
             </div>
@@ -527,14 +527,14 @@ export default async function DesignSystemPage({
             locale={locale}
             value={1234}
             suffix="+"
-            label="TBC: Sample stat"
+            label="Sample stat"
             note={t("Common.asOf", { date: formatDate(sampleDate, locale) })}
           />
-          <StatCounter locale={locale} value={56} label="TBC: Sample stat" />
+          <StatCounter locale={locale} value={56} label="Sample stat" />
           <StatCounter
             locale={locale}
             value={null}
-            label="TBC: Hidden stat (null)"
+            label="Hidden stat (null)"
           />
         </div>
       </Section>
