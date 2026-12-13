@@ -16,12 +16,14 @@ export async function sendEmail({
   content,
   replyTo,
   headers,
+  attachments,
 }: {
   template: string;
   to: string | undefined;
   content: EmailContent;
   replyTo?: string;
   headers?: Record<string, string>;
+  attachments?: { filename: string; content: string; contentType: string }[];
 }): Promise<boolean> {
   if (!to) return false;
   if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
@@ -42,6 +44,15 @@ export async function sendEmail({
       text,
       ...(replyTo ? { replyTo } : {}),
       ...(headers ? { headers } : {}),
+      ...(attachments
+        ? {
+            attachments: attachments.map((file) => ({
+              filename: file.filename,
+              content: Buffer.from(file.content, "utf8"),
+              contentType: file.contentType,
+            })),
+          }
+        : {}),
     });
     if (error) {
       console.error(`[email] ${template} failed: ${error.name}`);
