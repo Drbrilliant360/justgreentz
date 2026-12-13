@@ -111,7 +111,8 @@ describe("auditDocuments", () => {
     expect(
       findings.filter((finding) => finding.issue === "null stat"),
     ).toHaveLength(4);
-    expect(findings.length).toBeGreaterThan(30);
+    // The sample event and the four unknown stat labels are all that is still TBC.
+    expect(findings.length).toBeGreaterThan(8);
   });
 });
 
