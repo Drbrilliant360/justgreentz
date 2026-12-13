@@ -32,15 +32,18 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 
 ## Status
 
-| Phase (SPEC §21)              | State                                                       |
-| ----------------------------- | ----------------------------------------------------------- |
-| 0 — Foundation                | Done, except the Vercel project (needs the owner's account) |
-| 1 — Design system & app shell | Done                                                        |
-| 2 — CMS & content model       | Built; not yet run against a real Sanity project            |
-| 3 — Core pages                | Done (placeholder content)                                  |
-| 4 — Forms, database & email   | Built; real Neon, Resend and Turnstile not yet connected    |
-| 5 — Events & registration     | Built; calendar file not yet imported into a real calendar  |
-| 6–8                           | Not started                                                 |
+| Phase (SPEC §21)               | State                                                       |
+| ------------------------------ | ----------------------------------------------------------- |
+| 0 — Foundation                 | Done, except the Vercel project (needs the owner's account) |
+| 1 — Design system & app shell  | Done                                                        |
+| 2 — CMS & content model        | Built; not yet run against a real Sanity project            |
+| 3 — Core pages                 | Done (placeholder content)                                  |
+| 4 — Forms, database & email    | Built; real Neon, Resend and Turnstile not yet connected    |
+| 5 — Events & registration      | Built; calendar file not yet imported into a real calendar  |
+| 6 — Instagram & integrations   | Built; never run with a real Instagram token or on Vercel   |
+| 7 — Admin dashboard (optional) | Not started (needs a decision)                              |
+| 8 — Hardening & launch         | Headers, share image and handover docs done; launch pending |
+| 9 — Interaction feedback       | Done (added after the spec; see the commit message)         |
 
 ## Connecting Sanity (one-time)
 
@@ -67,6 +70,28 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 
 All of these are required in production: the build stops with a clear message if one is missing.
 The form browser tests need a Postgres database in `DATABASE_URL` and are skipped without one.
+
+## Connecting Instagram and analytics (one-time)
+
+The Home gallery shows the six latest posts from the JustGreenTz Instagram account. Until this
+is set up (or whenever Instagram is unreachable) it shows the CMS gallery instead.
+
+1. The Instagram account must be a professional (Business or Creator) account. In a Meta
+   developer app, generate a **long-lived access token** for it (Instagram API with Instagram
+   Login).
+2. Set `INSTAGRAM_INITIAL_ACCESS_TOKEN` to that token, `INSTAGRAM_TOKEN_KEY` to
+   `openssl rand -hex 32` and `CRON_SECRET` to another long random string. The token is copied
+   once into the database, encrypted; after that the environment copy is no longer read.
+3. `vercel.json` schedules `/api/cron/instagram-refresh` every Monday. It renews the token
+   (they expire after about 60 days) and only answers requests that carry `CRON_SECRET`.
+
+> The Instagram endpoints in `src/lib/instagram/api.ts` were written without access to Meta's
+> documentation and have not been called with a real token. Check them against Meta's current
+> docs before launch (SPEC §13).
+
+Vercel Web Analytics and Speed Insights load only on Vercel; enable both in the Vercel project.
+The custom events (SPEC §19) are listed in `src/lib/analytics/events.ts` and carry no personal
+data.
 
 ## Placeholders
 

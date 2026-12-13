@@ -20,6 +20,7 @@ export function ContactForm() {
   const requested = useSearchParams().get("subject")?.replace(/-/g, "_");
   const f = useActionForm({
     formId: "contact",
+    successEvent: "contact_submit_success",
     schema: contactSchema,
     action: submitContact,
     defaultValues: {

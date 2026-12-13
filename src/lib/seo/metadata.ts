@@ -37,7 +37,18 @@ export function pageMetadata({
       ...(title ? { title } : {}),
       ...(description ? { description } : {}),
       url: alternatesFor(path, locale).canonical as string,
-      ...(image ? { images: [{ url: image }] } : {}),
+      // A page's own openGraph block replaces the layout's, so the default share
+      // image has to be named again here.
+      images: [
+        image
+          ? { url: image }
+          : {
+              url: `/${locale === "sw" ? "sw" : "en"}/opengraph-image`,
+              width: 1200,
+              height: 630,
+              type: "image/png",
+            },
+      ],
     },
     twitter: { card: "summary_large_image" },
   };

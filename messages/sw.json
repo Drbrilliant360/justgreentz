@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "defaultTitle": "JustGreenTz — Tuilinde Tanzania iwe kijani na maji yetu yawe safi",
-    "description": "JustGreenTz ni shirika la mazingira linaloongozwa na vijana na wanawake nchini Tanzania, linalopambana na uchafuzi wa plastiki, kulinda maji na kuongoza hatua za tabianchi katika jamii."
+    "description": "JustGreenTz ni shirika la mazingira linaloongozwa na vijana na wanawake nchini Tanzania, linalopambana na uchafuzi wa plastiki, kulinda maji na kuongoza hatua za tabianchi katika jamii.",
+    "tagline": "Tuilinde Tanzania iwe kijani na maji yetu yawe safi"
   },
   "Common": {
     "skipToContent": "Ruka hadi maudhui makuu",
@@ -15,7 +16,9 @@
     "page": "Ukurasa {page}",
     "breadcrumbs": "Njia ya kurasa",
     "dismiss": "Funga",
-    "readMore": "Soma zaidi"
+    "readMore": "Soma zaidi",
+    "loadingPage": "Ukurasa unapakia",
+    "working": "Inashughulikia…"
   },
   "Header": {
     "homeLink": "JustGreenTz — mwanzo",
@@ -156,7 +159,9 @@
     "Gallery": {
       "eyebrow": "Picha",
       "title": "Matukio ya kazi zetu",
-      "follow": "Tufuate {handle}"
+      "follow": "Tufuate {handle}",
+      "postAlt": "Chapisho la Instagram la {handle}",
+      "video": "Video"
     },
     "Partners": {
       "title": "Mitandao na wadau"
@@ -257,7 +262,8 @@
       "rateLimited": "Majaribio ni mengi mno. Tafadhali subiri dakika chache kisha ujaribu tena.",
       "unavailable": "Fomu hii haipatikani kwa sasa. Tafadhali wasiliana nasi kupitia Instagram.",
       "generic": "Hitilafu imetokea upande wetu. Tafadhali jaribu tena.",
-      "registrationClosed": "Usajili wa tukio hili umefungwa."
+      "registrationClosed": "Usajili wa tukio hili umefungwa.",
+      "network": "Hatukuweza kufikia seva. Angalia mtandao wako kisha ujaribu tena — ulichoandika bado kipo."
     },
     "errorSummary": "{count, plural, one {Tafadhali rekebisha sehemu #} other {Tafadhali rekebisha sehemu #}}",
     "sending": "Inatuma…",

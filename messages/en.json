@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "defaultTitle": "JustGreenTz — Keeping Tanzania green and its waters clean",
-    "description": "JustGreenTz is a youth- and women-led environmental organization in Tanzania fighting plastic pollution, protecting water and leading climate action in communities."
+    "description": "JustGreenTz is a youth- and women-led environmental organization in Tanzania fighting plastic pollution, protecting water and leading climate action in communities.",
+    "tagline": "Keeping Tanzania green and its waters clean"
   },
   "Common": {
     "skipToContent": "Skip to main content",
@@ -15,7 +16,9 @@
     "page": "Page {page}",
     "breadcrumbs": "Breadcrumbs",
     "dismiss": "Dismiss",
-    "readMore": "Read more"
+    "readMore": "Read more",
+    "loadingPage": "Loading page",
+    "working": "Working…"
   },
   "Header": {
     "homeLink": "JustGreenTz — home",
@@ -156,7 +159,9 @@
     "Gallery": {
       "eyebrow": "Gallery",
       "title": "Moments from our work",
-      "follow": "Follow {handle}"
+      "follow": "Follow {handle}",
+      "postAlt": "Instagram post by {handle}",
+      "video": "Video"
     },
     "Partners": {
       "title": "Networks & partners"
@@ -257,7 +262,8 @@
       "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
       "unavailable": "This form is not available right now. Please reach us on Instagram.",
       "generic": "Something went wrong on our side. Please try again.",
-      "registrationClosed": "Registration for this event is closed."
+      "registrationClosed": "Registration for this event is closed.",
+      "network": "We could not reach the server. Check your internet connection and try again — what you typed is still here."
     },
     "errorSummary": "{count, plural, one {Please fix # field} other {Please fix # fields}}",
     "sending": "Sending…",
