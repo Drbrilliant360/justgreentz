@@ -3,6 +3,7 @@ import { Section } from "@/components/layout/section";
 import { PageHero } from "@/components/sections/hero";
 import { hasRichText, RichText } from "@/components/utility/rich-text";
 import { toLocale } from "@/i18n/locale";
+import { naturePhotos, plainHeroPhotos } from "@/lib/constants/nature-photos";
 import { getLegalPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { formatDate } from "@/lib/utils";
@@ -35,6 +36,7 @@ export function createLegalPage(slug: "privacy" | "safeguarding") {
         <PageHero
           title={page?.title ?? t(`Pages.${slug}.title`)}
           lede={t(`Pages.${slug}.lede`)}
+          image={naturePhotos[plainHeroPhotos.legal]}
         />
         <Section>
           {page?.lastUpdated && (

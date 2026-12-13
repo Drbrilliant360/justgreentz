@@ -16,6 +16,7 @@ import { getImpactPage } from "@/lib/content";
 import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { formatDate } from "@/lib/utils";
+import { ctaBandPhotos, naturePhotos } from "@/lib/constants/nature-photos";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -245,6 +246,7 @@ export default async function ImpactPage({ params }: Props) {
         text={t("About.ctaText")}
         cta={t("About.ctaButton")}
         href="/get-involved"
+        image={naturePhotos[ctaBandPhotos.impact]}
       />
     </>
   );

@@ -17,6 +17,7 @@ const staticPaths = [
   "/contact",
   "/privacy",
   "/safeguarding",
+  "/credits",
 ];
 
 /** All static routes × both locales, plus programs, posts and events (SPEC §15). */

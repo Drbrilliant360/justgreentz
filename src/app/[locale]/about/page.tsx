@@ -18,6 +18,11 @@ import { getAboutPage, getSiteSettings } from "@/lib/content";
 import { site } from "@/lib/constants/site";
 import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
+import {
+  blueCommunityPhoto,
+  ctaBandPhotos,
+  naturePhotos,
+} from "@/lib/constants/nature-photos";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -224,7 +229,7 @@ export default async function AboutPage({ params }: Props) {
         cta={t("Home.BlueCommunity.cta")}
         href={site.blueCommunity.profileUrl}
         externalLabel={t("Common.externalLink")}
-        image={photos.beachCleanup}
+        image={naturePhotos[blueCommunityPhoto]}
       />
 
       <Section className="py-12 md:py-16 lg:py-20">
@@ -251,6 +256,7 @@ export default async function AboutPage({ params }: Props) {
         text={t("About.ctaText")}
         cta={t("About.ctaButton")}
         href="/get-involved"
+        image={naturePhotos[ctaBandPhotos.about]}
       />
     </>
   );

@@ -64,7 +64,8 @@
     "rights": "© {year} JustGreenTz",
     "registration": "Namba ya Usajili {number}",
     "privacy": "Faragha",
-    "safeguarding": "Ulinzi na Usalama"
+    "safeguarding": "Ulinzi na Usalama",
+    "credits": "Shukrani za picha"
   },
   "WhatsApp": {
     "label": "Ongea na JustGreenTz kwenye WhatsApp",
@@ -223,6 +224,10 @@
     "safeguarding": {
       "title": "Ulinzi na Usalama",
       "lede": "Jinsi tunavyowalinda watoto na watu wazima katika shughuli zetu."
+    },
+    "credits": {
+      "title": "Shukrani za picha",
+      "lede": "Wapiga picha wa mandhari ambao kazi zao zinaonekana kwenye tovuti hii."
     }
   },
   "NotFound": {
@@ -291,6 +296,23 @@
     "sdgPartners": "Wadau na vijana wakiwa wameshika bango la Malengo ya Maendeleo Endelevu",
     "marketOutreach": "Mjitoleaji wa JustGreenTz mwenye kipaza sauti akizungumza na wafanyabiashara sokoni",
     "youthConference": "Washiriki wakisikiliza kwenye Kongamano la Vijana Tanzania (LCOY)"
+  },
+  "Nature": {
+    "kilimanjaro": "Mlima Kilimanjaro juu ya mawingu",
+    "ngorongoroCraterLake": "Ardhioevu chini ya ukuta wa kreta, Hifadhi ya Ngorongoro",
+    "maraRiverDawn": "Mto Mara wakati wa mawio, kaskazini mwa Serengeti",
+    "tarangireBaobab": "Mbuyu, Hifadhi ya Taifa ya Tarangire",
+    "serengetiAcacia": "Mti mmoja kwenye savana, kaskazini mwa Serengeti",
+    "jozaniFernForest": "Feri chini ya miti ya mkangazi, msitu wa Jozani, Zanzibar",
+    "zanzibarMangroveCreek": "Kijito kinachopita katikati ya mikoko, Zanzibar",
+    "kizimkaziPalmBeach": "Minazi ufukweni karibu na Kizimkazi, Zanzibar",
+    "usambaraClouds": "Milima ya Usambara juu ya mawingu"
+  },
+  "Credits": {
+    "intro": "Picha za shughuli zetu ni za JustGreenTz yenyewe. Picha za mandhari ya Tanzania zilizo hapa chini zinatoka Wikimedia Commons na zimetolewa na wapiga picha wake kwa leseni za Creative Commons.",
+    "by": "Picha: {author}",
+    "source": "Picha halisi kwenye Wikimedia Commons",
+    "changes": "Kila picha ya mandhari imepunguzwa ukubwa na kubanwa kwa ajili ya wavuti, na baadhi zimekatwa au kutiwa giza pale zinapokaa nyuma ya maandishi. Zinaendelea kupatikana kwa leseni ile ile ya picha halisi."
   },
   "Events": {
     "seatsLeft": "{count, plural, =0 {Imejaa — jiunge na orodha ya kusubiri} one {Nafasi # imebaki} other {Nafasi # zimebaki}}",

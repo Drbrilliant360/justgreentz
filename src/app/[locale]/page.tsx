@@ -27,11 +27,15 @@ import { toLocale } from "@/i18n/locale";
 import { getHomePage } from "@/lib/content";
 import { getInstagramMedia } from "@/lib/instagram/fetch-media";
 import { joinCleanupHref } from "@/lib/constants/navigation";
-import { galleryPhotos, photos } from "@/lib/constants/photos";
+import { galleryPhotos } from "@/lib/constants/photos";
 import { site } from "@/lib/constants/site";
 import { getPhotos, getProgramPhotos } from "@/lib/photos";
 import { urlFor } from "@/lib/sanity/image";
 import { pageMetadata } from "@/lib/seo/metadata";
+import {
+  blueCommunityPhoto,
+  naturePhotos,
+} from "@/lib/constants/nature-photos";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -176,7 +180,7 @@ export default async function HomePage({ params }: Props) {
         cta={t("Home.BlueCommunity.cta")}
         href={site.blueCommunity.profileUrl}
         externalLabel={t("Common.externalLink")}
-        image={photos.beachCleanup}
+        image={naturePhotos[blueCommunityPhoto]}
       />
 
       {quote?.quote && quote.person?.name && (

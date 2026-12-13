@@ -64,7 +64,8 @@
     "rights": "© {year} JustGreenTz",
     "registration": "Registration No. {number}",
     "privacy": "Privacy",
-    "safeguarding": "Safeguarding"
+    "safeguarding": "Safeguarding",
+    "credits": "Photo credits"
   },
   "WhatsApp": {
     "label": "Chat with JustGreenTz on WhatsApp",
@@ -223,6 +224,10 @@
     "safeguarding": {
       "title": "Safeguarding",
       "lede": "How we keep children and adults safe in our activities."
+    },
+    "credits": {
+      "title": "Photo credits",
+      "lede": "The landscape photographers whose work appears on this site."
     }
   },
   "NotFound": {
@@ -291,6 +296,23 @@
     "sdgPartners": "Partners and young people holding a Sustainable Development Goals banner",
     "marketOutreach": "A JustGreenTz volunteer with a megaphone talking with traders at a market",
     "youthConference": "Participants listening at the Local Conference of Youth Tanzania"
+  },
+  "Nature": {
+    "kilimanjaro": "Mount Kilimanjaro above the clouds",
+    "ngorongoroCraterLake": "Wetland below the crater wall, Ngorongoro Conservation Area",
+    "maraRiverDawn": "The Mara River at sunrise, northern Serengeti",
+    "tarangireBaobab": "Baobab tree, Tarangire National Park",
+    "serengetiAcacia": "A lone tree on the savanna, northern Serengeti",
+    "jozaniFernForest": "Ferns beneath mahogany trees, Jozani forest, Zanzibar",
+    "zanzibarMangroveCreek": "A creek through the mangroves, Zanzibar",
+    "kizimkaziPalmBeach": "Coconut palms on the shore near Kizimkazi, Zanzibar",
+    "usambaraClouds": "The Usambara Mountains above the clouds"
+  },
+  "Credits": {
+    "intro": "Photos of our activities are JustGreenTz's own. The Tanzanian landscapes below come from Wikimedia Commons and are shared by their photographers under Creative Commons licences.",
+    "by": "Photo: {author}",
+    "source": "Original on Wikimedia Commons",
+    "changes": "Each landscape has been resized and recompressed for the web, and some are cropped or darkened where they sit behind text. They remain available under the same licence as the original."
   },
   "Events": {
     "seatsLeft": "{count, plural, =0 {Full — join the waitlist} one {# seat left} other {# seats left}}",

@@ -157,7 +157,12 @@ export async function SiteFooter({ settings }: { settings: FooterSettings }) {
               </>
             )}
           </p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6">
+            <li>
+              <Link href="/credits" className={linkClasses}>
+                {t("credits")}
+              </Link>
+            </li>
             <li>
               <Link href="/privacy" className={linkClasses}>
                 {t("privacy")}

@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/locale";
 import { getDb } from "@/lib/db";
 import { isUnsubscribeToken } from "@/lib/forms/newsletter";
+import { naturePhotos, plainHeroPhotos } from "@/lib/constants/nature-photos";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -59,7 +60,10 @@ export default async function NewsletterUnsubscribePage({
 
   return (
     <>
-      <PageHero title={t("title")} />
+      <PageHero
+        title={t("title")}
+        image={naturePhotos[plainHeroPhotos.newsletter]}
+      />
       <Section>
         <div className="max-w-2xl">
           {done ? (
