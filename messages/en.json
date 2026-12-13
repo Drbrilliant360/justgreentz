@@ -1,0 +1,202 @@
+{
+  "Metadata": {
+    "defaultTitle": "JustGreenTz — Keeping Tanzania green and its waters clean",
+    "description": "JustGreenTz is a youth- and women-led environmental organization in Tanzania fighting plastic pollution, protecting water and leading climate action in communities."
+  },
+  "Common": {
+    "skipToContent": "Skip to main content",
+    "learnMore": "Learn more",
+    "required": "(required)",
+    "externalLink": "opens in a new tab",
+    "asOf": "as of {date}",
+    "previous": "Previous",
+    "next": "Next",
+    "pagination": "Pagination",
+    "page": "Page {page}",
+    "breadcrumbs": "Breadcrumbs",
+    "dismiss": "Dismiss",
+    "readMore": "Read more"
+  },
+  "Header": {
+    "homeLink": "JustGreenTz — home",
+    "mainNav": "Main",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "ourWork": "Our Work",
+      "impact": "Impact",
+      "getInvolved": "Get Involved",
+      "newsEvents": "News & Events",
+      "news": "News",
+      "events": "Events",
+      "contact": "Contact"
+    },
+    "cta": "Join a Cleanup",
+    "ctaShort": "Join",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Menu",
+    "menuDescription": "Site navigation, language and contact links"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "sw": "Kiswahili"
+  },
+  "Footer": {
+    "mission": "Young people and women protecting Tanzania's land, water and climate.",
+    "blueCommunity": "Proud Blue Community since June 2026",
+    "explore": "Explore",
+    "getInvolved": "Get involved",
+    "contact": "Contact",
+    "volunteer": "Volunteer",
+    "joinCleanup": "Join a Cleanup",
+    "partner": "Partner with us",
+    "contactUs": "Contact us",
+    "followInstagram": "Follow {handle} on Instagram",
+    "newsletterTitle": "Stay in the loop",
+    "newsletterText": "Cleanups, events and stories — straight to your inbox.",
+    "emailLabel": "Email address",
+    "subscribe": "Subscribe",
+    "newsletterSoon": "Newsletter sign-up opens soon. Follow us on Instagram in the meantime.",
+    "rights": "© {year} JustGreenTz",
+    "registration": "Registration No. {number}",
+    "privacy": "Privacy",
+    "safeguarding": "Safeguarding"
+  },
+  "WhatsApp": {
+    "label": "Chat with JustGreenTz on WhatsApp",
+    "prefill": "Hello JustGreenTz! I would like to know more about your work."
+  },
+  "Home": {
+    "Hero": {
+      "eyebrow": "Youth- & women-led · Tanzania",
+      "title": "Keeping Tanzania green — and its waters clean.",
+      "lede": "JustGreenTz brings young people and women together to fight plastic pollution, protect our water and lead climate action in our communities.",
+      "primaryCta": "Join a Cleanup",
+      "secondaryCta": "See our work",
+      "imageLabel": "Hero photo — cleanup in action",
+      "badge": "Blue Community since June 2026"
+    },
+    "Mission": {
+      "statement": "We promote environmental protection, climate action and sustainable community development — led by young people and women.",
+      "land": {
+        "title": "Clean Land",
+        "text": "Community cleanups and better waste management where we live, learn and trade."
+      },
+      "water": {
+        "title": "Clean Water",
+        "text": "Protecting water bodies and standing up for water as a human right."
+      },
+      "climate": {
+        "title": "Climate Action",
+        "text": "Education and advocacy that turn concern into local action."
+      }
+    },
+    "Programs": {
+      "eyebrow": "What we do",
+      "title": "Our programs",
+      "lede": "Working titles — to be confirmed with the JustGreenTz team.",
+      "plasticFree": {
+        "title": "Plastic-Free Communities",
+        "summary": "Cleanups, waste management and awareness on sorting and recycling."
+      },
+      "waterJustice": {
+        "title": "Water Justice",
+        "summary": "Protecting water bodies and the right to safe water and sanitation."
+      },
+      "climateEducation": {
+        "title": "Climate Education",
+        "summary": "Climate literacy in schools and universities, and youth clubs."
+      },
+      "communityOutreach": {
+        "title": "Community Outreach",
+        "summary": "Meeting people in markets, hospitals and public spaces."
+      },
+      "leadership": {
+        "title": "Youth & Women Leadership",
+        "summary": "Training young people and women to lead change."
+      }
+    },
+    "BlueCommunity": {
+      "eyebrow": "Blue Community",
+      "title": "Water is a human right.",
+      "text": "Since June 2026, JustGreenTz is a proud Blue Community — committed to protecting water as a human right and a public good, and to clean, accessible water and sanitation for everyone.",
+      "cta": "Read about our commitment"
+    },
+    "GetInvolved": {
+      "eyebrow": "Get involved",
+      "title": "There is a place for you.",
+      "volunteer": {
+        "title": "Volunteer",
+        "text": "Give your time and skills to a cleaner, greener Tanzania."
+      },
+      "cleanup": {
+        "title": "Join a Cleanup",
+        "text": "Bring a friend and spend a morning making a visible difference."
+      },
+      "partner": {
+        "title": "Partner with us",
+        "text": "Schools, organizations and companies: let's work together."
+      }
+    }
+  },
+  "Pages": {
+    "comingSoon": "This page is being prepared. Please check back soon.",
+    "about": {
+      "title": "About JustGreenTz",
+      "lede": "A youth- and women-led environmental organization, founded in Tanzania in May 2025."
+    },
+    "ourWork": {
+      "title": "Our work",
+      "lede": "Awareness and community action in schools, universities, markets, hospitals and public spaces."
+    },
+    "impact": {
+      "title": "Our impact",
+      "lede": "What we have done so far, and where."
+    },
+    "getInvolved": {
+      "title": "Get involved",
+      "lede": "Volunteer, join a cleanup or partner with us."
+    },
+    "events": {
+      "title": "Events",
+      "lede": "Cleanups, workshops and school visits you can join."
+    },
+    "news": {
+      "title": "News & stories",
+      "lede": "Updates from JustGreenTz and the communities we work with."
+    },
+    "contact": {
+      "title": "Contact us",
+      "lede": "Questions, school visits, partnerships or media — we would love to hear from you."
+    }
+  },
+  "NotFound": {
+    "title": "This page has drifted away.",
+    "text": "We could not find the page you were looking for. Try one of these instead:",
+    "home": "Home",
+    "events": "Events",
+    "contact": "Contact"
+  },
+  "Error": {
+    "title": "Something went wrong.",
+    "text": "Sorry — the page could not be loaded. Please try again.",
+    "retry": "Try again",
+    "contact": "Contact us"
+  },
+  "Forms": {
+    "consent": "I agree to JustGreenTz using my details as described in the <link>Privacy Notice</link>.",
+    "phoneHint": "For example 0712 345 678",
+    "successTitle": "Thank you!",
+    "errorTitle": "Please check the form"
+  },
+  "Media": {
+    "beforeAfterLabel": "Show more of the before or after photo",
+    "before": "Before",
+    "after": "After"
+  },
+  "Events": {
+    "seatsLeft": "{count, plural, =0 {Full — join the waitlist} one {# seat left} other {# seats left}}"
+  }
+}

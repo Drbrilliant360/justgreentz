@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Design tokens — SPEC §5. If JGTZ supplies a brand guide, re-map values here only. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-forest-950: #0b2b20;
+  --color-forest-900: #0f3d2e;
+  --color-leaf-700: #2e7d3a;
+  --color-leaf-500: #3fa34d; /* decorative only — never under white text */
+  --color-leaf-100: #e4f2e2;
+  --color-lime-300: #c8e26b;
+  --color-water-800: #0b4f75;
+  --color-water-700: #176a9c;
+  --color-water-100: #e3f1f9;
+  --color-sand-50: #faf6ee;
+  --color-sand-200: #efe6d3;
+  --color-ink-900: #14201b;
+  --color-ink-600: #4a5a53;
+  --color-mist-300: #a9c2b6;
+  --color-sun-400: #f2a93b;
+  --color-danger-700: #b42318;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-card:
+    0 1px 2px rgb(15 61 46 / 0.06), 0 8px 24px rgb(15 61 46 / 0.08);
+
+  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-bricolage), var(--font-manrope), ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+/* Type scale — SPEC §5.3 */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1.6rem + 5vw, 5rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.5rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+@utility type-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 500;
+}
+@utility type-eyebrow {
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Signature "leaf corner" shape — SPEC §5.4 */
+@utility rounded-leaf {
+  border-radius: 24px 4px 24px 4px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: var(--color-sand-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-leaf-700);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-lime-300);
+  }
+  ::selection {
+    background: var(--color-lime-300);
+    color: var(--color-forest-900);
+  }
+}
+
+/* Scroll reveal: only hides content when scripting is on and motion is welcome. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 400ms var(--ease-brand),
+      transform 400ms var(--ease-brand);
+  }
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

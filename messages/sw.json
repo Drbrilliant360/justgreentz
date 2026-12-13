@@ -1,0 +1,202 @@
+{
+  "Metadata": {
+    "defaultTitle": "JustGreenTz — Tuilinde Tanzania iwe kijani na maji yetu yawe safi",
+    "description": "JustGreenTz ni shirika la mazingira linaloongozwa na vijana na wanawake nchini Tanzania, linalopambana na uchafuzi wa plastiki, kulinda maji na kuongoza hatua za tabianchi katika jamii."
+  },
+  "Common": {
+    "skipToContent": "Ruka hadi maudhui makuu",
+    "learnMore": "Jifunze zaidi",
+    "required": "(lazima)",
+    "externalLink": "inafunguka katika kichupo kipya",
+    "asOf": "hadi {date}",
+    "previous": "Iliyotangulia",
+    "next": "Inayofuata",
+    "pagination": "Kurasa",
+    "page": "Ukurasa {page}",
+    "breadcrumbs": "Njia ya kurasa",
+    "dismiss": "Funga",
+    "readMore": "Soma zaidi"
+  },
+  "Header": {
+    "homeLink": "JustGreenTz — mwanzo",
+    "mainNav": "Kuu",
+    "nav": {
+      "home": "Mwanzo",
+      "about": "Kuhusu Sisi",
+      "ourWork": "Kazi Zetu",
+      "impact": "Matokeo",
+      "getInvolved": "Shiriki Nasi",
+      "newsEvents": "Habari na Matukio",
+      "news": "Habari",
+      "events": "Matukio",
+      "contact": "Wasiliana Nasi"
+    },
+    "cta": "Shiriki Usafi",
+    "ctaShort": "Shiriki",
+    "openMenu": "Fungua menyu",
+    "closeMenu": "Funga menyu",
+    "menuTitle": "Menyu",
+    "menuDescription": "Kurasa za tovuti, lugha na mawasiliano"
+  },
+  "LanguageSwitcher": {
+    "label": "Lugha",
+    "en": "English",
+    "sw": "Kiswahili"
+  },
+  "Footer": {
+    "mission": "Vijana na wanawake wanaolinda ardhi, maji na tabianchi ya Tanzania.",
+    "blueCommunity": "Blue Community tangu Juni 2026",
+    "explore": "Gundua",
+    "getInvolved": "Shiriki nasi",
+    "contact": "Mawasiliano",
+    "volunteer": "Jitolee",
+    "joinCleanup": "Shiriki Usafi",
+    "partner": "Shirikiana nasi",
+    "contactUs": "Wasiliana nasi",
+    "followInstagram": "Tufuate {handle} kwenye Instagram",
+    "newsletterTitle": "Pata habari zetu",
+    "newsletterText": "Usafi, matukio na simulizi — moja kwa moja kwenye barua pepe yako.",
+    "emailLabel": "Barua pepe",
+    "subscribe": "Jiunge",
+    "newsletterSoon": "Usajili wa jarida utafunguliwa hivi karibuni. Kwa sasa tufuate kwenye Instagram.",
+    "rights": "© {year} JustGreenTz",
+    "registration": "Namba ya Usajili {number}",
+    "privacy": "Faragha",
+    "safeguarding": "Ulinzi na Usalama"
+  },
+  "WhatsApp": {
+    "label": "Ongea na JustGreenTz kwenye WhatsApp",
+    "prefill": "Habari JustGreenTz! Ningependa kujua zaidi kuhusu kazi zenu."
+  },
+  "Home": {
+    "Hero": {
+      "eyebrow": "Inaongozwa na vijana na wanawake · Tanzania",
+      "title": "Tuilinde Tanzania iwe kijani — na maji yetu yawe safi.",
+      "lede": "JustGreenTz inawaunganisha vijana na wanawake kupambana na uchafuzi wa plastiki, kulinda maji yetu na kuongoza hatua za tabianchi katika jamii zetu.",
+      "primaryCta": "Shiriki Usafi",
+      "secondaryCta": "Tazama kazi zetu",
+      "imageLabel": "Picha kuu — usafi ukiendelea",
+      "badge": "Blue Community tangu Juni 2026"
+    },
+    "Mission": {
+      "statement": "Tunahamasisha utunzaji wa mazingira, hatua za tabianchi na maendeleo endelevu ya jamii — tukiongozwa na vijana na wanawake.",
+      "land": {
+        "title": "Ardhi Safi",
+        "text": "Usafi wa jamii na usimamizi bora wa taka mahali tunapoishi, kusoma na kufanya biashara."
+      },
+      "water": {
+        "title": "Maji Safi",
+        "text": "Kulinda vyanzo vya maji na kutetea maji kama haki ya binadamu."
+      },
+      "climate": {
+        "title": "Hatua za Tabianchi",
+        "text": "Elimu na utetezi unaogeuza wasiwasi kuwa vitendo katika jamii."
+      }
+    },
+    "Programs": {
+      "eyebrow": "Tunachofanya",
+      "title": "Programu zetu",
+      "lede": "Majina ya muda — yatathibitishwa na timu ya JustGreenTz.",
+      "plasticFree": {
+        "title": "Jamii Bila Plastiki",
+        "summary": "Usafi, usimamizi wa taka na elimu ya kutenganisha na kurejeleza taka."
+      },
+      "waterJustice": {
+        "title": "Haki ya Maji",
+        "summary": "Kulinda vyanzo vya maji na haki ya maji safi na usafi wa mazingira."
+      },
+      "climateEducation": {
+        "title": "Elimu ya Tabianchi",
+        "summary": "Uelewa wa tabianchi shuleni na vyuoni, na klabu za vijana."
+      },
+      "communityOutreach": {
+        "title": "Kuifikia Jamii",
+        "summary": "Kukutana na watu sokoni, hospitalini na maeneo ya umma."
+      },
+      "leadership": {
+        "title": "Uongozi wa Vijana na Wanawake",
+        "summary": "Kuwajengea vijana na wanawake uwezo wa kuongoza mabadiliko."
+      }
+    },
+    "BlueCommunity": {
+      "eyebrow": "Blue Community",
+      "title": "Maji ni haki ya binadamu.",
+      "text": "Tangu Juni 2026, JustGreenTz ni Blue Community — tumejitolea kulinda maji kama haki ya binadamu na mali ya umma, na kuhakikisha maji safi na usafi wa mazingira kwa kila mtu.",
+      "cta": "Soma kuhusu ahadi yetu"
+    },
+    "GetInvolved": {
+      "eyebrow": "Shiriki nasi",
+      "title": "Kuna nafasi kwa ajili yako.",
+      "volunteer": {
+        "title": "Jitolee",
+        "text": "Toa muda na ujuzi wako kwa Tanzania safi na ya kijani."
+      },
+      "cleanup": {
+        "title": "Shiriki Usafi",
+        "text": "Njoo na rafiki, tumia asubuhi moja kuleta mabadiliko yanayoonekana."
+      },
+      "partner": {
+        "title": "Shirikiana nasi",
+        "text": "Shule, mashirika na makampuni: tufanye kazi pamoja."
+      }
+    }
+  },
+  "Pages": {
+    "comingSoon": "Ukurasa huu unaandaliwa. Tafadhali rudi tena hivi karibuni.",
+    "about": {
+      "title": "Kuhusu JustGreenTz",
+      "lede": "Shirika la mazingira linaloongozwa na vijana na wanawake, lililoanzishwa Tanzania Mei 2025."
+    },
+    "ourWork": {
+      "title": "Kazi zetu",
+      "lede": "Elimu na ushirikishwaji wa jamii shuleni, vyuoni, sokoni, hospitalini na maeneo ya umma."
+    },
+    "impact": {
+      "title": "Matokeo yetu",
+      "lede": "Tulichofanya hadi sasa, na wapi."
+    },
+    "getInvolved": {
+      "title": "Shiriki nasi",
+      "lede": "Jitolee, shiriki usafi au shirikiana nasi."
+    },
+    "events": {
+      "title": "Matukio",
+      "lede": "Usafi, warsha na ziara za shule unazoweza kushiriki."
+    },
+    "news": {
+      "title": "Habari na simulizi",
+      "lede": "Taarifa kutoka JustGreenTz na jamii tunazofanya nazo kazi."
+    },
+    "contact": {
+      "title": "Wasiliana nasi",
+      "lede": "Maswali, ziara za shule, ushirikiano au vyombo vya habari — tungependa kusikia kutoka kwako."
+    }
+  },
+  "NotFound": {
+    "title": "Ukurasa huu haupatikani.",
+    "text": "Hatukuweza kupata ukurasa uliokuwa unautafuta. Jaribu mojawapo ya hizi:",
+    "home": "Mwanzo",
+    "events": "Matukio",
+    "contact": "Wasiliana Nasi"
+  },
+  "Error": {
+    "title": "Hitilafu imetokea.",
+    "text": "Samahani — ukurasa haukuweza kufunguka. Tafadhali jaribu tena.",
+    "retry": "Jaribu tena",
+    "contact": "Wasiliana nasi"
+  },
+  "Forms": {
+    "consent": "Ninakubali JustGreenTz kutumia taarifa zangu kama ilivyoelezwa katika <link>Taarifa ya Faragha</link>.",
+    "phoneHint": "Kwa mfano 0712 345 678",
+    "successTitle": "Asante!",
+    "errorTitle": "Tafadhali kagua fomu"
+  },
+  "Media": {
+    "beforeAfterLabel": "Onyesha zaidi picha ya kabla au ya baada",
+    "before": "Kabla",
+    "after": "Baada"
+  },
+  "Events": {
+    "seatsLeft": "{count, plural, =0 {Imejaa — jiunge na orodha ya kusubiri} one {Nafasi # imebaki} other {Nafasi # zimebaki}}"
+  }
+}
