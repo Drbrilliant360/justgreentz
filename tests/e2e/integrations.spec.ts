@@ -97,3 +97,108 @@ test("every page has a share image that loads without a redirect", async ({
     expect(response.headers()["content-type"]).toBe("image/png");
   }
 });
+
+/* Phase 9 — interaction feedback. */
+
+test.describe("feedback", () => {
+  test("a slow page change shows the progress bar, then the page", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    await page.locator("header").first().waitFor();
+    // Hold back the next page's data so the bar has time to show.
+    await page.route(/\/contact(\?|$)/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await route.continue();
+    });
+    await page
+      .locator("footer")
+      .getByRole("link", { name: "Contact" })
+      .first()
+      .click();
+    await expect(
+      page.getByRole("progressbar", { name: "Loading page" }),
+    ).toBeVisible();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.getByRole("progressbar")).toHaveCount(0);
+  });
+
+  test("an offline submission explains the problem and keeps what was typed", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/contact?subject=school-visit");
+    const form = page.locator("#main form[data-hydrated]");
+    await form.waitFor();
+    await form.getByLabel(/^Name/).fill("Test Person");
+    await form.getByLabel(/^Email/).fill("test.person@example.com");
+    await form
+      .getByLabel(/^Message/)
+      .fill("A message long enough to pass validation.");
+    await form.getByLabel(/I agree/).check();
+    await context.setOffline(true);
+    await form.getByRole("button", { name: /send/i }).click();
+    await expect(
+      page.locator("#main").getByText(/could not reach the server/i),
+    ).toBeVisible();
+    await expect(form.getByLabel(/^Name/)).toHaveValue("Test Person");
+    await expect(form.getByRole("button", { name: /send/i })).toBeEnabled();
+    await context.setOffline(false);
+  });
+
+  test("the submit button shows it is working and cannot be pressed twice", async ({
+    page,
+  }) => {
+    await page.goto("/contact?subject=school-visit");
+    const form = page.locator("#main form[data-hydrated]");
+    await form.waitFor();
+    await form.getByLabel(/^Name/).fill("Test Person");
+    await form.getByLabel(/^Email/).fill("test.person@example.com");
+    await form
+      .getByLabel(/^Message/)
+      .fill("A message long enough to pass validation.");
+    await form.getByLabel(/I agree/).check();
+    let posts = 0;
+    await page.route(/\/contact(\?|$)/, async (route) => {
+      if (route.request().method() !== "POST") return route.continue();
+      posts += 1;
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      await route.abort();
+    });
+    const button = form.locator('button[type="submit"]');
+    await button.click();
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await button.click({ force: true }).catch(() => {});
+    await expect(
+      page.locator("#main").getByText(/could not reach the server/i),
+    ).toBeVisible();
+    expect(posts).toBe(1);
+  });
+});
+
+for (const width of [768, 1024, 1180, 1280, 1440]) {
+  test(`no horizontal overflow at ${width}px`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "viewport sweep runs once");
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of [
+      "/",
+      "/about",
+      "/our-work",
+      "/impact",
+      "/events",
+      "/get-involved/volunteer",
+      "/news",
+      "/contact",
+      "/sw",
+      "/sw/about",
+      "/sw/events",
+    ]) {
+      await page.goto(route);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  });
+}
