@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { toLocale } from "@/i18n/locale";
 import { getSiteSettings } from "@/lib/content";
 import { site } from "@/lib/constants/site";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -67,6 +68,7 @@ export default async function ContactPage({ params }: Props) {
   return (
     <>
       <PageHero
+        image={photos[pageHeroPhotos.contact]}
         title={t("Pages.contact.title")}
         lede={t("Pages.contact.lede")}
       />

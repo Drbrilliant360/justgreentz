@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Photo } from "@/lib/constants/photos";
 import { urlFor } from "@/lib/sanity/image";
 import { cn } from "@/lib/utils";
 import { PlaceholderImage } from "./placeholder-image";
@@ -30,11 +31,13 @@ const ratioClasses = {
 
 /**
  * A CMS photo via next/image (AVIF/WebP, hotspot-aware crop, blur-up). Until a photo
- * is uploaded it renders the labelled placeholder — never a stock image.
+ * is uploaded it shows the `fallback` JGTZ photo when one is given, otherwise the
+ * labelled placeholder — never a stock image.
  */
 export function CmsImage({
   image,
   placeholderLabel,
+  fallback,
   ratio = "4/3",
   sizes,
   priority,
@@ -43,13 +46,42 @@ export function CmsImage({
 }: {
   image: CmsImageData | undefined;
   placeholderLabel: string;
+  /** A local JGTZ photo shown while the CMS has none. */
+  fallback?: Photo;
   ratio?: keyof typeof ratios;
   sizes: string;
+  /** Above-the-fold (LCP) image: preload it and fetch it first. */
   priority?: boolean;
   /** Cover the positioned parent instead of using an aspect ratio (heroes). */
   fill?: boolean;
   className?: string;
 }) {
+  const loading = priority
+    ? ({ preload: true, fetchPriority: "high" } as const)
+    : {};
+
+  if (!image?.asset && fallback) {
+    return (
+      <div
+        className={cn(
+          "relative overflow-hidden",
+          fill ? "h-full" : ratioClasses[ratio],
+          className,
+        )}
+      >
+        <Image
+          src={fallback.src}
+          alt={fallback.alt}
+          fill
+          sizes={sizes}
+          placeholder="blur"
+          blurDataURL={fallback.blurDataURL}
+          className="object-cover"
+          {...loading}
+        />
+      </div>
+    );
+  }
   if (!image?.asset) {
     return (
       <PlaceholderImage
@@ -87,10 +119,10 @@ export function CmsImage({
         alt={image.alt ?? ""}
         fill
         sizes={sizes}
-        priority={priority}
         placeholder={image.lqip ? "blur" : "empty"}
         blurDataURL={image.lqip ?? undefined}
         className="object-cover"
+        {...loading}
       />
     </div>
   );

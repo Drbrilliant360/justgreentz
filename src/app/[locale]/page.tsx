@@ -23,7 +23,9 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/locale";
 import { getHomePage } from "@/lib/content";
 import { joinCleanupHref } from "@/lib/constants/navigation";
+import { galleryPhotos, photos } from "@/lib/constants/photos";
 import { site } from "@/lib/constants/site";
+import { getPhotos, getProgramPhotos } from "@/lib/photos";
 import { urlFor } from "@/lib/sanity/image";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -42,7 +44,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
-  const [t, data] = await Promise.all([getTranslations(), getHomePage(locale)]);
+  const [t, data, photo, programPhotos] = await Promise.all([
+    getTranslations(),
+    getHomePage(locale),
+    getPhotos(),
+    getProgramPhotos(),
+  ]);
 
   const home = data?.home;
   const hero = home?.hero;
@@ -77,6 +84,7 @@ export default async function HomePage({ params }: Props) {
           <CmsImage
             image={hero?.image}
             placeholderLabel={t("Home.Hero.imageLabel")}
+            fallback={photo("cleanupCrew")}
             sizes="100vw"
             priority
             fill
@@ -119,7 +127,11 @@ export default async function HomePage({ params }: Props) {
             eyebrow={home?.programsHeading ?? t("Home.Programs.eyebrow")}
             title={t("Home.Programs.title")}
           />
-          <ProgramsGrid programs={programs} cta={t("Common.learnMore")} />
+          <ProgramsGrid
+            programs={programs}
+            cta={t("Common.learnMore")}
+            fallbacks={programPhotos}
+          />
         </Section>
       )}
 
@@ -155,6 +167,7 @@ export default async function HomePage({ params }: Props) {
         cta={t("Home.BlueCommunity.cta")}
         href={site.blueCommunity.profileUrl}
         externalLabel={t("Common.externalLink")}
+        image={photos.beachCleanup}
       />
 
       {quote?.quote && quote.person?.name && (
@@ -183,38 +196,46 @@ export default async function HomePage({ params }: Props) {
         </Section>
       )}
 
-      {gallery.length > 0 && (
-        <Section tone="sand-alt">
-          <SectionHeading
-            tone="sand-alt"
-            eyebrow={t("Home.Gallery.eyebrow")}
-            title={t("Home.Gallery.title")}
-          />
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-            {gallery.map((item) => (
-              <li key={item._id}>
-                <CmsImage
-                  image={item.image}
-                  placeholderLabel={item.caption ?? ""}
-                  ratio="1/1"
-                  sizes="(min-width: 768px) 33vw, 50vw"
-                  className="rounded-md"
-                />
-              </li>
-            ))}
-          </ul>
-          <Button asChild variant="outline" className="mt-8">
-            <a
-              href={site.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t("Home.Gallery.follow", { handle: site.instagramHandle })}
-              <span className="sr-only"> ({t("Common.externalLink")})</span>
-            </a>
-          </Button>
-        </Section>
-      )}
+      {/* Until gallery items are published, show JGTZ's own Instagram photos. */}
+      <Section tone="sand-alt">
+        <SectionHeading
+          tone="sand-alt"
+          eyebrow={t("Home.Gallery.eyebrow")}
+          title={t("Home.Gallery.title")}
+        />
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+          {gallery.length > 0
+            ? gallery.map((item) => (
+                <li key={item._id}>
+                  <CmsImage
+                    image={item.image}
+                    placeholderLabel={item.caption ?? ""}
+                    ratio="1/1"
+                    sizes="(min-width: 768px) 33vw, 50vw"
+                    className="rounded-md"
+                  />
+                </li>
+              ))
+            : galleryPhotos.map((key) => (
+                <li key={key}>
+                  <CmsImage
+                    image={null}
+                    placeholderLabel=""
+                    fallback={photo(key)}
+                    ratio="1/1"
+                    sizes="(min-width: 768px) 33vw, 50vw"
+                    className="rounded-md"
+                  />
+                </li>
+              ))}
+        </ul>
+        <Button asChild variant="outline" className="mt-8">
+          <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+            {t("Home.Gallery.follow", { handle: site.instagramHandle })}
+            <span className="sr-only"> ({t("Common.externalLink")})</span>
+          </a>
+        </Button>
+      </Section>
 
       {partners.length > 0 && (
         <Section className="py-12 md:py-16 lg:py-16">

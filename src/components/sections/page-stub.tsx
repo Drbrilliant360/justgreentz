@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Section } from "@/components/layout/section";
 import { PageHero } from "@/components/sections/hero";
 import { toLocale } from "@/i18n/locale";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { alternatesFor } from "@/lib/seo/metadata";
 
 export type StubKey = "events";
@@ -28,7 +29,11 @@ export function createStubPage(key: StubKey, path: string) {
     const t = await getTranslations("Pages");
     return (
       <>
-        <PageHero title={t(`${key}.title`)} lede={t(`${key}.lede`)} />
+        <PageHero
+          image={photos[pageHeroPhotos[key]]}
+          title={t(`${key}.title`)}
+          lede={t(`${key}.lede`)}
+        />
         <Section>
           <p className="max-w-[68ch] type-body-lg text-ink-600">
             {t("comingSoon")}
