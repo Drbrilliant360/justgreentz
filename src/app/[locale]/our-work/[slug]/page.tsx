@@ -148,7 +148,7 @@ export default async function ProgramPage({ params }: Props) {
           </div>
 
           <aside className="space-y-8">
-            <LeafFrame>
+            <LeafFrame animated>
               <CmsImage
                 image={program.image}
                 placeholderLabel={program.title}

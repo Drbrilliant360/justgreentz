@@ -202,3 +202,60 @@ for (const width of [768, 1024, 1180, 1280, 1440]) {
     }
   });
 }
+
+/* Phase 10 — motion. */
+
+test.describe("motion", () => {
+  // The suite runs with reduced motion by default; these tests need motion on.
+  test.use({ reducedMotion: "no-preference" });
+
+  test("everything hidden for a reveal becomes visible after scrolling", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("h1")).toHaveText(/Keeping Tanzania green/);
+    await page.evaluate(async () => {
+      for (let y = 0; y <= document.body.scrollHeight; y += 300) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => setTimeout(resolve, 80));
+      }
+    });
+    await expect(page.locator('[data-reveal="pending"]')).toHaveCount(0);
+    expect(await page.locator('[data-reveal="in"]').count()).toBeGreaterThan(5);
+  });
+
+  test("with reduced motion nothing is hidden or animated", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/");
+    const hidden = await page.evaluate(
+      () =>
+        [
+          ...document.querySelectorAll("[data-reveal], .hero-in, .hero-word"),
+        ].filter((element) => {
+          const style = getComputedStyle(element);
+          return style.opacity !== "1" || style.clipPath !== "none";
+        }).length,
+    );
+    expect(hidden).toBe(0);
+    await context.close();
+  });
+
+  test("articles show reading progress that follows the scroll", async ({
+    page,
+  }) => {
+    await page.goto("/news/tbc-sample-post-1");
+    const bar = page.locator(".reading-progress");
+    const supported = await page.evaluate(() =>
+      CSS.supports("animation-timeline: scroll()"),
+    );
+    test.skip(!supported, "browser has no scroll-linked animations");
+    const width = () =>
+      bar.evaluate((element) => element.getBoundingClientRect().width);
+    const start = await width();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect.poll(width).toBeGreaterThan(start + 100);
+  });
+});

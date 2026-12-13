@@ -19,7 +19,7 @@ export function FounderQuote({
   return (
     <Section tone="sand-alt">
       <figure className="grid items-center gap-8 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14">
-        <LeafFrame>
+        <LeafFrame animated>
           <CmsImage
             image={photo}
             placeholderLabel={name}

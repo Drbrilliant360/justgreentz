@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { Analytics } from "@/components/analytics/analytics";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { NavigationProgress } from "@/components/layout/navigation-progress";
@@ -86,7 +86,8 @@ export default async function LocaleLayout({ children, params }: Props) {
           )}
           <SiteHeader />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
-            {children}
+            {/* Short cross-fade of the page content when moving between pages. */}
+            <ViewTransition>{children}</ViewTransition>
           </main>
           <SiteFooter settings={settings} />
           <WhatsAppButton

@@ -101,6 +101,11 @@ export default async function ArticlePage({ params }: Props) {
           { name: post.title, path: `/news/${slug}` },
         ])}
       />
+      {/* Shows how far through the article the reader is (modern browsers only). */}
+      <div
+        aria-hidden
+        className="reading-progress fixed inset-x-0 top-0 z-40 h-1 bg-leaf-700"
+      />
       <article>
         <Container className="max-w-4xl pt-8 pb-16 md:pt-12 md:pb-24">
           <Breadcrumbs
@@ -125,7 +130,7 @@ export default async function ArticlePage({ params }: Props) {
               ))}
             </p>
           </header>
-          <LeafFrame className="mt-8">
+          <LeafFrame className="parallax mt-8">
             <CmsImage
               image={post.image}
               placeholderLabel={post.title}

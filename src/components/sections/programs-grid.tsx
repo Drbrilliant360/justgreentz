@@ -22,12 +22,12 @@ export function ProgramsGrid({
 }) {
   return (
     <ul className="flex flex-wrap justify-center gap-6 md:gap-8">
-      {programs.map((program) => (
+      {programs.map((program, index) => (
         <li
           key={program._id}
           className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)]"
         >
-          <Reveal className="h-full">
+          <Reveal index={index % 3} className="h-full">
             <ProgramCard
               title={program.title ?? ""}
               summary={program.summary ?? ""}
