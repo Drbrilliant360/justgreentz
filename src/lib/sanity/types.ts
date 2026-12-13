@@ -478,7 +478,7 @@ export type TeamMember = {
   role?: LocaleString;
   bio?: LocaleText;
   photo?: ImageWithAlt;
-  group?: "leadership" | "team" | "advisors";
+  group?: "leadership" | "team" | "advisors" | "ambassadors";
   linkedin?: string;
   order?: number;
   showOnSite?: boolean;
@@ -1072,7 +1072,7 @@ export type AboutPageQueryResult = {
     name: string | null;
     role: string | null;
     bio: string | null;
-    group: "advisors" | "leadership" | "team" | null;
+    group: "advisors" | "ambassadors" | "leadership" | "team" | null;
     linkedin: string | null;
     photo: {
       alt: string | null;
@@ -1968,7 +1968,7 @@ export type AuditQueryResult = Array<
       role?: LocaleString;
       bio?: LocaleText;
       photo?: ImageWithAlt;
-      group?: "advisors" | "leadership" | "team";
+      group?: "advisors" | "ambassadors" | "leadership" | "team";
       linkedin?: string;
       order?: number;
       showOnSite?: boolean;

@@ -16,7 +16,7 @@ import { hasRichText, RichText } from "@/components/utility/rich-text";
 import { toLocale } from "@/i18n/locale";
 import { getAboutPage, getSiteSettings } from "@/lib/content";
 import { site } from "@/lib/constants/site";
-import { pageHeroPhotos, photos } from "@/lib/constants/photos";
+import { pageHeroPhotos, personPhoto, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -56,7 +56,7 @@ export default async function AboutPage({ params }: Props) {
     { title: t("About.mission"), text: settings?.mission },
     { title: t("About.vision"), text: settings?.vision },
   ].filter((item) => item.text);
-  const groups = (["leadership", "team", "advisors"] as const)
+  const groups = (["leadership", "team", "advisors", "ambassadors"] as const)
     .map((group) => ({
       group,
       members: team.filter((member) => member.group === group),
@@ -161,6 +161,7 @@ export default async function AboutPage({ params }: Props) {
             <LeafFrame animated>
               <CmsImage
                 image={founder.photo}
+                fallback={personPhoto(founder.name)}
                 placeholderLabel={founder.name}
                 ratio="4/5"
                 sizes="(min-width: 768px) 288px, 100vw"
@@ -202,8 +203,9 @@ export default async function AboutPage({ params }: Props) {
                       photo={
                         <CmsImage
                           image={member.photo}
+                          fallback={personPhoto(member.name)}
                           placeholderLabel={member.name ?? ""}
-                          ratio="4/5"
+                          ratio="1/1"
                           sizes="(min-width: 1024px) 280px, 50vw"
                         />
                       }

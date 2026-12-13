@@ -500,6 +500,7 @@ export const teamMember = defineType({
           { title: "Leadership", value: "leadership" },
           { title: "Team", value: "team" },
           { title: "Advisors", value: "advisors" },
+          { title: "Ambassadors", value: "ambassadors" },
         ],
         layout: "radio",
       },

@@ -290,7 +290,15 @@
     "celebration": "Wanaharakati vijana wa tabianchi wakisherehekea pamoja katika The Climate Hub",
     "sdgPartners": "Wadau na vijana wakiwa wameshika bango la Malengo ya Maendeleo Endelevu",
     "marketOutreach": "Mjitoleaji wa JustGreenTz mwenye kipaza sauti akizungumza na wafanyabiashara sokoni",
-    "youthConference": "Washiriki wakisikiliza kwenye Kongamano la Vijana Tanzania (LCOY)"
+    "youthConference": "Washiriki wakisikiliza kwenye Kongamano la Vijana Tanzania (LCOY)",
+    "reportTeam": "Wanatimu wanane wa JustGreenTz wakiwa na fulana nyeupe za JustGreenTz wakionyesha dole gumba",
+    "sayNoToPlastics": "Mikono yenye glavu iliyoandikwa “Say no to plastics”",
+    "schoolClimateSigns": "Wanafunzi na wajitolea wa JustGreenTz wakiwa na mabango kama “Climate action now”, “Protect the planet” na “Go green”",
+    "sdgSigns": "Maria Mukami akiwa ameshika mabango ya Malengo ya Maendeleo Endelevu: Hatua kwa Tabianchi na Ushirikiano kwa Malengo",
+    "kindnessInAction": "Wajitolea na wadau wakiwa nyuma ya mifuko ya misaada kwenye tukio la hisani la Kindness in Action",
+    "awards2025": "Tuzo ya Ladies Connect Awards 2025 ya Mwanaharakati Bora wa Kike wa Mazingira kando ya kadi ya mshindi wa Tanzania Emerging Youth Awards ya Maria Mukami",
+    "teamOffice": "Wanatimu kumi wa JustGreenTz wakiwa wamesimama pamoja nje ya jengo la ofisi",
+    "handsCircle": "Mikono yenye glavu ya wajitolea wa usafi ikiwa imeungana kwa duara ikielekea angani"
   },
   "Events": {
     "seatsLeft": "{count, plural, =0 {Imejaa — jiunge na orodha ya kusubiri} one {Nafasi # imebaki} other {Nafasi # zimebaki}}",
@@ -378,7 +386,8 @@
     "groups": {
       "leadership": "Uongozi",
       "team": "Timu",
-      "advisors": "Washauri"
+      "advisors": "Washauri",
+      "ambassadors": "Mabalozi"
     },
     "details": "Taarifa za shirika",
     "founded": "Ilianzishwa",
@@ -423,7 +432,13 @@
     "listTitle": "Maeneo yote",
     "beforeAfter": "Kabla na baada",
     "reports": "Ripoti na nyaraka",
-    "download": "Pakua PDF"
+    "download": "Pakua PDF",
+    "localReports": {
+      "annual-report-2025": {
+        "title": "Ripoti ya Mwaka 2025 ya JustGreenTz",
+        "description": "Muhtasari wa kazi zetu, mafanikio na mafunzo tuliyopata mwaka 2025 (kwa Kiingereza)."
+      }
+    }
   },
   "GetInvolved": {
     "rolesTitle": "Nafasi za kujitolea",
