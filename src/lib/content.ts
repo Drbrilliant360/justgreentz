@@ -2,6 +2,9 @@ import type { Locale } from "@/i18n/routing";
 import { sanityFetch } from "@/lib/sanity/fetch";
 import {
   aboutPageQuery,
+  eventBySlugQuery,
+  eventForRegistrationQuery,
+  eventsQuery,
   faqsByCategoryQuery,
   homePageQuery,
   impactPageQuery,
@@ -15,6 +18,9 @@ import {
 } from "@/lib/sanity/queries";
 import type {
   AboutPageQueryResult,
+  EventBySlugQueryResult,
+  EventForRegistrationQueryResult,
+  EventsQueryResult,
   FaqsByCategoryQueryResult,
   HomePageQueryResult,
   ImpactPageQueryResult,
@@ -114,6 +120,30 @@ export const getPost = (locale: Locale, slug: string) =>
     query: postBySlugQuery,
     params: { locale, slug },
     tags: ["post", "teamMember"],
+  });
+
+/** Events with a title and slug, earliest first (placeholder events are dropped in production). */
+export const getEvents = async (locale: Locale) =>
+  (
+    (await sanityFetch<EventsQueryResult>({
+      query: eventsQuery,
+      params: { locale },
+      tags: ["event"],
+    })) ?? []
+  ).filter((event) => event.title && event.slug && event.startDateTime);
+
+export const getEvent = (locale: Locale, slug: string) =>
+  sanityFetch<EventBySlugQueryResult>({
+    query: eventBySlugQuery,
+    params: { locale, slug },
+    tags: ["event", "program"],
+  });
+
+export const getEventForRegistration = (locale: Locale, id: string) =>
+  sanityFetch<EventForRegistrationQueryResult>({
+    query: eventForRegistrationQuery,
+    params: { locale, id },
+    tags: ["event"],
   });
 
 export const getLegalPage = (

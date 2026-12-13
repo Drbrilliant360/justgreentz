@@ -160,10 +160,21 @@
     },
     "Partners": {
       "title": "Networks & partners"
+    },
+    "NextEvent": {
+      "eyebrow": "Next event",
+      "title": "Join us on the ground.",
+      "register": "Register",
+      "startsIn": "Starts in",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "emptyTitle": "No cleanup scheduled right now.",
+      "emptyText": "Be the first to know when the next one is announced.",
+      "notify": "Get notified",
+      "allEvents": "See all events"
     }
   },
   "Pages": {
-    "comingSoon": "This page is being prepared. Please check back soon.",
     "about": {
       "title": "About JustGreenTz",
       "lede": "A youth- and women-led environmental organization, founded in Tanzania in May 2025."
@@ -237,13 +248,16 @@
       "chooseOne": "Choose at least one option.",
       "consent": "Please agree to the Privacy Notice to continue.",
       "guardianRequired": "Volunteers under 18 need a parent or guardian's details.",
-      "invalid": "Please check this field."
+      "invalid": "Please check this field.",
+      "groupSize": "Enter a number from 1 to 20.",
+      "guardianConsent": "People under 18 need a parent or guardian's agreement."
     },
     "formErrors": {
       "turnstile": "We could not complete the security check. Please try again.",
       "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
       "unavailable": "This form is not available right now. Please reach us on Instagram.",
-      "generic": "Something went wrong on our side. Please try again."
+      "generic": "Something went wrong on our side. Please try again.",
+      "registrationClosed": "Registration for this event is closed."
     },
     "errorSummary": "{count, plural, one {Please fix # field} other {Please fix # fields}}",
     "sending": "Sending…",
@@ -273,7 +287,79 @@
     "youthConference": "Participants listening at the Local Conference of Youth Tanzania"
   },
   "Events": {
-    "seatsLeft": "{count, plural, =0 {Full — join the waitlist} one {# seat left} other {# seats left}}"
+    "seatsLeft": "{count, plural, =0 {Full — join the waitlist} one {# seat left} other {# seats left}}",
+    "tabs": {
+      "label": "Upcoming or past events",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "filter": {
+      "label": "Filter events",
+      "type": "Type",
+      "region": "Region",
+      "allTypes": "All types",
+      "allRegions": "All regions",
+      "apply": "Apply"
+    },
+    "types": {
+      "cleanup": "Cleanup",
+      "workshop": "Workshop",
+      "school_visit": "School visit",
+      "campaign": "Campaign",
+      "webinar": "Webinar"
+    },
+    "emptyUpcoming": "No events scheduled right now. Follow us on Instagram to hear about the next one.",
+    "emptyPast": "No past events to show yet.",
+    "detail": {
+      "when": "Date & time",
+      "where": "Place",
+      "meetingPoint": "Meeting point",
+      "whatToBring": "What to bring",
+      "map": "Map",
+      "openOsm": "View on OpenStreetMap",
+      "openGoogle": "Open in Google Maps",
+      "organiser": "Questions about this event?",
+      "register": "Register",
+      "registerTitle": "Register for this event",
+      "full": "This event is full. Register to join the waitlist.",
+      "closed": "Registration is closed.",
+      "deadline": "The registration deadline has passed.",
+      "started": "This event has already started.",
+      "past": "This event has taken place.",
+      "deadlineNote": "Register by {date}",
+      "recap": "Recap",
+      "gallery": "Photos",
+      "program": "Part of our program:",
+      "addToCalendar": "Add to calendar",
+      "ics": "Calendar file (.ics)",
+      "google": "Google Calendar",
+      "shareText": "Join me at {title} with JustGreenTz",
+      "allEvents": "All events",
+      "about": "About this event"
+    },
+    "form": {
+      "fields": {
+        "fullName": "Full name",
+        "phone": "Phone number",
+        "email": "Email",
+        "groupSize": "Number of people",
+        "organization": "Organization or school",
+        "ageRange": "Age",
+        "guardianConsent": "My parent or guardian agrees to me taking part",
+        "whatsappOptIn": "Send me reminders on WhatsApp"
+      },
+      "groupSizeHint": "Including you. From 1 to 20.",
+      "emailHint": "We send your confirmation here.",
+      "submit": "Register",
+      "success": {
+        "title": "You're registered!",
+        "text": "We look forward to seeing you. Add the event to your calendar so you don't miss it.",
+        "waitlistTitle": "You're on the waitlist.",
+        "waitlistText": "This event is full. We will contact you if a place opens up.",
+        "duplicate": "You're already registered.",
+        "shareWhatsapp": "Share on WhatsApp"
+      }
+    }
   },
   "About": {
     "story": "Our story",
@@ -569,6 +655,33 @@
       "expires": "This link works for 72 hours.",
       "ignore": "If you did not ask for this, you can ignore this email and you will not be subscribed.",
       "unsubscribe": "Unsubscribe"
+    },
+    "eventConfirmation": {
+      "subject": "You're registered: {title}",
+      "heading": "You're registered",
+      "body": "Your place at {title} is confirmed.",
+      "calendar": "A calendar file is attached so you can add the event to your phone.",
+      "view": "View event details"
+    },
+    "eventWaitlist": {
+      "subject": "You're on the waitlist: {title}",
+      "heading": "You're on the waitlist",
+      "body": "{title} is full, so we have added you to the waitlist. We will contact you if a place opens up.",
+      "view": "View event details"
+    },
+    "eventNotify": {
+      "subject": "New registration: {name}",
+      "heading": "New event registration",
+      "intro": "Someone registered for an event on the website.",
+      "event": "Event",
+      "status": "Status",
+      "registered": "Registered",
+      "waitlisted": "Waitlisted"
+    },
+    "eventFields": {
+      "when": "When",
+      "where": "Where",
+      "people": "People"
     }
   }
 }

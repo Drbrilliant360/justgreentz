@@ -136,7 +136,10 @@ export async function SiteFooter({ settings }: { settings: FooterSettings }) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-6 border-t border-sand-50/15 pt-10 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          id="newsletter"
+          className="mt-12 flex scroll-mt-24 flex-col gap-6 border-t border-sand-50/15 pt-10 lg:flex-row lg:items-center lg:justify-between"
+        >
           <div>
             <h2 className="type-h3 text-sand-50">{t("newsletterTitle")}</h2>
             <p className="mt-1 text-mist-300">{t("newsletterText")}</p>

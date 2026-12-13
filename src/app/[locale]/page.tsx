@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionCard, PartnerLogo } from "@/components/cards/cards";
 import { Section, SectionHeading } from "@/components/layout/section";
 import { CmsImage } from "@/components/media/cms-image";
+import { NextEventCard } from "@/components/events/next-event-card";
 import { BlueCommunityBand } from "@/components/sections/blue-community-band";
 import { FounderQuote } from "@/components/sections/founder-quote";
 import { Hero } from "@/components/sections/hero";
@@ -30,6 +31,10 @@ import { urlFor } from "@/lib/sanity/image";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
+
+// The next-event card depends on the clock and on seats left, so refresh regularly
+// (registrations also refresh this page at once).
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = toLocale((await params).locale);
@@ -179,6 +184,8 @@ export default async function HomePage({ params }: Props) {
           photo={quote.person.photo}
         />
       )}
+
+      <NextEventCard locale={locale} />
 
       {posts.length > 0 && (
         <Section>

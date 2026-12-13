@@ -100,3 +100,58 @@ export function articleJsonLd(post: {
     },
   };
 }
+
+/** Event structured data (SPEC §15). Events are in person and free to attend. */
+export function eventJsonLd(event: {
+  title: string;
+  description?: string | null;
+  path: string;
+  image?: string | null;
+  startDateTime: string;
+  endDateTime?: string | null;
+  locationName?: string | null;
+  address?: string | null;
+  region?: string | null;
+  lat?: number | null;
+  lng?: number | null;
+  cancelled?: boolean;
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title,
+    ...(event.description ? { description: event.description } : {}),
+    ...(event.image ? { image: [event.image] } : {}),
+    url: absoluteUrl(event.path),
+    startDate: event.startDateTime,
+    ...(event.endDateTime ? { endDate: event.endDateTime } : {}),
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    isAccessibleForFree: true,
+    location: {
+      "@type": "Place",
+      name: event.locationName ?? "Tanzania",
+      address: {
+        "@type": "PostalAddress",
+        ...(event.address ? { streetAddress: event.address } : {}),
+        ...(event.region ? { addressRegion: event.region } : {}),
+        addressCountry: "TZ",
+      },
+      ...(typeof event.lat === "number" && typeof event.lng === "number"
+        ? {
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: event.lat,
+              longitude: event.lng,
+            },
+          }
+        : {}),
+    },
+    organizer: {
+      "@type": "NGO",
+      "@id": absoluteUrl("/#organization"),
+      name: site.name,
+      url: absoluteUrl("/"),
+    },
+  };
+}
