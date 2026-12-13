@@ -13,7 +13,7 @@ const routes = [
   "/get-involved/volunteer",
   "/get-involved/partner",
   "/news",
-  "/sw/news/tbc-sample-post-1",
+  "/sw/news/sample-post-1",
   "/contact",
   "/privacy",
   "/safeguarding",

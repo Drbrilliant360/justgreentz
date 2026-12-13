@@ -247,7 +247,7 @@ test.describe("motion", () => {
   test("articles show reading progress that follows the scroll", async ({
     page,
   }) => {
-    await page.goto("/news/tbc-sample-post-1");
+    await page.goto("/news/sample-post-1");
     const bar = page.locator(".reading-progress");
     const supported = await page.evaluate(() =>
       CSS.supports("animation-timeline: scroll()"),

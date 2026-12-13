@@ -1,7 +1,11 @@
 import type { QueryParams } from "next-sanity";
 import { isSanityConfigured } from "@/sanity/env";
 import { client } from "./client";
-import { showPlaceholders, stripPlaceholders } from "./placeholders";
+import {
+  showPlaceholders,
+  stripPlaceholders,
+  unmarkPlaceholders,
+} from "./placeholders";
 
 /** Dev/preview only: run the same GROQ against the local seed documents. */
 async function fetchFromSeed<Result>(
@@ -24,7 +28,8 @@ async function fetchFromSeed<Result>(
  * Sanity webhook revalidates by those tags.
  * - Sanity not configured: dev/preview use the seed data, production gets null.
  * - Request fails: null, so pages render their empty states instead of crashing.
- * - Production never receives "TBC:" placeholder text.
+ * - Production never receives placeholder text; dev and previews show it without
+ *   the "TBC:" marker.
  */
 export async function sanityFetch<Result>({
   query,
@@ -44,7 +49,9 @@ export async function sanityFetch<Result>({
     } else {
       return null;
     }
-    return showPlaceholders ? result : stripPlaceholders(result);
+    return showPlaceholders
+      ? unmarkPlaceholders(result)
+      : stripPlaceholders(result);
   } catch (error) {
     console.error("sanityFetch failed", {
       tags,

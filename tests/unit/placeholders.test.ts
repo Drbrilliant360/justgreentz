@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { publishableStats } from "@/components/sections/impact-counters";
-import { isPlaceholder, stripPlaceholders } from "@/lib/sanity/placeholders";
+import {
+  isPlaceholder,
+  stripPlaceholders,
+  unmarkPlaceholders,
+} from "@/lib/sanity/placeholders";
 
 describe("stripPlaceholders (what production receives)", () => {
   it("nulls TBC strings, drops TBC paragraphs and keeps real content", () => {
@@ -55,5 +59,25 @@ describe("publishableStats", () => {
 
   it("never shows a zero, even if one was entered", () => {
     expect(publishableStats([{ ...stat, value: 0 }])).toEqual([]);
+  });
+
+  it("shows placeholder text without the marker in dev and previews", () => {
+    expect(
+      unmarkPlaceholders({
+        title: "TBC: Sample",
+        quote: "  TBC:   Founder quote",
+        kept: "Status TBC: later",
+        body: [{ _type: "block", children: [{ text: "TBC: draft" }] }],
+        count: 3,
+        empty: null,
+      }),
+    ).toEqual({
+      title: "Sample",
+      quote: "Founder quote",
+      kept: "Status TBC: later",
+      body: [{ _type: "block", children: [{ text: "draft" }] }],
+      count: 3,
+      empty: null,
+    });
   });
 });
