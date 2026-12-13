@@ -48,6 +48,10 @@ export function Radio({ label, className, id, ...props }: ChoiceProps) {
 }
 
 type GroupProps = {
+  /** Id of the fieldset, so an error summary can link to the group. */
+  id?: string;
+  /** Extra props for every input, e.g. react-hook-form's `register()` result. */
+  inputProps?: Omit<ComponentProps<"input">, "type" | "id" | "value">;
   legend: ReactNode;
   name: string;
   options: readonly { value: string; label: ReactNode }[];
@@ -61,6 +65,8 @@ type GroupProps = {
 
 function ChoiceGroup({
   type,
+  id,
+  inputProps,
   legend,
   name,
   options,
@@ -80,6 +86,8 @@ function ChoiceGroup({
 
   return (
     <fieldset
+      id={id}
+      tabIndex={id ? -1 : undefined}
       aria-describedby={describedBy}
       aria-invalid={error ? true : undefined}
     >
@@ -102,8 +110,11 @@ function ChoiceGroup({
             name={name}
             value={option.value}
             label={option.label}
-            defaultChecked={selected.includes(option.value)}
+            defaultChecked={
+              inputProps ? undefined : selected.includes(option.value)
+            }
             required={type === "radio" ? required : undefined}
+            {...inputProps}
           />
         ))}
       </div>

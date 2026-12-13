@@ -26,6 +26,9 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 | `pnpm lint` · `pnpm typecheck` · `pnpm format` | ESLint · `tsc --noEmit` · Prettier                                             |
 | `pnpm test` · `pnpm test:e2e`                  | Vitest unit tests · Playwright + axe                                           |
 | `pnpm sw:review`                               | Regenerates `messages/sw.review.md` (Kiswahili strings awaiting native review) |
+| `pnpm db:generate` · `pnpm db:migrate`         | Create a migration from `src/lib/db/schema.ts` · apply migrations              |
+| `pnpm db:studio`                               | Drizzle Studio, to browse submissions                                          |
+| `pnpm seed` · `pnpm content:audit`             | Seed Sanity (never `production`) · list remaining placeholders                 |
 
 ## Status
 
@@ -33,7 +36,10 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 | ----------------------------- | ----------------------------------------------------------- |
 | 0 — Foundation                | Done, except the Vercel project (needs the owner's account) |
 | 1 — Design system & app shell | Done                                                        |
-| 2–8                           | Not started                                                 |
+| 2 — CMS & content model       | Built; not yet run against a real Sanity project            |
+| 3 — Core pages                | Done (placeholder content)                                  |
+| 4 — Forms, database & email   | Built; real Neon, Resend and Turnstile not yet connected    |
+| 5–8                           | Not started                                                 |
 
 ## Connecting Sanity (one-time)
 
@@ -46,6 +52,20 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 5. Add a webhook: URL `https://<site>/api/revalidate`, trigger on create, update and delete,
    projection `{_type}`, and a secret equal to `SANITY_REVALIDATE_SECRET`.
 6. Invite JustGreenTz editors with the Editor role.
+
+## Connecting forms (one-time)
+
+1. **Database:** create a Neon project, put its pooled connection string in `DATABASE_URL`,
+   then run `pnpm db:migrate`. Never edit an applied migration in `drizzle/`; change the schema
+   and run `pnpm db:generate` for a new one.
+2. **Email:** verify the sending domain in Resend (SPF + DKIM), then set `RESEND_API_KEY`,
+   `EMAIL_FROM` and `EMAIL_NOTIFY_TO`. Without them submissions are still saved and emails are
+   skipped.
+3. **Anti-spam:** create a Cloudflare Turnstile widget and set `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
+   and `TURNSTILE_SECRET_KEY`; set `RATE_LIMIT_SALT` to a long random string.
+
+All of these are required in production: the build stops with a clear message if one is missing.
+The form browser tests need a Postgres database in `DATABASE_URL` and are skipped without one.
 
 ## Placeholders
 

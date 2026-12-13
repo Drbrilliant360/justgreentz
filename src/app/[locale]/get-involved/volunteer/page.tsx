@@ -3,8 +3,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Section, SectionHeading } from "@/components/layout/section";
 import { PageHero } from "@/components/sections/hero";
-import { SignUpSoon } from "@/components/sections/sign-up-intro";
+import { VolunteerForm } from "@/components/forms/volunteer-form";
 import { toLocale } from "@/i18n/locale";
+import { getPrograms, getSiteSettings } from "@/lib/content";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -25,7 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function VolunteerPage({ params }: Props) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
-  const t = await getTranslations();
+  const [t, programs, settings] = await Promise.all([
+    getTranslations(),
+    getPrograms(locale),
+    getSiteSettings(locale),
+  ]);
   const steps = [
     t("GetInvolved.steps.one"),
     t("GetInvolved.steps.two"),
@@ -70,7 +75,17 @@ export default async function VolunteerPage({ params }: Props) {
             </li>
           ))}
         </ol>
-        <SignUpSoon subject="volunteering" />
+        <h2 className="mb-6 type-h2 text-forest-900">
+          {t("Volunteer.formTitle")}
+        </h2>
+        <VolunteerForm
+          programs={(programs ?? []).flatMap((program) =>
+            program.slug && program.title
+              ? [{ value: program.slug, label: program.title }]
+              : [],
+          )}
+          whatsappGroupUrl={settings?.volunteerWhatsappGroupUrl}
+        />
       </Section>
     </>
   );

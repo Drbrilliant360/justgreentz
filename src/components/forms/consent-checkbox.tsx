@@ -1,24 +1,24 @@
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
+import type { ComponentProps } from "react";
 import { Checkbox } from "@/components/ui/choice";
 import { Link } from "@/i18n/navigation";
 
 /** Required privacy consent linking to the Privacy Notice (SPEC §11.1). */
-export async function ConsentCheckbox({
+export function ConsentCheckbox({
   id = "privacyConsent",
   error,
-}: {
-  id?: string;
-  error?: string;
-}) {
-  const t = await getTranslations();
+  ...props
+}: { error?: string } & Omit<ComponentProps<"input">, "type">) {
+  const t = useTranslations();
   return (
     <div>
       <Checkbox
         id={id}
         name="privacyConsent"
-        required
+        aria-required
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
+        {...props}
         label={
           <>
             {t.rich("Forms.consent", {

@@ -1,140 +1,103 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState, type FormEvent, type ReactNode } from "react";
-import { FormField, FormStatus, Honeypot } from "@/components/forms/form-field";
-import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
+import { submitContact } from "@/app/actions/contact";
 import {
-  contactSubjects,
-  type ContactSubject as Subject,
-} from "@/lib/validation/contact";
-import { Input, PhoneInput, Select, Textarea } from "@/components/ui/input";
+  ErrorSummary,
+  FormFooter,
+  SelectField,
+  SuccessPanel,
+  TextAreaField,
+  TextField,
+} from "@/components/forms/fields";
+import { useActionForm } from "@/components/forms/use-action-form";
+import { contactSchema, contactSubjects } from "@/lib/validation/contact";
 
-export type ContactFormLabels = {
-  name: string;
-  email: string;
-  phone: string;
-  phoneHint: string;
-  subject: string;
-  choose: string;
-  subjects: Record<Subject, string>;
-  message: string;
-  send: string;
-  required: string;
-  soon: string;
-};
-
-/**
- * Contact form UI (SPEC §11.5). Phase 3 ships the interface only: the Server Action,
- * validation, spam protection and emails arrive in Phase 4, so submitting currently
- * shows an honest "opens soon" note and sends nothing.
- */
-export function ContactForm({
-  labels,
-  consent,
-}: {
-  labels: ContactFormLabels;
-  consent: ReactNode;
-}) {
-  // Links such as /contact?subject=school-visit preselect the subject.
+/** Contact form (SPEC §11.5). Links such as /contact?subject=school-visit preselect the subject. */
+export function ContactForm() {
+  const t = useTranslations();
   const requested = useSearchParams().get("subject")?.replace(/-/g, "_");
-  const initialSubject =
-    contactSubjects.find((subject) => subject === requested) ?? "";
-  const [submitted, setSubmitted] = useState(false);
+  const f = useActionForm({
+    formId: "contact",
+    schema: contactSchema,
+    action: submitContact,
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      subject: contactSubjects.find((subject) => subject === requested) ?? "",
+      message: "",
+      privacyConsent: false,
+    },
+  });
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
+  if (f.state?.ok) {
+    return (
+      <SuccessPanel f={f} title={t("Contact.success.title")}>
+        <p>{t("Contact.success.text")}</p>
+      </SuccessPanel>
+    );
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative space-y-6" noValidate={false}>
-      <FormField
-        id="contact-name"
-        label={labels.name}
+    <form {...f.formProps} className="space-y-6">
+      <ErrorSummary
+        f={f}
+        fields={[
+          ["name", t("Contact.name")],
+          ["email", t("Contact.email")],
+          ["phone", t("Contact.phone")],
+          ["subject", t("Contact.subject")],
+          ["message", t("Contact.message")],
+          ["privacyConsent", t("Forms.consentLabel")],
+        ]}
+      />
+      <TextField
+        f={f}
+        name="name"
+        label={t("Contact.name")}
         required
-        requiredLabel={labels.required}
-      >
-        <Input
-          id="contact-name"
-          name="name"
-          autoComplete="name"
-          required
-          maxLength={120}
-        />
-      </FormField>
+        autoComplete="name"
+        maxLength={120}
+      />
       <div className="grid gap-6 md:grid-cols-2">
-        <FormField
-          id="contact-email"
-          label={labels.email}
+        <TextField
+          f={f}
+          name="email"
+          label={t("Contact.email")}
           required
-          requiredLabel={labels.required}
-        >
-          <Input
-            id="contact-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-          />
-        </FormField>
-        <FormField
-          id="contact-phone"
-          label={labels.phone}
-          requiredLabel={labels.required}
-          hint={labels.phoneHint}
-        >
-          <PhoneInput
-            id="contact-phone"
-            name="phone"
-            aria-describedby="contact-phone-hint"
-          />
-        </FormField>
-      </div>
-      <FormField
-        id="contact-subject"
-        label={labels.subject}
-        required
-        requiredLabel={labels.required}
-      >
-        <Select
-          id="contact-subject"
-          name="subject"
-          defaultValue={initialSubject}
-          required
-        >
-          <option value="" disabled>
-            {labels.choose}
-          </option>
-          {contactSubjects.map((subject) => (
-            <option key={subject} value={subject}>
-              {labels.subjects[subject]}
-            </option>
-          ))}
-        </Select>
-      </FormField>
-      <FormField
-        id="contact-message"
-        label={labels.message}
-        required
-        requiredLabel={labels.required}
-      >
-        <Textarea
-          id="contact-message"
-          name="message"
-          required
-          minLength={10}
-          maxLength={2000}
+          type="email"
+          autoComplete="email"
         />
-      </FormField>
-      {consent}
-      <Honeypot />
-      <Button type="submit" size="lg">
-        {labels.send}
-      </Button>
-      <div aria-live="polite">
-        {submitted && <FormStatus variant="success" title={labels.soon} />}
+        <TextField
+          f={f}
+          name="phone"
+          kind="phone"
+          label={t("Contact.phone")}
+          hint={t("Forms.phoneHint")}
+        />
       </div>
+      <SelectField
+        f={f}
+        name="subject"
+        label={t("Contact.subject")}
+        required
+        placeholder={t("Contact.choose")}
+        options={contactSubjects.map((subject) => ({
+          value: subject,
+          label: t(`Contact.subjects.${subject}`),
+        }))}
+      />
+      <TextAreaField
+        f={f}
+        name="message"
+        label={t("Contact.message")}
+        required
+        hint={t("Contact.messageHint")}
+        maxLength={2000}
+      />
+      <FormFooter f={f} submitLabel={t("Contact.send")} />
     </form>
   );
 }

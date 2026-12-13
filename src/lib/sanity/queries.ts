@@ -91,6 +91,7 @@ export const siteSettingsQuery = defineQuery(`*[_type == "siteSettings"][0]{
   email,
   phone,
   whatsappNumber,
+  volunteerWhatsappGroupUrl,
   "whatsappPrefillText": coalesce(select($locale == "sw" => whatsappPrefillText.sw), whatsappPrefillText.en),
   "address": coalesce(select($locale == "sw" => address.sw), address.en),
   location,
