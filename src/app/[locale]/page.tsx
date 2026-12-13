@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionCard, PartnerLogo } from "@/components/cards/cards";
 import { Section, SectionHeading } from "@/components/layout/section";
 import { CmsImage } from "@/components/media/cms-image";
+import { Reveal } from "@/components/media/reveal";
 import { InstagramGrid } from "@/components/media/instagram-grid";
 import { NextEventCard } from "@/components/events/next-event-card";
 import { BlueCommunityBand } from "@/components/sections/blue-community-band";
@@ -303,18 +304,20 @@ export default async function HomePage({ params }: Props) {
         <ul className="grid gap-6 md:gap-8 lg:grid-cols-3">
           {involved.map((item, index) => (
             <li key={item.href}>
-              <ActionCard
-                icon={item.icon}
-                href={item.href}
-                title={
-                  cards[index]?.title ??
-                  t(`Home.GetInvolved.${item.fallback}.title`)
-                }
-                text={
-                  cards[index]?.text ??
-                  t(`Home.GetInvolved.${item.fallback}.text`)
-                }
-              />
+              <Reveal index={index} className="h-full">
+                <ActionCard
+                  icon={item.icon}
+                  href={item.href}
+                  title={
+                    cards[index]?.title ??
+                    t(`Home.GetInvolved.${item.fallback}.title`)
+                  }
+                  text={
+                    cards[index]?.text ??
+                    t(`Home.GetInvolved.${item.fallback}.text`)
+                  }
+                />
+              </Reveal>
             </li>
           ))}
         </ul>

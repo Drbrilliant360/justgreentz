@@ -41,9 +41,10 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 | 4 — Forms, database & email    | Built; real Neon, Resend and Turnstile not yet connected    |
 | 5 — Events & registration      | Built; calendar file not yet imported into a real calendar  |
 | 6 — Instagram & integrations   | Built; never run with a real Instagram token or on Vercel   |
-| 7 — Admin dashboard (optional) | Not started (needs a decision)                              |
+| 7 — Admin dashboard (optional) | Dropped (owner decision)                                    |
 | 8 — Hardening & launch         | Headers, share image and handover docs done; launch pending |
 | 9 — Interaction feedback       | Done (added after the spec; see the commit message)         |
+| 10 — Motion                    | Done (CSS only, no animation library)                       |
 
 ## Connecting Sanity (one-time)
 

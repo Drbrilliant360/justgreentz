@@ -125,7 +125,7 @@ export default async function AboutPage({ params }: Props) {
       {hasRichText(about?.founderMessage) && founder?.name && (
         <Section>
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14">
-            <LeafFrame>
+            <LeafFrame animated>
               <CmsImage
                 image={founder.photo}
                 placeholderLabel={founder.name}
