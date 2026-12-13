@@ -14,6 +14,7 @@ export function NewsletterForm() {
   const t = useTranslations();
   const f = useActionForm({
     formId: "newsletter",
+    successEvent: "newsletter_subscribe",
     schema: newsletterSchema,
     action: subscribeNewsletter,
     defaultValues: { email: "" },

@@ -32,6 +32,7 @@ export function EventRegistrationForm({
   const t = useTranslations();
   const f = useActionForm({
     formId: "register",
+    successEvent: "event_register_success",
     schema: eventRegistrationSchema,
     action: submitEventRegistration,
     defaultValues: {
