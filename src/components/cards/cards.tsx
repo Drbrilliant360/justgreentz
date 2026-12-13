@@ -5,7 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-const cardBase = "group relative flex h-full flex-col bg-white shadow-card";
+const cardBase =
+  "group card-lift relative flex h-full flex-col bg-white shadow-card";
 /** Makes the whole card clickable while keeping one focusable link. */
 const stretched = "after:absolute after:inset-0 after:content-['']";
 const cardLink = cn(
@@ -30,10 +31,10 @@ export function ProgramCard({
 }) {
   return (
     <article className={cn(cardBase, "rounded-leaf")}>
-      <LeafFrame>{image}</LeafFrame>
+      <LeafFrame className="card-media">{image}</LeafFrame>
       <div className="flex flex-1 flex-col p-6">
         <Icon aria-hidden strokeWidth={1.75} className="size-6 text-leaf-700" />
-        <h3 className="mt-3 type-h3">
+        <h3 className="card-title mt-3 type-h3">
           <Link href={href} className={cardLink}>
             {title}
           </Link>
@@ -73,10 +74,10 @@ export function StoryCard({
 }) {
   return (
     <article className={cn(cardBase, "overflow-hidden rounded-md")}>
-      {image}
+      <div className="card-media overflow-hidden">{image}</div>
       <div className="flex flex-1 flex-col p-6">
         <Badge className="self-start">{category}</Badge>
-        <h3 className="mt-3 type-h3">
+        <h3 className="card-title mt-3 type-h3">
           <Link href={href} className={cardLink}>
             {title}
           </Link>
@@ -124,7 +125,7 @@ export function EventCard({
       </time>
       <div className="min-w-0">
         <Badge variant="water">{type}</Badge>
-        <h3 className="mt-2 type-h4">
+        <h3 className="card-title mt-2 type-h4">
           <Link href={href} className={cardLink}>
             {title}
           </Link>
@@ -204,7 +205,7 @@ export function ActionCard({
   return (
     <article className={cn(cardBase, "rounded-lg p-8")}>
       <Icon aria-hidden strokeWidth={1.75} className="size-8 text-leaf-700" />
-      <h3 className="mt-4 type-h3">
+      <h3 className="card-title mt-4 type-h3">
         <Link href={href} className={cardLink}>
           {title}
         </Link>

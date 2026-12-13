@@ -26,6 +26,8 @@ const routes = [
 for (const route of routes) {
   test(`axe: no violations on ${route}`, async ({ page }) => {
     await page.goto(route);
+    // List pages stream in behind a loading skeleton; scan the finished page.
+    await page.locator("h1").first().waitFor();
     const results = await new AxeBuilder({ page })
       .withTags([
         "wcag2a",

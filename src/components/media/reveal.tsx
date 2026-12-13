@@ -1,12 +1,26 @@
 "use client";
 
-import { useEffect, useRef, type ComponentProps } from "react";
+import {
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type CSSProperties,
+} from "react";
 
 /**
- * Scroll reveal: fade + 16px rise, once (SPEC §5.5). The hidden state only applies when
- * scripting is enabled and motion is welcome (see globals.css), so content is never lost.
+ * Scroll reveal, once (SPEC §5.5). The hidden state only applies when scripting is
+ * enabled and motion is welcome (see globals.css), so content is never lost.
+ *
+ * - default: fade + 16px rise; `index` staggers siblings in a row or grid
+ * - `wipe`: uncovers a photo from the left
+ * - `draw`: line art inside draws itself
  */
-export function Reveal(props: ComponentProps<"div">) {
+export function Reveal({
+  variant,
+  index,
+  style,
+  ...props
+}: ComponentProps<"div"> & { variant?: "wipe" | "draw"; index?: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,5 +39,13 @@ export function Reveal(props: ComponentProps<"div">) {
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={ref} data-reveal="pending" {...props} />;
+  return (
+    <div
+      ref={ref}
+      data-reveal="pending"
+      data-variant={variant}
+      style={index ? ({ "--i": index, ...style } as CSSProperties) : style}
+      {...props}
+    />
+  );
 }

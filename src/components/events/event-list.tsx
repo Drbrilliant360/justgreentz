@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { EventCard } from "@/components/cards/cards";
+import { Reveal } from "@/components/media/reveal";
 import { eventTypeKey, isPastEvent, seatsLeft } from "@/lib/events/status";
 import { formatDateTime, formatDayMonth } from "@/lib/utils";
 
@@ -28,28 +29,30 @@ export async function EventList({
   const t = await getTranslations("Events");
   return (
     <ul className="grid gap-6 md:grid-cols-2">
-      {events.map((event) => {
+      {events.map((event, index) => {
         const { day, month } = formatDayMonth(event.startDateTime, locale);
         const left = isPastEvent(event)
           ? null
           : seatsLeft(event.capacity, seatsTaken.get(event._id) ?? 0);
         return (
           <li key={event._id} className="grid">
-            <EventCard
-              title={event.title ?? ""}
-              href={`/events/${event.slug}`}
-              type={t(`types.${eventTypeKey(event.type)}`)}
-              day={day}
-              month={month}
-              dateTime={event.startDateTime}
-              when={formatDateTime(event.startDateTime, locale)}
-              place={[event.locationName, event.region]
-                .filter(Boolean)
-                .join(" · ")}
-              seats={
-                left === null ? undefined : t("seatsLeft", { count: left })
-              }
-            />
+            <Reveal index={index % 2} className="grid">
+              <EventCard
+                title={event.title ?? ""}
+                href={`/events/${event.slug}`}
+                type={t(`types.${eventTypeKey(event.type)}`)}
+                day={day}
+                month={month}
+                dateTime={event.startDateTime}
+                when={formatDateTime(event.startDateTime, locale)}
+                place={[event.locationName, event.region]
+                  .filter(Boolean)
+                  .join(" · ")}
+                seats={
+                  left === null ? undefined : t("seatsLeft", { count: left })
+                }
+              />
+            </Reveal>
           </li>
         );
       })}

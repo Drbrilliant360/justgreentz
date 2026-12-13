@@ -1,5 +1,6 @@
 import { Droplets } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { LineArt } from "@/components/media/line-art";
 import { BackgroundPhoto } from "@/components/media/background-photo";
 import { WaveDivider } from "@/components/media/wave-divider";
 import type { PhotoSource } from "@/lib/constants/photos";
@@ -46,6 +47,7 @@ export function BlueCommunityBand({
           <Droplets strokeWidth={1.75} className="size-12 md:size-16" />
         </span>
         <div>
+          <LineArt kind="water" className="mb-6 h-8 w-48 text-water-100" />
           <p className="type-eyebrow">{eyebrow}</p>
           <h2 className="mt-3 type-h2">{title}</h2>
           <p className="mt-4 max-w-[68ch] type-body-lg">{text}</p>

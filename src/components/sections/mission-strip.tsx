@@ -1,3 +1,4 @@
+import { LineArt } from "@/components/media/line-art";
 import { Section } from "@/components/layout/section";
 import { iconByName } from "@/lib/icons";
 
@@ -22,7 +23,12 @@ export function MissionStrip({
   return (
     <Section>
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        {statement && <h2 className="type-h2 text-forest-900">{statement}</h2>}
+        {statement && (
+          <div>
+            <h2 className="type-h2 text-forest-900">{statement}</h2>
+            <LineArt kind="leaf" className="mt-8 h-20 w-36 text-leaf-700" />
+          </div>
+        )}
         <ul className="space-y-8">
           {shown.map((pillar) => {
             const Icon = iconByName(pillar.icon);
