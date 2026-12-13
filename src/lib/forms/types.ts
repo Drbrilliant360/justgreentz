@@ -1,6 +1,6 @@
 /** What every form Server Action returns (SPEC §11.1). */
 export type ActionResult =
-  | { ok: true; notice?: "duplicate" }
+  | { ok: true; notice?: "duplicate" | "waitlisted" }
   | {
       ok: false;
       fieldErrors?: Record<string, string[]>;

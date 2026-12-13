@@ -243,6 +243,73 @@ export const legalPageQuery =
   lastUpdated
 }`);
 
+const EVENT_CARD = `{
+  _id,
+  "slug": slug.current,
+  "title": coalesce(select($locale == "sw" => title.sw), title.en),
+  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),
+  type,
+  startDateTime,
+  endDateTime,
+  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),
+  region,
+  capacity,
+  registrationOpen,
+  registrationDeadline,
+  featured
+}`;
+
+/** Every event; pages split them into upcoming/past and filter by type and region. */
+export const eventsQuery = defineQuery(
+  `*[_type == "event" && defined(slug.current) && defined(startDateTime)] | order(startDateTime asc)${EVENT_CARD}`,
+);
+
+export const eventBySlugQuery =
+  defineQuery(`*[_type == "event" && slug.current == $slug][0]{
+  _id,
+  "slug": slug.current,
+  "title": coalesce(select($locale == "sw" => title.sw), title.en),
+  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),
+  "description": coalesce(select($locale == "sw" => description.sw), description.en),
+  type,
+  startDateTime,
+  endDateTime,
+  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),
+  "address": coalesce(select($locale == "sw" => address.sw), address.en),
+  region,
+  "lat": point.lat,
+  "lng": point.lng,
+  "meetingPoint": coalesce(select($locale == "sw" => meetingPoint.sw), meetingPoint.en),
+  "whatToBring": whatToBring[]{_key, "text": coalesce(select($locale == "sw" => sw), en)},
+  capacity,
+  registrationOpen,
+  registrationDeadline,
+  "image": coverImage${IMAGE},
+  "recap": coalesce(select($locale == "sw" => recap.sw), recap.en),
+  "gallery": gallery[]{_key, ...${IMAGE}},
+  "program": program->{"slug": slug.current, "title": coalesce(select($locale == "sw" => title.sw), title.en)},
+  "seo": ${SEO},
+  _updatedAt
+}`);
+
+/** The few fields the registration action needs, looked up by document id. */
+export const eventForRegistrationQuery =
+  defineQuery(`*[_type == "event" && _id == $id][0]{
+  _id,
+  "slug": slug.current,
+  "title": coalesce(select($locale == "sw" => title.sw), title.en),
+  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),
+  startDateTime,
+  endDateTime,
+  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),
+  "address": coalesce(select($locale == "sw" => address.sw), address.en),
+  "lat": point.lat,
+  "lng": point.lng,
+  capacity,
+  registrationOpen,
+  registrationDeadline
+}`);
+
 /** Slugs for generateStaticParams and the sitemap. */
 export const slugsByTypeQuery = defineQuery(
   `*[_type == $type && defined(slug.current)]{"slug": slug.current, _updatedAt}`,

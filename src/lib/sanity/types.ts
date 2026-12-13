@@ -1378,6 +1378,171 @@ export type LegalPageQueryResult = {
 } | null;
 
 // Source: src/lib/sanity/queries.ts
+// Variable: eventsQuery
+// Query: *[_type == "event" && defined(slug.current) && defined(startDateTime)] | order(startDateTime asc){  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),  type,  startDateTime,  endDateTime,  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),  region,  capacity,  registrationOpen,  registrationDeadline,  featured}
+export type EventsQueryResult = Array<{
+  _id: string;
+  slug: string;
+  title: string | null;
+  summary: string | null;
+  type: "campaign" | "cleanup" | "school-visit" | "webinar" | "workshop" | null;
+  startDateTime: string;
+  endDateTime: string | null;
+  locationName: string | null;
+  region:
+    | "Arusha"
+    | "Dar es Salaam"
+    | "Dodoma"
+    | "Geita"
+    | "Iringa"
+    | "Kagera"
+    | "Kaskazini Pemba"
+    | "Kaskazini Unguja"
+    | "Katavi"
+    | "Kigoma"
+    | "Kilimanjaro"
+    | "Kusini Pemba"
+    | "Kusini Unguja"
+    | "Lindi"
+    | "Manyara"
+    | "Mara"
+    | "Mbeya"
+    | "Mjini Magharibi"
+    | "Morogoro"
+    | "Mtwara"
+    | "Mwanza"
+    | "Njombe"
+    | "Outside Tanzania"
+    | "Pwani"
+    | "Rukwa"
+    | "Ruvuma"
+    | "Shinyanga"
+    | "Simiyu"
+    | "Singida"
+    | "Songwe"
+    | "Tabora"
+    | "Tanga"
+    | null;
+  capacity: number | null;
+  registrationOpen: boolean | null;
+  registrationDeadline: string | null;
+  featured: boolean | null;
+}>;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: eventBySlugQuery
+// Query: *[_type == "event" && slug.current == $slug][0]{  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),  "description": coalesce(select($locale == "sw" => description.sw), description.en),  type,  startDateTime,  endDateTime,  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),  "address": coalesce(select($locale == "sw" => address.sw), address.en),  region,  "lat": point.lat,  "lng": point.lng,  "meetingPoint": coalesce(select($locale == "sw" => meetingPoint.sw), meetingPoint.en),  "whatToBring": whatToBring[]{_key, "text": coalesce(select($locale == "sw" => sw), en)},  capacity,  registrationOpen,  registrationDeadline,  "image": coverImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip},  "recap": coalesce(select($locale == "sw" => recap.sw), recap.en),  "gallery": gallery[]{_key, ...{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}},  "program": program->{"slug": slug.current, "title": coalesce(select($locale == "sw" => title.sw), title.en)},  "seo": {  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),  "ogImage": seo.ogImage.asset},  _updatedAt}
+export type EventBySlugQueryResult = {
+  _id: string;
+  slug: string | null;
+  title: string | null;
+  summary: string | null;
+  description: RichText | null;
+  type: "campaign" | "cleanup" | "school-visit" | "webinar" | "workshop" | null;
+  startDateTime: string | null;
+  endDateTime: string | null;
+  locationName: string | null;
+  address: string | null;
+  region:
+    | "Arusha"
+    | "Dar es Salaam"
+    | "Dodoma"
+    | "Geita"
+    | "Iringa"
+    | "Kagera"
+    | "Kaskazini Pemba"
+    | "Kaskazini Unguja"
+    | "Katavi"
+    | "Kigoma"
+    | "Kilimanjaro"
+    | "Kusini Pemba"
+    | "Kusini Unguja"
+    | "Lindi"
+    | "Manyara"
+    | "Mara"
+    | "Mbeya"
+    | "Mjini Magharibi"
+    | "Morogoro"
+    | "Mtwara"
+    | "Mwanza"
+    | "Njombe"
+    | "Outside Tanzania"
+    | "Pwani"
+    | "Rukwa"
+    | "Ruvuma"
+    | "Shinyanga"
+    | "Simiyu"
+    | "Singida"
+    | "Songwe"
+    | "Tabora"
+    | "Tanga"
+    | null;
+  lat: number | null;
+  lng: number | null;
+  meetingPoint: string | null;
+  whatToBring: Array<{
+    _key: string;
+    text: string | null;
+  }> | null;
+  capacity: number | null;
+  registrationOpen: boolean | null;
+  registrationDeadline: string | null;
+  image: {
+    alt: string | null;
+    caption: string | null;
+    credit: string | null;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    width: number | null;
+    height: number | null;
+    lqip: string | null;
+  } | null;
+  recap: RichText | null;
+  gallery: Array<{
+    _key: string;
+    alt: string | null;
+    caption: string | null;
+    credit: string | null;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    width: number | null;
+    height: number | null;
+    lqip: string | null;
+  }> | null;
+  program: {
+    slug: string | null;
+    title: string | null;
+  } | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    ogImage: SanityImageAssetReference | null;
+  };
+  _updatedAt: string;
+} | null;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: eventForRegistrationQuery
+// Query: *[_type == "event" && _id == $id][0]{  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),  startDateTime,  endDateTime,  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),  "address": coalesce(select($locale == "sw" => address.sw), address.en),  "lat": point.lat,  "lng": point.lng,  capacity,  registrationOpen,  registrationDeadline}
+export type EventForRegistrationQueryResult = {
+  _id: string;
+  slug: string | null;
+  title: string | null;
+  summary: string | null;
+  startDateTime: string | null;
+  endDateTime: string | null;
+  locationName: string | null;
+  address: string | null;
+  lat: number | null;
+  lng: number | null;
+  capacity: number | null;
+  registrationOpen: boolean | null;
+  registrationDeadline: string | null;
+} | null;
+
+// Source: src/lib/sanity/queries.ts
 // Variable: slugsByTypeQuery
 // Query: *[_type == $type && defined(slug.current)]{"slug": slug.current, _updatedAt}
 export type SlugsByTypeQueryResult = Array<{
@@ -1806,6 +1971,9 @@ declare global {
     '*[_type == "post" && defined(slug.current)] | order(publishedAt desc){\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),\n  category,\n  publishedAt,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n}': PostsQueryResult;
     '*[_type == "post" && slug.current == $slug][0]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),\n  category,\n  publishedAt,\n  _updatedAt,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n  "body": coalesce(select($locale == "sw" => body.sw), body.en),\n  "wordCount": length(string::split(pt::text(coalesce(select($locale == "sw" => body.sw), body.en)), " ")),\n  author->{name, "role": coalesce(select($locale == "sw" => role.sw), role.en)},\n  "related": *[_type == "post" && _id != ^._id && defined(slug.current)\n    && (category == ^.category || count(programs[@._ref in ^.^.programs[]._ref]) > 0)]\n    | order(publishedAt desc)[0...3]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),\n  category,\n  publishedAt,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n},\n  "seo": {\n  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),\n  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),\n  "ogImage": seo.ogImage.asset\n}\n}': PostBySlugQueryResult;
     '*[_type == "legalPage" && slug.current == $slug][0]{\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "body": coalesce(select($locale == "sw" => body.sw), body.en),\n  lastUpdated\n}': LegalPageQueryResult;
+    '*[_type == "event" && defined(slug.current) && defined(startDateTime)] | order(startDateTime asc){\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),\n  type,\n  startDateTime,\n  endDateTime,\n  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),\n  region,\n  capacity,\n  registrationOpen,\n  registrationDeadline,\n  featured\n}': EventsQueryResult;
+    '*[_type == "event" && slug.current == $slug][0]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),\n  "description": coalesce(select($locale == "sw" => description.sw), description.en),\n  type,\n  startDateTime,\n  endDateTime,\n  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),\n  "address": coalesce(select($locale == "sw" => address.sw), address.en),\n  region,\n  "lat": point.lat,\n  "lng": point.lng,\n  "meetingPoint": coalesce(select($locale == "sw" => meetingPoint.sw), meetingPoint.en),\n  "whatToBring": whatToBring[]{_key, "text": coalesce(select($locale == "sw" => sw), en)},\n  capacity,\n  registrationOpen,\n  registrationDeadline,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n  "recap": coalesce(select($locale == "sw" => recap.sw), recap.en),\n  "gallery": gallery[]{_key, ...{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}},\n  "program": program->{"slug": slug.current, "title": coalesce(select($locale == "sw" => title.sw), title.en)},\n  "seo": {\n  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),\n  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),\n  "ogImage": seo.ogImage.asset\n},\n  _updatedAt\n}': EventBySlugQueryResult;
+    '*[_type == "event" && _id == $id][0]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),\n  startDateTime,\n  endDateTime,\n  "locationName": coalesce(select($locale == "sw" => locationName.sw), locationName.en),\n  "address": coalesce(select($locale == "sw" => address.sw), address.en),\n  "lat": point.lat,\n  "lng": point.lng,\n  capacity,\n  registrationOpen,\n  registrationDeadline\n}': EventForRegistrationQueryResult;
     '*[_type == $type && defined(slug.current)]{"slug": slug.current, _updatedAt}': SlugsByTypeQueryResult;
     '*[!(_type match "system.*") && !(_type match "sanity.*") && !(_id in path("drafts.**"))]': AuditQueryResult;
   }

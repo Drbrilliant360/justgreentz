@@ -19,11 +19,12 @@ const staticPaths = [
   "/safeguarding",
 ];
 
-/** All static routes × both locales, plus programs and posts (SPEC §15). */
+/** All static routes × both locales, plus programs, posts and events (SPEC §15). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [programs, posts] = await Promise.all([
+  const [programs, posts, events] = await Promise.all([
     getSlugs("program"),
     getSlugs("post"),
+    getSlugs("event"),
   ]);
   const entries = [
     ...staticPaths.map((path) => ({
@@ -36,6 +37,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...posts.map((item) => ({
       path: `/news/${item.slug}`,
+      lastModified: item._updatedAt,
+    })),
+    ...events.map((item) => ({
+      path: `/events/${item.slug}`,
       lastModified: item._updatedAt,
     })),
   ];
