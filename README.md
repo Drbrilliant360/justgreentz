@@ -11,7 +11,8 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 
 1. Install Node.js 22+ and pnpm 10 (`corepack enable`).
 2. `pnpm install`
-3. `cp .env.example .env.local` — nothing is required for local development yet.
+3. `cp .env.example .env.local` — nothing is required for local development: without a Sanity
+   project, dev and preview builds render the seed content in `src/sanity/seed-data.ts`.
 4. `pnpm dev` and open http://localhost:3000 (Kiswahili: http://localhost:3000/sw).
 5. Component reference: http://localhost:3000/design-system (dev and preview only).
 6. Before committing: `pnpm lint && pnpm typecheck && pnpm test && pnpm build`.
@@ -33,6 +34,18 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 | 0 — Foundation                | Done, except the Vercel project (needs the owner's account) |
 | 1 — Design system & app shell | Done                                                        |
 | 2–8                           | Not started                                                 |
+
+## Connecting Sanity (one-time)
+
+1. Create a project at sanity.io/manage with two datasets: `production` and `development`.
+2. Put the project ID in `.env.local` as `NEXT_PUBLIC_SANITY_PROJECT_ID`, and set
+   `NEXT_PUBLIC_SANITY_DATASET=development` for local work.
+3. In the project's API settings, add `http://localhost:3000` and the site URL as CORS origins
+   (with credentials) so the Studio at `/studio` can sign in.
+4. Create an Editor token, set it as `SANITY_API_WRITE_TOKEN`, then run `pnpm seed`.
+5. Add a webhook: URL `https://<site>/api/revalidate`, trigger on create, update and delete,
+   projection `{_type}`, and a secret equal to `SANITY_REVALIDATE_SECRET`.
+6. Invite JustGreenTz editors with the Editor role.
 
 ## Placeholders
 

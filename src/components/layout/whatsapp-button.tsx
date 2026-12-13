@@ -1,19 +1,20 @@
 import { getTranslations } from "next-intl/server";
-import { site } from "@/lib/constants/site";
 import { MessageCircle } from "lucide-react";
 
 /** Floating WhatsApp button. Renders nothing until a number is configured (SPEC §7.4). */
 export async function WhatsAppButton({
-  number = site.whatsappNumber,
+  number,
+  prefill,
 }: {
   number?: string | null;
+  prefill?: string | null;
 }) {
   if (!number) return null;
   const t = await getTranslations("WhatsApp");
 
   return (
     <a
-      href={`https://wa.me/${number}?text=${encodeURIComponent(t("prefill"))}`}
+      href={`https://wa.me/${number}?text=${encodeURIComponent(prefill ?? t("prefill"))}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("label")}

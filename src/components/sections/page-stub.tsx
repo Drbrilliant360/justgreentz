@@ -4,19 +4,12 @@ import { PageHero } from "@/components/sections/hero";
 import { toLocale } from "@/i18n/locale";
 import { alternatesFor } from "@/lib/seo/metadata";
 
-export type StubKey =
-  | "about"
-  | "ourWork"
-  | "impact"
-  | "getInvolved"
-  | "events"
-  | "news"
-  | "contact";
+export type StubKey = "events";
 type Props = { params: Promise<{ locale: string }> };
 
 /**
  * Temporary shell for main-navigation routes so the header, footer and language switch
- * can be exercised end to end. Each is replaced by the real page in Phases 3–5.
+ * can be exercised end to end. Only Events still uses it, until Phase 5.
  */
 export function createStubPage(key: StubKey, path: string) {
   async function generateMetadata({ params }: Props) {

@@ -19,6 +19,15 @@ export function formatDate(date: Date | string, locale: string) {
   }).format(new Date(date));
 }
 
+/** e.g. "May 2025" — for milestones. */
+export function formatMonthYear(date: Date | string, locale: string) {
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    month: "long",
+    year: "numeric",
+    timeZone: TIME_ZONE,
+  }).format(new Date(date));
+}
+
 /** e.g. "13 Dec 2026, 09:00 EAT" — always in East Africa Time. */
 export function formatDateTime(date: Date | string, locale: string) {
   const d = new Date(date);

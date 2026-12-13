@@ -93,11 +93,6 @@ export function MobileNav({ onDark }: { onDark?: boolean }) {
           <Camera aria-hidden strokeWidth={1.75} className="size-6" />
         </a>
       </div>
-      {(site.email || site.phone) && (
-        <p className="mt-4 type-small text-ink-600">
-          {[site.email, site.phone].filter(Boolean).join(" · ")}
-        </p>
-      )}
     </Sheet>
   );
 }

@@ -5,6 +5,18 @@ const routes = [
   "/",
   "/sw",
   "/about",
+  "/sw/about",
+  "/our-work",
+  "/our-work/water-justice",
+  "/impact",
+  "/get-involved",
+  "/get-involved/volunteer",
+  "/get-involved/partner",
+  "/news",
+  "/sw/news/tbc-sample-post-1",
+  "/contact",
+  "/privacy",
+  "/safeguarding",
   "/sw/events",
   "/design-system",
   "/sw/design-system",
@@ -44,7 +56,7 @@ test("home renders the hero, one h1 and no console errors", async ({
 
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Keeping Tanzania green — and its waters clean.",
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);

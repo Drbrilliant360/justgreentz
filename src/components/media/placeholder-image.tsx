@@ -32,7 +32,7 @@ export function PlaceholderImage({
       className={cn(
         "flex w-full flex-col items-center justify-center gap-2 p-4 text-center",
         tone === "sand"
-          ? "bg-sand-200 text-ink-600"
+          ? "border border-ink-600/20 bg-sand-200 text-ink-600"
           : "bg-forest-900 text-mist-300",
         ratios[ratio],
         className,

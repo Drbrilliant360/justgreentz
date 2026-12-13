@@ -116,7 +116,8 @@
       "leadership": {
         "title": "Youth & Women Leadership",
         "summary": "Training young people and women to lead change."
-      }
+      },
+      "all": "All programs"
     },
     "BlueCommunity": {
       "eyebrow": "Blue Community",
@@ -139,6 +140,27 @@
         "title": "Partner with us",
         "text": "Schools, organizations and companies: let's work together."
       }
+    },
+    "Impact": {
+      "eyebrow": "Our impact",
+      "title": "Action you can count.",
+      "link": "See our impact"
+    },
+    "Founder": {
+      "eyebrow": "Founder's voice"
+    },
+    "Stories": {
+      "eyebrow": "Latest stories",
+      "title": "News from our communities",
+      "all": "All news"
+    },
+    "Gallery": {
+      "eyebrow": "Gallery",
+      "title": "Moments from our work",
+      "follow": "Follow {handle}"
+    },
+    "Partners": {
+      "title": "Networks & partners"
     }
   },
   "Pages": {
@@ -170,6 +192,22 @@
     "contact": {
       "title": "Contact us",
       "lede": "Questions, school visits, partnerships or media — we would love to hear from you."
+    },
+    "volunteer": {
+      "title": "Volunteer with JustGreenTz",
+      "lede": "Give your time and skills to cleaner land, cleaner water and climate action."
+    },
+    "partner": {
+      "title": "Partner with us",
+      "lede": "Schools, organizations, companies and public bodies: let's protect our environment together."
+    },
+    "privacy": {
+      "title": "Privacy Notice",
+      "lede": "How JustGreenTz handles personal information."
+    },
+    "safeguarding": {
+      "title": "Safeguarding",
+      "lede": "How we keep children and adults safe in our activities."
     }
   },
   "NotFound": {
@@ -198,5 +236,132 @@
   },
   "Events": {
     "seatsLeft": "{count, plural, =0 {Full — join the waitlist} one {# seat left} other {# seats left}}"
+  },
+  "About": {
+    "story": "Our story",
+    "milestones": "Milestones",
+    "mission": "Mission",
+    "vision": "Vision",
+    "values": "Values",
+    "founderMessage": "Founder's message",
+    "team": "Our team",
+    "groups": {
+      "leadership": "Leadership",
+      "team": "Team",
+      "advisors": "Advisors"
+    },
+    "details": "Organization details",
+    "founded": "Founded",
+    "registration": "Registration number",
+    "location": "Location",
+    "foundedValue": "May 2025",
+    "faq": "Frequently asked questions",
+    "ctaTitle": "Ready to take part?",
+    "ctaText": "Volunteer, join a cleanup or partner with us.",
+    "ctaButton": "Get involved"
+  },
+  "OurWork": {
+    "programs": "Programs",
+    "whereTitle": "Where we work",
+    "places": {
+      "schools": "Schools",
+      "universities": "Universities",
+      "markets": "Markets",
+      "hospitals": "Hospitals",
+      "publicSpaces": "Public spaces"
+    },
+    "problem": "The problem",
+    "approach": "What we do",
+    "where": "Where",
+    "sdgs": "Sustainable Development Goals",
+    "sdg": "SDG {number}",
+    "stats": "In numbers",
+    "stories": "Stories",
+    "volunteerTitle": "Be part of this program",
+    "volunteerCta": "Volunteer",
+    "previous": "Previous program",
+    "next": "Next program",
+    "pagerLabel": "More programs"
+  },
+  "Impact": {
+    "numbers": "In numbers",
+    "empty": "Impact figures will be published here once they are verified.",
+    "mapTitle": "Where we have worked",
+    "mapLoading": "Loading map…",
+    "mapLabel": "Map of activity locations",
+    "listTitle": "All locations",
+    "beforeAfter": "Before & after",
+    "reports": "Reports & documents",
+    "download": "Download PDF"
+  },
+  "GetInvolved": {
+    "rolesTitle": "Volunteer roles",
+    "schoolsTitle": "School & university visits",
+    "schoolsText": "We run awareness sessions in schools and universities on plastic pollution, water and climate action. Ask us about a visit.",
+    "schoolsCta": "Ask about a visit",
+    "faq": "Frequently asked questions",
+    "formSoon": "Online sign-up opens soon. Until then, send us a message.",
+    "contactCta": "Contact us",
+    "stepsTitle": "What to expect",
+    "steps": {
+      "one": "Sign up",
+      "two": "We contact you on WhatsApp",
+      "three": "Join your first activity"
+    },
+    "partnerTypesTitle": "Ways to partner",
+    "partnerTypes": {
+      "events": "Event collaboration",
+      "inKind": "In-kind support: materials, venue or transport",
+      "expertise": "Technical expertise",
+      "research": "Research & data",
+      "media": "Media & communications",
+      "schools": "School & university programmes"
+    }
+  },
+  "News": {
+    "filterLabel": "Filter by category",
+    "categories": {
+      "all": "All",
+      "news": "News",
+      "story": "Story",
+      "campaign": "Campaign",
+      "press": "Press"
+    },
+    "empty": "No stories yet. Check back soon.",
+    "readingTime": "{minutes} min read",
+    "by": "By {name}",
+    "related": "Related stories",
+    "share": "Share",
+    "shareOn": "Share on {network}",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "linkCard": "Open link"
+  },
+  "Contact": {
+    "formTitle": "Send us a message",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "subject": "Subject",
+    "message": "Message",
+    "choose": "Choose a subject",
+    "subjects": {
+      "general": "General question",
+      "volunteering": "Volunteering",
+      "school_visit": "School or university visit",
+      "partnership": "Partnership",
+      "media": "Media",
+      "other": "Other"
+    },
+    "send": "Send message",
+    "soon": "Sending messages from this form opens soon. Until then, please reach us on Instagram.",
+    "mediaNote": "Journalists: choose Media as the subject.",
+    "detailsTitle": "Contact details",
+    "hours": "Office hours",
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "Legal": {
+    "lastUpdated": "Last updated {date}",
+    "pending": "This page is being finalised with the JustGreenTz team."
   }
 }

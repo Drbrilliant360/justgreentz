@@ -1,7 +1,7 @@
 /**
- * Organization facts. Only SPEC §2.1 (confirmed) values are filled in; everything the
- * client has not supplied yet is null and the UI hides it. From Phase 2 these come from
- * the Sanity `siteSettings` singleton.
+ * Organization facts. Only SPEC §2.1 (confirmed) values live here. Contact details
+ * and everything else the client supplies come from the Sanity `siteSettings` singleton
+ * and are hidden while empty.
  */
 export const site = {
   name: "JustGreenTz",
@@ -14,10 +14,4 @@ export const site = {
     designated: "2026-06",
     profileUrl: "https://blue-community.net/justgreentz/",
   },
-  // TBC from client (SPEC §2.2)
-  email: null as string | null,
-  phone: null as string | null,
-  whatsappNumber: null as string | null, // E.164 without "+", e.g. 2557XXXXXXXX
-  location: null as string | null,
-  registrationNumber: null as string | null,
 } as const;

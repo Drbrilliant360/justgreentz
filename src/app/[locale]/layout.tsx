@@ -3,12 +3,15 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { toLocale } from "@/i18n/locale";
 import { routing } from "@/i18n/routing";
+import { getSiteSettings } from "@/lib/content";
 import { env } from "@/lib/env";
+import { JsonLd, ngoJsonLd } from "@/lib/seo/json-ld";
 import { site } from "@/lib/constants/site";
 import "../globals.css";
 
@@ -55,7 +58,11 @@ export async function generateMetadata({
 export default async function LocaleLayout({ children, params }: Props) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
-  const t = await getTranslations("Common");
+  const [t, settings] = await Promise.all([
+    getTranslations("Common"),
+    getSiteSettings(locale),
+  ]);
+  const bar = settings?.announcementBar;
 
   return (
     <html lang={locale} className={`${bricolage.variable} ${manrope.variable}`}>
@@ -67,12 +74,23 @@ export default async function LocaleLayout({ children, params }: Props) {
           >
             {t("skipToContent")}
           </a>
+          {bar?.enabled && bar.text && (
+            <AnnouncementBar
+              text={bar.text}
+              href={bar.link ?? undefined}
+              dismissLabel={t("dismiss")}
+            />
+          )}
           <SiteHeader />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
-          <SiteFooter />
-          <WhatsAppButton />
+          <SiteFooter settings={settings} />
+          <WhatsAppButton
+            number={settings?.whatsappNumber}
+            prefill={settings?.whatsappPrefillText}
+          />
+          <JsonLd data={ngoJsonLd(settings)} />
         </NextIntlClientProvider>
       </body>
     </html>

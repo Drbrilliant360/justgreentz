@@ -1,6 +1,221 @@
-import { createStubPage } from "@/components/sections/page-stub";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { TeamCard } from "@/components/cards/cards";
+import { Section, SectionHeading } from "@/components/layout/section";
+import { CmsImage } from "@/components/media/cms-image";
+import { LeafFrame } from "@/components/media/leaf-frame";
+import { BlueCommunityBand } from "@/components/sections/blue-community-band";
+import { PageHero } from "@/components/sections/hero";
+import {
+  CtaBand,
+  FaqSection,
+  Timeline,
+} from "@/components/sections/page-sections";
+import { hasRichText, RichText } from "@/components/utility/rich-text";
+import { toLocale } from "@/i18n/locale";
+import { getAboutPage, getSiteSettings } from "@/lib/content";
+import { site } from "@/lib/constants/site";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-const { generateMetadata, StubPage } = createStubPage("about", "/about");
+type Props = { params: Promise<{ locale: string }> };
 
-export { generateMetadata };
-export default StubPage;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const [t, data] = await Promise.all([
+    getTranslations({ locale, namespace: "Pages.about" }),
+    getAboutPage(locale),
+  ]);
+  const seo = data?.about?.seo;
+  return pageMetadata({
+    title: seo?.title ?? t("title"),
+    description: seo?.description ?? t("lede"),
+    path: "/about",
+    locale,
+  });
+}
+
+export default async function AboutPage({ params }: Props) {
+  const locale = toLocale((await params).locale);
+  setRequestLocale(locale);
+  const [t, data, settings] = await Promise.all([
+    getTranslations(),
+    getAboutPage(locale),
+    getSiteSettings(locale),
+  ]);
+
+  const about = data?.about;
+  const founder = data?.founder;
+  const team = data?.team ?? [];
+  const values = (settings?.values ?? []).filter((value) => value.title);
+  const statements = [
+    { title: t("About.mission"), text: settings?.mission },
+    { title: t("About.vision"), text: settings?.vision },
+  ].filter((item) => item.text);
+  const groups = (["leadership", "team", "advisors"] as const)
+    .map((group) => ({
+      group,
+      members: team.filter((member) => member.group === group),
+    }))
+    .filter(({ members }) => members.length > 0);
+  const details = [
+    { label: t("About.founded"), value: t("About.foundedValue") },
+    { label: t("About.registration"), value: settings?.registrationNumber },
+    { label: t("About.location"), value: settings?.address },
+  ].filter((item) => item.value);
+  const linkCard = t("News.linkCard");
+
+  return (
+    <>
+      <PageHero
+        title={about?.hero?.title ?? t("Pages.about.title")}
+        lede={about?.hero?.lede ?? t("Pages.about.lede")}
+      />
+
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-[1fr_minmax(0,22rem)] lg:gap-16">
+          <div>
+            <SectionHeading title={t("About.story")} className="mb-6 md:mb-8" />
+            <RichText
+              value={about?.story}
+              locale={locale}
+              linkCardLabel={linkCard}
+            />
+          </div>
+          <div>
+            <h2 className="mb-6 type-h3 text-forest-900">
+              {t("About.milestones")}
+            </h2>
+            <Timeline milestones={about?.milestones ?? []} locale={locale} />
+          </div>
+        </div>
+      </Section>
+
+      {(statements.length > 0 || values.length > 0) && (
+        <Section tone="sand-alt">
+          <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+            {statements.map((item) => (
+              <div key={item.title}>
+                <h2 className="type-h3 text-forest-900">{item.title}</h2>
+                <p className="mt-3 text-ink-900">{item.text}</p>
+              </div>
+            ))}
+            {values.length > 0 && (
+              <div>
+                <h2 className="type-h3 text-forest-900">{t("About.values")}</h2>
+                <ul className="mt-3 space-y-3">
+                  {values.map((value) => (
+                    <li key={value._key}>
+                      <span className="font-bold text-forest-900">
+                        {value.title}
+                      </span>
+                      {value.text && (
+                        <span className="text-ink-600"> — {value.text}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Section>
+      )}
+
+      {hasRichText(about?.founderMessage) && founder?.name && (
+        <Section>
+          <div className="grid items-start gap-8 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14">
+            <LeafFrame>
+              <CmsImage
+                image={founder.photo}
+                placeholderLabel={founder.name}
+                ratio="4/5"
+                sizes="(min-width: 768px) 288px, 100vw"
+              />
+            </LeafFrame>
+            <div>
+              <SectionHeading
+                title={t("About.founderMessage")}
+                className="mb-6 md:mb-8"
+              />
+              <RichText
+                value={about?.founderMessage}
+                locale={locale}
+                linkCardLabel={linkCard}
+              />
+              <p className="mt-6 type-h4 text-forest-900">{founder.name}</p>
+              {founder.role && (
+                <p className="type-small text-ink-600">{founder.role}</p>
+              )}
+            </div>
+          </div>
+        </Section>
+      )}
+
+      {groups.length > 0 && (
+        <Section tone="sand-alt">
+          <SectionHeading tone="sand-alt" title={t("About.team")} />
+          {groups.map(({ group, members }) => (
+            <div key={group} className="mt-10 first:mt-0">
+              <h3 className="mb-6 type-eyebrow text-ink-600">
+                {t(`About.groups.${group}`)}
+              </h3>
+              <ul className="grid grid-cols-2 gap-6 md:grid-cols-3 md:gap-8 lg:grid-cols-4">
+                {members.map((member) => (
+                  <li key={member._id}>
+                    <TeamCard
+                      name={member.name ?? ""}
+                      role={member.role ?? ""}
+                      photo={
+                        <CmsImage
+                          image={member.photo}
+                          placeholderLabel={member.name ?? ""}
+                          ratio="4/5"
+                          sizes="(min-width: 1024px) 280px, 50vw"
+                        />
+                      }
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </Section>
+      )}
+
+      <BlueCommunityBand
+        from={groups.length > 0 ? "sand-200" : "sand-50"}
+        eyebrow={t("Home.BlueCommunity.eyebrow")}
+        title={t("Home.BlueCommunity.title")}
+        text={t("Home.BlueCommunity.text")}
+        cta={t("Home.BlueCommunity.cta")}
+        href={site.blueCommunity.profileUrl}
+        externalLabel={t("Common.externalLink")}
+      />
+
+      <Section className="py-12 md:py-16 lg:py-20">
+        <h2 className="mb-6 type-h3 text-forest-900">{t("About.details")}</h2>
+        <dl className="grid gap-6 sm:grid-cols-3">
+          {details.map((item) => (
+            <div key={item.label}>
+              <dt className="type-eyebrow text-ink-600">{item.label}</dt>
+              <dd className="mt-1 type-body-lg text-ink-900">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <FaqSection
+        faqs={data?.faqs ?? []}
+        title={t("About.faq")}
+        locale={locale}
+        linkCardLabel={linkCard}
+        tone="sand-alt"
+      />
+      <CtaBand
+        title={t("About.ctaTitle")}
+        text={t("About.ctaText")}
+        cta={t("About.ctaButton")}
+        href="/get-involved"
+      />
+    </>
+  );
+}

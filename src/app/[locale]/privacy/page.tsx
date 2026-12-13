@@ -1,0 +1,6 @@
+import { createLegalPage } from "@/components/sections/legal-page";
+
+const { generateMetadata, LegalPage } = createLegalPage("privacy");
+
+export { generateMetadata };
+export default LegalPage;
