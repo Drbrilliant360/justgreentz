@@ -269,6 +269,23 @@
     "before": "Kabla",
     "after": "Baada"
   },
+  "Photos": {
+    "cleanupCrew": "Wanaojitolea wakiwa na glavu, reki na toroli kwenye usafi wa soko wa JustGreenTz",
+    "beachCleanup": "Wanaojitolea wakishangilia kando ya mifuko ya taka iliyokusanywa ufukweni",
+    "treePlanting": "Mjitoleaji akipanda mche wa mti katika uwanja wa shule",
+    "teamGathering": "Vijana wamekusanyika mbele ya mabango ya JustGreenTz, RePower Tanzania na 350",
+    "marketCleanup": "Wanaojitolea wakiondoa taka kwa toroli katika soko lenye shughuli nyingi",
+    "wasteBins": "Wanaojitolea wakiwa na mapipa mapya ya taka ya kijani, reki na glavu sokoni",
+    "oceanBootcamp": "Vijana watatu wakiwa na mabango ya Hatua kwa Tabianchi na Uhai Chini ya Maji kwenye kambi ya mafunzo kuhusu bahari",
+    "energyExchange": "Vijana katika majadiliano ya kikundi kwenye mkutano wa kubadilishana maarifa kuhusu nishati jadidifu",
+    "youngWomen": "Kikundi cha wanawake vijana wakisherehekea nje kwenye warsha ya tabianchi",
+    "seedlings": "Wanaojitolea wanne wenye fulana za JustGreenTz wakiwa wameshika miche ya miti",
+    "communitySession": "Mwanachama wa JustGreenTz akizungumza na wanajamii walioketi chini ya miti",
+    "celebration": "Wanaharakati vijana wa tabianchi wakisherehekea pamoja katika The Climate Hub",
+    "sdgPartners": "Wadau na vijana wakiwa wameshika bango la Malengo ya Maendeleo Endelevu",
+    "marketOutreach": "Mjitoleaji wa JustGreenTz mwenye kipaza sauti akizungumza na wafanyabiashara sokoni",
+    "youthConference": "Washiriki wakisikiliza kwenye Kongamano la Vijana Tanzania (LCOY)"
+  },
   "Events": {
     "seatsLeft": "{count, plural, =0 {Imejaa — jiunge na orodha ya kusubiri} one {Nafasi # imebaki} other {Nafasi # zimebaki}}",
     "tabs": {

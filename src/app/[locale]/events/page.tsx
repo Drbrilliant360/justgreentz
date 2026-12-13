@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/locale";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { regions } from "@/lib/constants/regions";
 import { getEvents } from "@/lib/content";
 import { getSeatsTaken } from "@/lib/db/registrations";
@@ -72,7 +73,11 @@ export default async function EventsPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <PageHero title={t("Pages.events.title")} lede={t("Pages.events.lede")} />
+      <PageHero
+        image={photos[pageHeroPhotos.events]}
+        title={t("Pages.events.title")}
+        lede={t("Pages.events.lede")}
+      />
       <Section>
         <nav aria-label={t("Events.tabs.label")} className="mb-8">
           <ul className="flex gap-2">

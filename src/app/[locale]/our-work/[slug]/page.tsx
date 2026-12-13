@@ -22,6 +22,7 @@ import { toLocale } from "@/i18n/locale";
 import { routing } from "@/i18n/routing";
 import { getProgram, getPrograms, getSlugs } from "@/lib/content";
 import { iconByName } from "@/lib/icons";
+import { getProgramPhotos } from "@/lib/photos";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -51,11 +52,13 @@ export default async function ProgramPage({ params }: Props) {
   const { locale: rawLocale, slug } = await params;
   const locale = toLocale(rawLocale);
   setRequestLocale(locale);
-  const [t, program, all] = await Promise.all([
+  const [t, program, all, programPhotos] = await Promise.all([
     getTranslations(),
     getProgram(locale, slug),
     getPrograms(locale),
+    getProgramPhotos(),
   ]);
+  const photo = programPhotos[slug];
   if (!program?.title) notFound();
 
   const siblings = publishablePrograms(all);
@@ -88,7 +91,11 @@ export default async function ProgramPage({ params }: Props) {
           { name: program.title, path: `/our-work/${slug}` },
         ])}
       />
-      <PageHero title={program.title} lede={program.summary ?? undefined}>
+      <PageHero
+        title={program.title}
+        lede={program.summary ?? undefined}
+        image={photo}
+      >
         <Breadcrumbs onDark label={t("Common.breadcrumbs")} items={crumbs} />
       </PageHero>
 
@@ -152,6 +159,7 @@ export default async function ProgramPage({ params }: Props) {
               <CmsImage
                 image={program.image}
                 placeholderLabel={program.title}
+                fallback={photo}
                 sizes="(min-width: 1024px) 416px, 100vw"
               />
             </LeafFrame>

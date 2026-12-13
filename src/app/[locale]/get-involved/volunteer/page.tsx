@@ -6,6 +6,7 @@ import { PageHero } from "@/components/sections/hero";
 import { VolunteerForm } from "@/components/forms/volunteer-form";
 import { toLocale } from "@/i18n/locale";
 import { getPrograms, getSiteSettings } from "@/lib/content";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -47,6 +48,7 @@ export default async function VolunteerPage({ params }: Props) {
         ])}
       />
       <PageHero
+        image={photos[pageHeroPhotos.volunteer]}
         title={t("Pages.volunteer.title")}
         lede={t("Pages.volunteer.lede")}
       >

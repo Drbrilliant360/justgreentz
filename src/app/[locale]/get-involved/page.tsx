@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/locale";
 import { getFaqs, getSiteSettings } from "@/lib/content";
 import { joinCleanupHref } from "@/lib/constants/navigation";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -38,6 +39,7 @@ export default async function GetInvolvedPage({ params }: Props) {
   return (
     <>
       <PageHero
+        image={photos[pageHeroPhotos.getInvolved]}
         title={t("Pages.getInvolved.title")}
         lede={t("Pages.getInvolved.lede")}
       />

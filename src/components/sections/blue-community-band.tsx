@@ -1,9 +1,15 @@
 import { Droplets } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { BackgroundPhoto } from "@/components/media/background-photo";
 import { WaveDivider } from "@/components/media/wave-divider";
+import type { PhotoSource } from "@/lib/constants/photos";
 import { Button } from "@/components/ui/button";
 
-/** Home S5 / About: the water-blue band linking to the Blue Community profile. */
+/**
+ * Home S5 / About: the water-blue band linking to the Blue Community profile. An
+ * optional photo is multiplied into the blue, so it can only darken the band and
+ * white text keeps at least the contrast it has on plain water-700.
+ */
 export function BlueCommunityBand({
   eyebrow,
   title,
@@ -12,6 +18,7 @@ export function BlueCommunityBand({
   href,
   externalLabel,
   from,
+  image,
 }: {
   eyebrow: string;
   title: string;
@@ -20,9 +27,16 @@ export function BlueCommunityBand({
   href: string;
   externalLabel: string;
   from: "sand-50" | "sand-200" | "forest-900" | "leaf-100";
+  image?: PhotoSource;
 }) {
   return (
-    <section className="on-dark bg-water-700 text-white">
+    <section className="on-dark relative isolate overflow-hidden bg-water-700 text-white">
+      {image && (
+        <BackgroundPhoto
+          photo={image}
+          className="opacity-70 mix-blend-multiply grayscale"
+        />
+      )}
       <WaveDivider from={from} />
       <Container className="grid items-center gap-8 py-16 md:grid-cols-[auto_1fr] md:gap-12 md:py-24">
         <span
