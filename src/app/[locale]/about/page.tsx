@@ -15,6 +15,7 @@ import { hasRichText, RichText } from "@/components/utility/rich-text";
 import { toLocale } from "@/i18n/locale";
 import { getAboutPage, getSiteSettings } from "@/lib/content";
 import { site } from "@/lib/constants/site";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -67,6 +68,7 @@ export default async function AboutPage({ params }: Props) {
   return (
     <>
       <PageHero
+        image={photos[pageHeroPhotos.about]}
         title={about?.hero?.title ?? t("Pages.about.title")}
         lede={about?.hero?.lede ?? t("Pages.about.lede")}
       />
@@ -189,6 +191,7 @@ export default async function AboutPage({ params }: Props) {
         cta={t("Home.BlueCommunity.cta")}
         href={site.blueCommunity.profileUrl}
         externalLabel={t("Common.externalLink")}
+        image={photos.beachCleanup}
       />
 
       <Section className="py-12 md:py-16 lg:py-20">

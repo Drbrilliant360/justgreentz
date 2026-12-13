@@ -7,6 +7,7 @@ import { PageHero } from "@/components/sections/hero";
 import { PartnerForm } from "@/components/forms/partner-form";
 import { toLocale } from "@/i18n/locale";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/json-ld";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -45,7 +46,11 @@ export default async function PartnerPage({ params }: Props) {
           { name: t("Pages.partner.title"), path: PATH },
         ])}
       />
-      <PageHero title={t("Pages.partner.title")} lede={t("Pages.partner.lede")}>
+      <PageHero
+        image={photos[pageHeroPhotos.partner]}
+        title={t("Pages.partner.title")}
+        lede={t("Pages.partner.lede")}
+      >
         <Breadcrumbs
           onDark
           label={t("Common.breadcrumbs")}

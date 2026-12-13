@@ -13,6 +13,7 @@ import {
 import { CtaBand, Timeline } from "@/components/sections/page-sections";
 import { toLocale } from "@/i18n/locale";
 import { getImpactPage } from "@/lib/content";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { formatDate } from "@/lib/utils";
 
@@ -66,7 +67,11 @@ export default async function ImpactPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={t("Pages.impact.title")} lede={t("Pages.impact.lede")} />
+      <PageHero
+        image={photos[pageHeroPhotos.impact]}
+        title={t("Pages.impact.title")}
+        lede={t("Pages.impact.lede")}
+      />
 
       <Section tone="forest">
         <SectionHeading tone="forest" title={t("Impact.numbers")} />

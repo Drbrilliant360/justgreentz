@@ -272,6 +272,23 @@
     "before": "Before",
     "after": "After"
   },
+  "Photos": {
+    "cleanupCrew": "Volunteers in orange gloves with rakes and wheelbarrows at a JustGreenTz market cleanup",
+    "beachCleanup": "Volunteers cheering beside bags of rubbish collected on a beach",
+    "treePlanting": "A volunteer planting a tree seedling in a schoolyard",
+    "teamGathering": "Young people gathered in front of JustGreenTz, RePower Tanzania and 350 banners",
+    "marketCleanup": "Volunteers clearing waste with wheelbarrows in a busy market",
+    "wasteBins": "Volunteers with new green waste bins, rakes and gloves at a market",
+    "oceanBootcamp": "Three young people holding Climate Action and Life Below Water signs at an ocean bootcamp",
+    "energyExchange": "Young people in a small-group discussion at a youth knowledge exchange on renewable energy",
+    "youngWomen": "A group of young women celebrating outdoors at a climate workshop",
+    "seedlings": "Four volunteers in JustGreenTz T-shirts holding tree seedlings",
+    "communitySession": "A JustGreenTz team member speaking with community members seated under trees",
+    "celebration": "Young climate activists celebrating together at The Climate Hub",
+    "sdgPartners": "Partners and young people holding a Sustainable Development Goals banner",
+    "marketOutreach": "A JustGreenTz volunteer with a megaphone talking with traders at a market",
+    "youthConference": "Participants listening at the Local Conference of Youth Tanzania"
+  },
   "Events": {
     "seatsLeft": "{count, plural, =0 {Full — join the waitlist} one {# seat left} other {# seats left}}",
     "tabs": {
