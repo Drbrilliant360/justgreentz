@@ -46,7 +46,15 @@ export function useActionForm<Input extends FieldValues, Output>({
   const [state, formAction, pending] = useActionState<
     ActionResult | null,
     FormData
-  >(action, null);
+  >(async (previous, formData) => {
+    try {
+      return await action(previous, formData);
+    } catch {
+      // The request never reached the server (offline, dropped connection). Say so
+      // in the form instead of replacing the page, so nothing typed is lost.
+      return { ok: false, formError: t("formErrors.network") };
+    }
+  }, null);
   const form = useForm<Input, unknown, Output>({
     resolver: zodResolver(schema),
     defaultValues: defaultValues as never,
