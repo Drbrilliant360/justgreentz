@@ -1,6 +1,7 @@
 import { ProgramCard } from "@/components/cards/cards";
 import { CmsImage, type CmsImageData } from "@/components/media/cms-image";
 import { Reveal } from "@/components/media/reveal";
+import type { Photo } from "@/lib/constants/photos";
 import { iconByName } from "@/lib/icons";
 
 export type ProgramCardData = {
@@ -16,9 +17,12 @@ export type ProgramCardData = {
 export function ProgramsGrid({
   programs,
   cta,
+  fallbacks = {},
 }: {
   programs: ProgramCardData[];
   cta: string;
+  /** JGTZ photo per program slug, shown until the CMS has one. */
+  fallbacks?: Partial<Record<string, Photo>>;
 }) {
   return (
     <ul className="flex flex-wrap justify-center gap-6 md:gap-8">
@@ -38,6 +42,7 @@ export function ProgramsGrid({
                 <CmsImage
                   image={program.image}
                   placeholderLabel={program.title ?? ""}
+                  fallback={fallbacks[program.slug ?? ""]}
                   sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
                 />
               }

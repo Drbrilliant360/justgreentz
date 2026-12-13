@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/locale";
 import { getPosts } from "@/lib/content";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn, formatDate } from "@/lib/utils";
 
@@ -77,7 +78,11 @@ export default async function NewsPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <PageHero title={t("Pages.news.title")} lede={t("Pages.news.lede")} />
+      <PageHero
+        image={photos[pageHeroPhotos.news]}
+        title={t("Pages.news.title")}
+        lede={t("Pages.news.lede")}
+      />
       <Section>
         <nav aria-label={t("News.filterLabel")} className="mb-10">
           <ul className="flex flex-wrap gap-2">

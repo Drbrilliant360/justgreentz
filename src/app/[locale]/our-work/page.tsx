@@ -16,6 +16,8 @@ import {
 } from "@/components/sections/programs-grid";
 import { toLocale } from "@/i18n/locale";
 import { getPrograms } from "@/lib/content";
+import { pageHeroPhotos, photos } from "@/lib/constants/photos";
+import { getProgramPhotos } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -43,19 +45,28 @@ const places = [
 export default async function OurWorkPage({ params }: Props) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
-  const [t, all] = await Promise.all([getTranslations(), getPrograms(locale)]);
+  const [t, all, programPhotos] = await Promise.all([
+    getTranslations(),
+    getPrograms(locale),
+    getProgramPhotos(),
+  ]);
   const programs = publishablePrograms(all);
 
   return (
     <>
       <PageHero
+        image={photos[pageHeroPhotos.ourWork]}
         title={t("Pages.ourWork.title")}
         lede={t("Pages.ourWork.lede")}
       />
       {programs.length > 0 && (
         <Section>
           <SectionHeading title={t("OurWork.programs")} />
-          <ProgramsGrid programs={programs} cta={t("Common.learnMore")} />
+          <ProgramsGrid
+            programs={programs}
+            cta={t("Common.learnMore")}
+            fallbacks={programPhotos}
+          />
         </Section>
       )}
       <Section tone="sand-alt">
