@@ -10,7 +10,14 @@ import { Logo } from "./logo";
 const linkClasses =
   "inline-flex min-h-11 items-center text-sand-50 underline-offset-4 hover:text-lime-300 hover:underline";
 
-export async function SiteFooter() {
+type FooterSettings = {
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  registrationNumber?: string | null;
+} | null;
+
+export async function SiteFooter({ settings }: { settings: FooterSettings }) {
   const t = await getTranslations("Footer");
   const tNav = await getTranslations("Header.nav");
 
@@ -29,17 +36,17 @@ export async function SiteFooter() {
   ];
   // Contact details come from the client; empty ones are hidden (SPEC §7.3).
   const contact = [
-    site.email && {
+    settings?.email && {
       icon: Mail,
-      label: site.email,
-      href: `mailto:${site.email}`,
+      label: settings.email,
+      href: `mailto:${settings.email}`,
     },
-    site.phone && {
+    settings?.phone && {
       icon: Phone,
-      label: site.phone,
-      href: `tel:${site.phone.replace(/\s/g, "")}`,
+      label: settings.phone,
+      href: `tel:${settings.phone.replace(/\s/g, "")}`,
     },
-    site.location && { icon: MapPin, label: site.location },
+    settings?.address && { icon: MapPin, label: settings.address },
   ].filter((item) => !!item);
 
   return (
@@ -140,8 +147,11 @@ export async function SiteFooter() {
         <div className="mt-10 flex flex-col gap-2 border-t border-sand-50/15 pt-6 type-small text-mist-300 md:flex-row md:items-center md:justify-between">
           <p>
             {t("rights", { year: new Date().getFullYear() })}
-            {site.registrationNumber && (
-              <> · {t("registration", { number: site.registrationNumber })}</>
+            {settings?.registrationNumber && (
+              <>
+                {" "}
+                · {t("registration", { number: settings.registrationNumber })}
+              </>
             )}
           </p>
           <ul className="flex gap-6">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seedDocuments } from "../../scripts/seed-data";
+import { seedDocuments } from "@/sanity/seed-data";
 import { auditDocuments } from "@/lib/sanity/audit";
 import { regions } from "@/lib/constants/regions";
 import { schemaTypes, singletonTypes } from "@/sanity/schemas";

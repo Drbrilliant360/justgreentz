@@ -3,7 +3,7 @@
  * Usage: pnpm seed   (reads .env.local). Refuses to touch the production dataset.
  */
 import { createClient } from "next-sanity";
-import { seedDocuments } from "./seed-data";
+import { seedDocuments } from "../src/sanity/seed-data";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;

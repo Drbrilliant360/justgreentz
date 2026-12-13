@@ -152,3 +152,19 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Leaflet map pins and popups, themed with tokens (SPEC §8.4). */
+.activity-pin {
+  fill: var(--color-leaf-700);
+  fill-opacity: 1;
+  stroke: var(--color-white);
+  stroke-width: 3;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+.leaflet-container a {
+  color: var(--color-water-800);
+  font-weight: 700;
+}

@@ -767,55 +767,27 @@ export type AllSanitySchemaTypes =
 
 // Source: src/lib/sanity/queries.ts
 // Variable: siteSettingsQuery
-// Query: *[_type == "siteSettings"][0]{  orgName,  shortName,  "tagline": coalesce(tagline[$locale], tagline.en),  "mission": coalesce(mission[$locale], mission.en),  foundedDate,  registrationNumber,  email,  phone,  whatsappNumber,  "whatsappPrefillText": coalesce(whatsappPrefillText[$locale], whatsappPrefillText.en),  "address": coalesce(address[$locale], address.en),  "officeHours": coalesce(officeHours[$locale], officeHours.en),  socials,  blueCommunity{designatedDate, profileUrl},  announcementBar{enabled, "text": coalesce(text[$locale], text.en), link}}
+// Query: *[_type == "siteSettings"][0]{  orgName,  shortName,  "tagline": coalesce(select($locale == "sw" => tagline.sw), tagline.en),  "mission": coalesce(select($locale == "sw" => mission.sw), mission.en),  "vision": coalesce(select($locale == "sw" => vision.sw), vision.en),  values[]{_key, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},  foundedDate,  registrationNumber,  email,  phone,  whatsappNumber,  "whatsappPrefillText": coalesce(select($locale == "sw" => whatsappPrefillText.sw), whatsappPrefillText.en),  "address": coalesce(select($locale == "sw" => address.sw), address.en),  location,  "officeHours": coalesce(select($locale == "sw" => officeHours.sw), officeHours.en),  socials,  blueCommunity{designatedDate, profileUrl, "badge": badge.asset},  volunteerRoles[]{_key, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},  announcementBar{enabled, "text": coalesce(select($locale == "sw" => text.sw), text.en), link},  "seo": defaultSeo{  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),  "ogImage": seo.ogImage.asset}}
 export type SiteSettingsQueryResult = {
   orgName: string | null;
   shortName: string | null;
-  tagline:
-    | Array<{
-        _type: "localeString";
-        en?: string;
-        sw?: string;
-      }>
-    | string
-    | null;
-  mission:
-    | Array<{
-        _type: "localeText";
-        en?: string;
-        sw?: string;
-      }>
-    | string
-    | null;
+  tagline: string | null;
+  mission: string | null;
+  vision: string | null;
+  values: Array<{
+    _key: string;
+    title: string | null;
+    text: string | null;
+  }> | null;
   foundedDate: string | null;
   registrationNumber: string | null;
   email: string | null;
   phone: string | null;
   whatsappNumber: string | null;
-  whatsappPrefillText:
-    | Array<{
-        _type: "localeString";
-        en?: string;
-        sw?: string;
-      }>
-    | string
-    | null;
-  address:
-    | Array<{
-        _type: "localeText";
-        en?: string;
-        sw?: string;
-      }>
-    | string
-    | null;
-  officeHours:
-    | Array<{
-        _type: "localeString";
-        en?: string;
-        sw?: string;
-      }>
-    | string
-    | null;
+  whatsappPrefillText: string | null;
+  address: string | null;
+  location: Geopoint | null;
+  officeHours: string | null;
   socials: {
     instagram?: string;
     facebook?: string;
@@ -827,19 +799,581 @@ export type SiteSettingsQueryResult = {
   blueCommunity: {
     designatedDate: string | null;
     profileUrl: string | null;
+    badge: SanityImageAssetReference | null;
   } | null;
+  volunteerRoles: Array<{
+    _key: string;
+    title: string | null;
+    text: string | null;
+  }> | null;
   announcementBar: {
     enabled: boolean | null;
-    text:
-      | Array<{
-          _type: "localeString";
-          en?: string;
-          sw?: string;
-        }>
-      | string
-      | null;
+    text: string | null;
     link: string | null;
   } | null;
+  seo: {
+    title: null;
+    description: null;
+    ogImage: null;
+  } | null;
+} | null;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: homePageQuery
+// Query: {  "home": *[_type == "homePage"][0]{    "hero": hero{  "eyebrow": coalesce(select($locale == "sw" => eyebrow.sw), eyebrow.en),  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "lede": coalesce(select($locale == "sw" => lede.sw), lede.en),  "image": image{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip},  "mobileImage": mobileImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip},  "videoUrl": video.asset->url,  primaryCta{"label": coalesce(select($locale == "sw" => label.sw), label.en), href},  secondaryCta{"label": coalesce(select($locale == "sw" => label.sw), label.en), href}},    "missionStatement": coalesce(select($locale == "sw" => missionStatement.sw), missionStatement.en),    pillars[]{_key, icon, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},    "programsHeading": coalesce(select($locale == "sw" => featuredProgramsHeading.sw), featuredProgramsHeading.en),    blueCommunityBand{      "title": coalesce(select($locale == "sw" => title.sw), title.en),      "text": coalesce(select($locale == "sw" => text.sw), text.en),      "image": image{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}    },    founderQuote{      "quote": coalesce(select($locale == "sw" => quote.sw), quote.en),      person->{name, "role": coalesce(select($locale == "sw" => role.sw), role.en), showOnSite, "photo": photo{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}}    },    getInvolved[]{_key, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},    "seo": {  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),  "ogImage": seo.ogImage.asset}  },  "programs": *[_type == "program" && featured == true] | order(order asc){  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),  icon,  "image": heroImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}},  "stats": *[_type == "impactStat" && featured == true && defined(value)] | order(order asc)[0...4]{  _id,  "label": coalesce(select($locale == "sw" => label.sw), label.en),  value,  prefix,  suffix,  "unit": coalesce(select($locale == "sw" => unit.sw), unit.en),  "description": coalesce(select($locale == "sw" => description.sw), description.en),  asOfDate,  "sourceNote": coalesce(select($locale == "sw" => sourceNote.sw), sourceNote.en)},  "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3]{  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),  category,  publishedAt,  "image": coverImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}},  "partners": *[_type == "partner"] | order(order asc){_id, name, url, type, "logo": logo.asset},  "gallery": *[_type == "galleryItem"] | order(date desc)[0...6]{    _id,    "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),    "image": image{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}  }}
+export type HomePageQueryResult = {
+  home: {
+    hero: {
+      eyebrow: string | null;
+      title: string | null;
+      lede: string | null;
+      image: {
+        alt: string | null;
+        caption: string | null;
+        credit: string | null;
+        asset: SanityImageAssetReference | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        width: number | null;
+        height: number | null;
+        lqip: string | null;
+      } | null;
+      mobileImage: {
+        alt: string | null;
+        caption: string | null;
+        credit: string | null;
+        asset: SanityImageAssetReference | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        width: number | null;
+        height: number | null;
+        lqip: string | null;
+      } | null;
+      videoUrl: string | null;
+      primaryCta: {
+        label: string | null;
+        href: string | null;
+      } | null;
+      secondaryCta: {
+        label: string | null;
+        href: string | null;
+      } | null;
+    } | null;
+    missionStatement: string | null;
+    pillars: Array<{
+      _key: string;
+      icon: string | null;
+      title: string | null;
+      text: string | null;
+    }> | null;
+    programsHeading: string | null;
+    blueCommunityBand: {
+      title: string | null;
+      text: string | null;
+      image: {
+        alt: string | null;
+        caption: string | null;
+        credit: string | null;
+        asset: SanityImageAssetReference | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        width: number | null;
+        height: number | null;
+        lqip: string | null;
+      } | null;
+    } | null;
+    founderQuote: {
+      quote: string | null;
+      person: {
+        name: string | null;
+        role: string | null;
+        showOnSite: boolean | null;
+        photo: {
+          alt: string | null;
+          caption: string | null;
+          credit: string | null;
+          asset: SanityImageAssetReference | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          width: number | null;
+          height: number | null;
+          lqip: string | null;
+        } | null;
+      } | null;
+    } | null;
+    getInvolved: Array<{
+      _key: string;
+      title: string | null;
+      text: string | null;
+    }> | null;
+    seo: {
+      title: string | null;
+      description: string | null;
+      ogImage: SanityImageAssetReference | null;
+    };
+  } | null;
+  programs: Array<{
+    _id: string;
+    slug: string | null;
+    title: string | null;
+    summary: string | null;
+    icon: string | null;
+    image: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+  }>;
+  stats: Array<{
+    _id: string;
+    label: string | null;
+    value: number;
+    prefix: string | null;
+    suffix: string | null;
+    unit: string | null;
+    description: string | null;
+    asOfDate: string | null;
+    sourceNote: string | null;
+  }>;
+  posts: Array<{
+    _id: string;
+    slug: string;
+    title: string | null;
+    excerpt: string | null;
+    category: "campaign" | "news" | "press" | "story" | null;
+    publishedAt: string | null;
+    image: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+  }>;
+  partners: Array<{
+    _id: string;
+    name: string | null;
+    url: string | null;
+    type: "media" | "network" | "partner" | "supporter" | null;
+    logo: SanityImageAssetReference | null;
+  }>;
+  gallery: Array<{
+    _id: string;
+    caption: string | null;
+    image: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+  }>;
+};
+
+// Source: src/lib/sanity/queries.ts
+// Variable: aboutPageQuery
+// Query: {  "about": *[_type == "aboutPage"][0]{    "hero": hero{  "eyebrow": coalesce(select($locale == "sw" => eyebrow.sw), eyebrow.en),  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "lede": coalesce(select($locale == "sw" => lede.sw), lede.en),  "image": image{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip},  "mobileImage": mobileImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip},  "videoUrl": video.asset->url,  primaryCta{"label": coalesce(select($locale == "sw" => label.sw), label.en), href},  secondaryCta{"label": coalesce(select($locale == "sw" => label.sw), label.en), href}},    "story": coalesce(select($locale == "sw" => story.sw), story.en),    milestones[]{  _key,  date,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "text": coalesce(select($locale == "sw" => text.sw), text.en)},    "founderMessage": coalesce(select($locale == "sw" => founderMessage.sw), founderMessage.en),    "seo": {  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),  "ogImage": seo.ogImage.asset}  },  "founder": *[_type == "teamMember" && group == "leadership"] | order(order asc)[0]{    name, "role": coalesce(select($locale == "sw" => role.sw), role.en), showOnSite, "photo": photo{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}  },  "team": *[_type == "teamMember" && showOnSite == true] | order(order asc){    _id,    name,    "role": coalesce(select($locale == "sw" => role.sw), role.en),    "bio": coalesce(select($locale == "sw" => bio.sw), bio.en),    group,    linkedin,    "photo": photo{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}  },  "faqs": *[_type == "faq" && category == "about"] | order(order asc){  _id,  "question": coalesce(select($locale == "sw" => question.sw), question.en),  "answer": coalesce(select($locale == "sw" => answer.sw), answer.en)}}
+export type AboutPageQueryResult = {
+  about: {
+    hero: {
+      eyebrow: string | null;
+      title: string | null;
+      lede: string | null;
+      image: {
+        alt: string | null;
+        caption: string | null;
+        credit: string | null;
+        asset: SanityImageAssetReference | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        width: number | null;
+        height: number | null;
+        lqip: string | null;
+      } | null;
+      mobileImage: {
+        alt: string | null;
+        caption: string | null;
+        credit: string | null;
+        asset: SanityImageAssetReference | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        width: number | null;
+        height: number | null;
+        lqip: string | null;
+      } | null;
+      videoUrl: string | null;
+      primaryCta: {
+        label: string | null;
+        href: string | null;
+      } | null;
+      secondaryCta: {
+        label: string | null;
+        href: string | null;
+      } | null;
+    } | null;
+    story: RichText | null;
+    milestones: Array<{
+      _key: string;
+      date: string | null;
+      title: string | null;
+      text: string | null;
+    }> | null;
+    founderMessage: RichText | null;
+    seo: {
+      title: string | null;
+      description: string | null;
+      ogImage: SanityImageAssetReference | null;
+    };
+  } | null;
+  founder: {
+    name: string | null;
+    role: string | null;
+    showOnSite: boolean | null;
+    photo: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+  } | null;
+  team: Array<{
+    _id: string;
+    name: string | null;
+    role: string | null;
+    bio: string | null;
+    group: "advisors" | "leadership" | "team" | null;
+    linkedin: string | null;
+    photo: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+  }>;
+  faqs: Array<{
+    _id: string;
+    question: string | null;
+    answer: RichText | null;
+  }>;
+};
+
+// Source: src/lib/sanity/queries.ts
+// Variable: programsQuery
+// Query: *[_type == "program" && defined(slug.current)] | order(order asc){  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),  icon,  "image": heroImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}}
+export type ProgramsQueryResult = Array<{
+  _id: string;
+  slug: string;
+  title: string | null;
+  summary: string | null;
+  icon: string | null;
+  image: {
+    alt: string | null;
+    caption: string | null;
+    credit: string | null;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    width: number | null;
+    height: number | null;
+    lqip: string | null;
+  } | null;
+}>;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: programBySlugQuery
+// Query: *[_type == "program" && slug.current == $slug][0]{  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),  icon,  "image": heroImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip},  "problem": coalesce(select($locale == "sw" => problem.sw), problem.en),  "approach": coalesce(select($locale == "sw" => approach.sw), approach.en),  activities[]{_key, icon, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},  "places": places[]{_key, "name": coalesce(select($locale == "sw" => sw), en)},  sdgs,  "stats": *[_type == "impactStat" && program._ref == ^._id && defined(value)] | order(order asc){  _id,  "label": coalesce(select($locale == "sw" => label.sw), label.en),  value,  prefix,  suffix,  "unit": coalesce(select($locale == "sw" => unit.sw), unit.en),  "description": coalesce(select($locale == "sw" => description.sw), description.en),  asOfDate,  "sourceNote": coalesce(select($locale == "sw" => sourceNote.sw), sourceNote.en)},  "posts": *[_type == "post" && references(^._id)] | order(publishedAt desc)[0...3]{  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),  category,  publishedAt,  "image": coverImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}},  "seo": {  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),  "ogImage": seo.ogImage.asset},  _updatedAt}
+export type ProgramBySlugQueryResult = {
+  _id: string;
+  slug: string | null;
+  title: string | null;
+  summary: string | null;
+  icon: string | null;
+  image: {
+    alt: string | null;
+    caption: string | null;
+    credit: string | null;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    width: number | null;
+    height: number | null;
+    lqip: string | null;
+  } | null;
+  problem: RichText | null;
+  approach: RichText | null;
+  activities: Array<{
+    _key: string;
+    icon: string | null;
+    title: string | null;
+    text: string | null;
+  }> | null;
+  places: Array<{
+    _key: string;
+    name: string | null;
+  }> | null;
+  sdgs: Array<number> | null;
+  stats: Array<{
+    _id: string;
+    label: string | null;
+    value: number;
+    prefix: string | null;
+    suffix: string | null;
+    unit: string | null;
+    description: string | null;
+    asOfDate: string | null;
+    sourceNote: string | null;
+  }>;
+  posts: Array<{
+    _id: string;
+    slug: string | null;
+    title: string | null;
+    excerpt: string | null;
+    category: "campaign" | "news" | "press" | "story" | null;
+    publishedAt: string | null;
+    image: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+  }>;
+  seo: {
+    title: string | null;
+    description: string | null;
+    ogImage: SanityImageAssetReference | null;
+  };
+  _updatedAt: string;
+} | null;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: impactPageQuery
+// Query: {  "stats": *[_type == "impactStat" && defined(value)] | order(order asc){  _id,  "label": coalesce(select($locale == "sw" => label.sw), label.en),  value,  prefix,  suffix,  "unit": coalesce(select($locale == "sw" => unit.sw), unit.en),  "description": coalesce(select($locale == "sw" => description.sw), description.en),  asOfDate,  "sourceNote": coalesce(select($locale == "sw" => sourceNote.sw), sourceNote.en)},  "locations": *[_type == "activityLocation" && defined(point)] | order(region asc, date desc){    _id,    "name": coalesce(select($locale == "sw" => name.sw), name.en),    region,    "lat": point.lat,    "lng": point.lng,    date,    "description": coalesce(select($locale == "sw" => description.sw), description.en),    "program": program->{"title": coalesce(select($locale == "sw" => title.sw), title.en), "slug": slug.current}  },  "beforeAfter": *[_type == "beforeAfter"] | order(date desc){    _id,    "title": coalesce(select($locale == "sw" => title.sw), title.en),    "location": coalesce(select($locale == "sw" => location.sw), location.en),    date,    "before": before{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip},    "after": after{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}  },  "reports": *[_type == "report" && defined(file.asset)] | order(year desc){    _id,    "title": coalesce(select($locale == "sw" => title.sw), title.en),    "description": coalesce(select($locale == "sw" => description.sw), description.en),    year,    "url": file.asset->url,    "size": file.asset->size  },  "about": *[_type == "aboutPage"][0]{milestones[]{  _key,  date,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "text": coalesce(select($locale == "sw" => text.sw), text.en)}}}
+export type ImpactPageQueryResult = {
+  stats: Array<{
+    _id: string;
+    label: string | null;
+    value: number;
+    prefix: string | null;
+    suffix: string | null;
+    unit: string | null;
+    description: string | null;
+    asOfDate: string | null;
+    sourceNote: string | null;
+  }>;
+  locations: Array<{
+    _id: string;
+    name: string | null;
+    region:
+      | "Arusha"
+      | "Dar es Salaam"
+      | "Dodoma"
+      | "Geita"
+      | "Iringa"
+      | "Kagera"
+      | "Kaskazini Pemba"
+      | "Kaskazini Unguja"
+      | "Katavi"
+      | "Kigoma"
+      | "Kilimanjaro"
+      | "Kusini Pemba"
+      | "Kusini Unguja"
+      | "Lindi"
+      | "Manyara"
+      | "Mara"
+      | "Mbeya"
+      | "Mjini Magharibi"
+      | "Morogoro"
+      | "Mtwara"
+      | "Mwanza"
+      | "Njombe"
+      | "Outside Tanzania"
+      | "Pwani"
+      | "Rukwa"
+      | "Ruvuma"
+      | "Shinyanga"
+      | "Simiyu"
+      | "Singida"
+      | "Songwe"
+      | "Tabora"
+      | "Tanga"
+      | null;
+    lat: number | null;
+    lng: number | null;
+    date: string | null;
+    description: string | null;
+    program: {
+      title: string | null;
+      slug: string | null;
+    } | null;
+  }>;
+  beforeAfter: Array<{
+    _id: string;
+    title: string | null;
+    location: string | null;
+    date: string | null;
+    before: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+    after: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+  }>;
+  reports: Array<{
+    _id: string;
+    title: string | null;
+    description: string | null;
+    year: number | null;
+    url: string | null;
+    size: number | null;
+  }>;
+  about: {
+    milestones: Array<{
+      _key: string;
+      date: string | null;
+      title: string | null;
+      text: string | null;
+    }> | null;
+  } | null;
+};
+
+// Source: src/lib/sanity/queries.ts
+// Variable: faqsByCategoryQuery
+// Query: *[_type == "faq" && category == $category] | order(order asc){  _id,  "question": coalesce(select($locale == "sw" => question.sw), question.en),  "answer": coalesce(select($locale == "sw" => answer.sw), answer.en)}
+export type FaqsByCategoryQueryResult = Array<{
+  _id: string;
+  question: string | null;
+  answer: RichText | null;
+}>;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: postsQuery
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc){  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),  category,  publishedAt,  "image": coverImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}}
+export type PostsQueryResult = Array<{
+  _id: string;
+  slug: string;
+  title: string | null;
+  excerpt: string | null;
+  category: "campaign" | "news" | "press" | "story" | null;
+  publishedAt: string | null;
+  image: {
+    alt: string | null;
+    caption: string | null;
+    credit: string | null;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    width: number | null;
+    height: number | null;
+    lqip: string | null;
+  } | null;
+}>;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: postBySlugQuery
+// Query: *[_type == "post" && slug.current == $slug][0]{  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),  category,  publishedAt,  _updatedAt,  "image": coverImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip},  "body": coalesce(select($locale == "sw" => body.sw), body.en),  "wordCount": length(string::split(pt::text(coalesce(select($locale == "sw" => body.sw), body.en)), " ")),  author->{name, "role": coalesce(select($locale == "sw" => role.sw), role.en)},  "related": *[_type == "post" && _id != ^._id && defined(slug.current)    && (category == ^.category || count(programs[@._ref in ^.^.programs[]._ref]) > 0)]    | order(publishedAt desc)[0...3]{  _id,  "slug": slug.current,  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),  category,  publishedAt,  "image": coverImage{  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),  credit,  "asset": image.asset,  "hotspot": image.hotspot,  "crop": image.crop,  "width": image.asset->metadata.dimensions.width,  "height": image.asset->metadata.dimensions.height,  "lqip": image.asset->metadata.lqip}},  "seo": {  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),  "ogImage": seo.ogImage.asset}}
+export type PostBySlugQueryResult = {
+  _id: string;
+  slug: string | null;
+  title: string | null;
+  excerpt: string | null;
+  category: "campaign" | "news" | "press" | "story" | null;
+  publishedAt: string | null;
+  _updatedAt: string;
+  image: {
+    alt: string | null;
+    caption: string | null;
+    credit: string | null;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    width: number | null;
+    height: number | null;
+    lqip: string | null;
+  } | null;
+  body: RichText | null;
+  wordCount: number;
+  author: {
+    name: string | null;
+    role: string | null;
+  } | null;
+  related: Array<{
+    _id: string;
+    slug: string;
+    title: string | null;
+    excerpt: string | null;
+    category: "campaign" | "news" | "press" | "story" | null;
+    publishedAt: string | null;
+    image: {
+      alt: string | null;
+      caption: string | null;
+      credit: string | null;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      width: number | null;
+      height: number | null;
+      lqip: string | null;
+    } | null;
+  }>;
+  seo: {
+    title: string | null;
+    description: string | null;
+    ogImage: SanityImageAssetReference | null;
+  };
+} | null;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: legalPageQuery
+// Query: *[_type == "legalPage" && slug.current == $slug][0]{  "title": coalesce(select($locale == "sw" => title.sw), title.en),  "body": coalesce(select($locale == "sw" => body.sw), body.en),  lastUpdated}
+export type LegalPageQueryResult = {
+  title: string | null;
+  body: RichText | null;
+  lastUpdated: string | null;
 } | null;
 
 // Source: src/lib/sanity/queries.ts
@@ -1261,7 +1795,16 @@ export type AuditQueryResult = Array<
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == "siteSettings"][0]{\n  orgName,\n  shortName,\n  "tagline": coalesce(tagline[$locale], tagline.en),\n  "mission": coalesce(mission[$locale], mission.en),\n  foundedDate,\n  registrationNumber,\n  email,\n  phone,\n  whatsappNumber,\n  "whatsappPrefillText": coalesce(whatsappPrefillText[$locale], whatsappPrefillText.en),\n  "address": coalesce(address[$locale], address.en),\n  "officeHours": coalesce(officeHours[$locale], officeHours.en),\n  socials,\n  blueCommunity{designatedDate, profileUrl},\n  announcementBar{enabled, "text": coalesce(text[$locale], text.en), link}\n}': SiteSettingsQueryResult;
+    '*[_type == "siteSettings"][0]{\n  orgName,\n  shortName,\n  "tagline": coalesce(select($locale == "sw" => tagline.sw), tagline.en),\n  "mission": coalesce(select($locale == "sw" => mission.sw), mission.en),\n  "vision": coalesce(select($locale == "sw" => vision.sw), vision.en),\n  values[]{_key, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},\n  foundedDate,\n  registrationNumber,\n  email,\n  phone,\n  whatsappNumber,\n  "whatsappPrefillText": coalesce(select($locale == "sw" => whatsappPrefillText.sw), whatsappPrefillText.en),\n  "address": coalesce(select($locale == "sw" => address.sw), address.en),\n  location,\n  "officeHours": coalesce(select($locale == "sw" => officeHours.sw), officeHours.en),\n  socials,\n  blueCommunity{designatedDate, profileUrl, "badge": badge.asset},\n  volunteerRoles[]{_key, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},\n  announcementBar{enabled, "text": coalesce(select($locale == "sw" => text.sw), text.en), link},\n  "seo": defaultSeo{\n  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),\n  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),\n  "ogImage": seo.ogImage.asset\n}\n}': SiteSettingsQueryResult;
+    '{\n  "home": *[_type == "homePage"][0]{\n    "hero": hero{\n  "eyebrow": coalesce(select($locale == "sw" => eyebrow.sw), eyebrow.en),\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "lede": coalesce(select($locale == "sw" => lede.sw), lede.en),\n  "image": image{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n  "mobileImage": mobileImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n  "videoUrl": video.asset->url,\n  primaryCta{"label": coalesce(select($locale == "sw" => label.sw), label.en), href},\n  secondaryCta{"label": coalesce(select($locale == "sw" => label.sw), label.en), href}\n},\n    "missionStatement": coalesce(select($locale == "sw" => missionStatement.sw), missionStatement.en),\n    pillars[]{_key, icon, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},\n    "programsHeading": coalesce(select($locale == "sw" => featuredProgramsHeading.sw), featuredProgramsHeading.en),\n    blueCommunityBand{\n      "title": coalesce(select($locale == "sw" => title.sw), title.en),\n      "text": coalesce(select($locale == "sw" => text.sw), text.en),\n      "image": image{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n    },\n    founderQuote{\n      "quote": coalesce(select($locale == "sw" => quote.sw), quote.en),\n      person->{name, "role": coalesce(select($locale == "sw" => role.sw), role.en), showOnSite, "photo": photo{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}}\n    },\n    getInvolved[]{_key, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},\n    "seo": {\n  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),\n  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),\n  "ogImage": seo.ogImage.asset\n}\n  },\n  "programs": *[_type == "program" && featured == true] | order(order asc){\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),\n  icon,\n  "image": heroImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n},\n  "stats": *[_type == "impactStat" && featured == true && defined(value)] | order(order asc)[0...4]{\n  _id,\n  "label": coalesce(select($locale == "sw" => label.sw), label.en),\n  value,\n  prefix,\n  suffix,\n  "unit": coalesce(select($locale == "sw" => unit.sw), unit.en),\n  "description": coalesce(select($locale == "sw" => description.sw), description.en),\n  asOfDate,\n  "sourceNote": coalesce(select($locale == "sw" => sourceNote.sw), sourceNote.en)\n},\n  "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),\n  category,\n  publishedAt,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n},\n  "partners": *[_type == "partner"] | order(order asc){_id, name, url, type, "logo": logo.asset},\n  "gallery": *[_type == "galleryItem"] | order(date desc)[0...6]{\n    _id,\n    "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n    "image": image{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n  }\n}': HomePageQueryResult;
+    '{\n  "about": *[_type == "aboutPage"][0]{\n    "hero": hero{\n  "eyebrow": coalesce(select($locale == "sw" => eyebrow.sw), eyebrow.en),\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "lede": coalesce(select($locale == "sw" => lede.sw), lede.en),\n  "image": image{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n  "mobileImage": mobileImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n  "videoUrl": video.asset->url,\n  primaryCta{"label": coalesce(select($locale == "sw" => label.sw), label.en), href},\n  secondaryCta{"label": coalesce(select($locale == "sw" => label.sw), label.en), href}\n},\n    "story": coalesce(select($locale == "sw" => story.sw), story.en),\n    milestones[]{\n  _key,\n  date,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "text": coalesce(select($locale == "sw" => text.sw), text.en)\n},\n    "founderMessage": coalesce(select($locale == "sw" => founderMessage.sw), founderMessage.en),\n    "seo": {\n  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),\n  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),\n  "ogImage": seo.ogImage.asset\n}\n  },\n  "founder": *[_type == "teamMember" && group == "leadership"] | order(order asc)[0]{\n    name, "role": coalesce(select($locale == "sw" => role.sw), role.en), showOnSite, "photo": photo{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n  },\n  "team": *[_type == "teamMember" && showOnSite == true] | order(order asc){\n    _id,\n    name,\n    "role": coalesce(select($locale == "sw" => role.sw), role.en),\n    "bio": coalesce(select($locale == "sw" => bio.sw), bio.en),\n    group,\n    linkedin,\n    "photo": photo{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n  },\n  "faqs": *[_type == "faq" && category == "about"] | order(order asc){\n  _id,\n  "question": coalesce(select($locale == "sw" => question.sw), question.en),\n  "answer": coalesce(select($locale == "sw" => answer.sw), answer.en)\n}\n}': AboutPageQueryResult;
+    '*[_type == "program" && defined(slug.current)] | order(order asc){\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),\n  icon,\n  "image": heroImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n}': ProgramsQueryResult;
+    '*[_type == "program" && slug.current == $slug][0]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "summary": coalesce(select($locale == "sw" => summary.sw), summary.en),\n  icon,\n  "image": heroImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n  "problem": coalesce(select($locale == "sw" => problem.sw), problem.en),\n  "approach": coalesce(select($locale == "sw" => approach.sw), approach.en),\n  activities[]{_key, icon, "title": coalesce(select($locale == "sw" => title.sw), title.en), "text": coalesce(select($locale == "sw" => text.sw), text.en)},\n  "places": places[]{_key, "name": coalesce(select($locale == "sw" => sw), en)},\n  sdgs,\n  "stats": *[_type == "impactStat" && program._ref == ^._id && defined(value)] | order(order asc){\n  _id,\n  "label": coalesce(select($locale == "sw" => label.sw), label.en),\n  value,\n  prefix,\n  suffix,\n  "unit": coalesce(select($locale == "sw" => unit.sw), unit.en),\n  "description": coalesce(select($locale == "sw" => description.sw), description.en),\n  asOfDate,\n  "sourceNote": coalesce(select($locale == "sw" => sourceNote.sw), sourceNote.en)\n},\n  "posts": *[_type == "post" && references(^._id)] | order(publishedAt desc)[0...3]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),\n  category,\n  publishedAt,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n},\n  "seo": {\n  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),\n  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),\n  "ogImage": seo.ogImage.asset\n},\n  _updatedAt\n}': ProgramBySlugQueryResult;
+    '{\n  "stats": *[_type == "impactStat" && defined(value)] | order(order asc){\n  _id,\n  "label": coalesce(select($locale == "sw" => label.sw), label.en),\n  value,\n  prefix,\n  suffix,\n  "unit": coalesce(select($locale == "sw" => unit.sw), unit.en),\n  "description": coalesce(select($locale == "sw" => description.sw), description.en),\n  asOfDate,\n  "sourceNote": coalesce(select($locale == "sw" => sourceNote.sw), sourceNote.en)\n},\n  "locations": *[_type == "activityLocation" && defined(point)] | order(region asc, date desc){\n    _id,\n    "name": coalesce(select($locale == "sw" => name.sw), name.en),\n    region,\n    "lat": point.lat,\n    "lng": point.lng,\n    date,\n    "description": coalesce(select($locale == "sw" => description.sw), description.en),\n    "program": program->{"title": coalesce(select($locale == "sw" => title.sw), title.en), "slug": slug.current}\n  },\n  "beforeAfter": *[_type == "beforeAfter"] | order(date desc){\n    _id,\n    "title": coalesce(select($locale == "sw" => title.sw), title.en),\n    "location": coalesce(select($locale == "sw" => location.sw), location.en),\n    date,\n    "before": before{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n    "after": after{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n  },\n  "reports": *[_type == "report" && defined(file.asset)] | order(year desc){\n    _id,\n    "title": coalesce(select($locale == "sw" => title.sw), title.en),\n    "description": coalesce(select($locale == "sw" => description.sw), description.en),\n    year,\n    "url": file.asset->url,\n    "size": file.asset->size\n  },\n  "about": *[_type == "aboutPage"][0]{milestones[]{\n  _key,\n  date,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "text": coalesce(select($locale == "sw" => text.sw), text.en)\n}}\n}': ImpactPageQueryResult;
+    '*[_type == "faq" && category == $category] | order(order asc){\n  _id,\n  "question": coalesce(select($locale == "sw" => question.sw), question.en),\n  "answer": coalesce(select($locale == "sw" => answer.sw), answer.en)\n}': FaqsByCategoryQueryResult;
+    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc){\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),\n  category,\n  publishedAt,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n}': PostsQueryResult;
+    '*[_type == "post" && slug.current == $slug][0]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),\n  category,\n  publishedAt,\n  _updatedAt,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n},\n  "body": coalesce(select($locale == "sw" => body.sw), body.en),\n  "wordCount": length(string::split(pt::text(coalesce(select($locale == "sw" => body.sw), body.en)), " ")),\n  author->{name, "role": coalesce(select($locale == "sw" => role.sw), role.en)},\n  "related": *[_type == "post" && _id != ^._id && defined(slug.current)\n    && (category == ^.category || count(programs[@._ref in ^.^.programs[]._ref]) > 0)]\n    | order(publishedAt desc)[0...3]{\n  _id,\n  "slug": slug.current,\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "excerpt": coalesce(select($locale == "sw" => excerpt.sw), excerpt.en),\n  category,\n  publishedAt,\n  "image": coverImage{\n  "alt": coalesce(select($locale == "sw" => alt.sw), alt.en),\n  "caption": coalesce(select($locale == "sw" => caption.sw), caption.en),\n  credit,\n  "asset": image.asset,\n  "hotspot": image.hotspot,\n  "crop": image.crop,\n  "width": image.asset->metadata.dimensions.width,\n  "height": image.asset->metadata.dimensions.height,\n  "lqip": image.asset->metadata.lqip\n}\n},\n  "seo": {\n  "title": coalesce(select($locale == "sw" => seo.title.sw), seo.title.en),\n  "description": coalesce(select($locale == "sw" => seo.description.sw), seo.description.en),\n  "ogImage": seo.ogImage.asset\n}\n}': PostBySlugQueryResult;
+    '*[_type == "legalPage" && slug.current == $slug][0]{\n  "title": coalesce(select($locale == "sw" => title.sw), title.en),\n  "body": coalesce(select($locale == "sw" => body.sw), body.en),\n  lastUpdated\n}': LegalPageQueryResult;
     '*[_type == $type && defined(slug.current)]{"slug": slug.current, _updatedAt}': SlugsByTypeQueryResult;
     '*[!(_type match "system.*") && !(_type match "sanity.*") && !(_id in path("drafts.**"))]': AuditQueryResult;
   }

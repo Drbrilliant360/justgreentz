@@ -11,7 +11,8 @@ in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 
 1. Install Node.js 22+ and pnpm 10 (`corepack enable`).
 2. `pnpm install`
-3. `cp .env.example .env.local` — nothing is required for local development yet.
+3. `cp .env.example .env.local` — nothing is required for local development: without a Sanity
+   project, dev and preview builds render the seed content in `src/sanity/seed-data.ts`.
 4. `pnpm dev` and open http://localhost:3000 (Kiswahili: http://localhost:3000/sw).
 5. Component reference: http://localhost:3000/design-system (dev and preview only).
 6. Before committing: `pnpm lint && pnpm typecheck && pnpm test && pnpm build`.

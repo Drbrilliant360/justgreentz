@@ -116,7 +116,8 @@
       "leadership": {
         "title": "Uongozi wa Vijana na Wanawake",
         "summary": "Kuwajengea vijana na wanawake uwezo wa kuongoza mabadiliko."
-      }
+      },
+      "all": "Programu zote"
     },
     "BlueCommunity": {
       "eyebrow": "Blue Community",
@@ -139,6 +140,27 @@
         "title": "Shirikiana nasi",
         "text": "Shule, mashirika na makampuni: tufanye kazi pamoja."
       }
+    },
+    "Impact": {
+      "eyebrow": "Matokeo yetu",
+      "title": "Vitendo vinavyohesabika.",
+      "link": "Tazama matokeo yetu"
+    },
+    "Founder": {
+      "eyebrow": "Sauti ya mwanzilishi"
+    },
+    "Stories": {
+      "eyebrow": "Simulizi mpya",
+      "title": "Habari kutoka kwenye jamii zetu",
+      "all": "Habari zote"
+    },
+    "Gallery": {
+      "eyebrow": "Picha",
+      "title": "Matukio ya kazi zetu",
+      "follow": "Tufuate {handle}"
+    },
+    "Partners": {
+      "title": "Mitandao na wadau"
     }
   },
   "Pages": {
@@ -170,6 +192,22 @@
     "contact": {
       "title": "Wasiliana nasi",
       "lede": "Maswali, ziara za shule, ushirikiano au vyombo vya habari — tungependa kusikia kutoka kwako."
+    },
+    "volunteer": {
+      "title": "Jitolee na JustGreenTz",
+      "lede": "Toa muda na ujuzi wako kwa ardhi safi, maji safi na hatua za tabianchi."
+    },
+    "partner": {
+      "title": "Shirikiana nasi",
+      "lede": "Shule, mashirika, makampuni na taasisi za umma: tulinde mazingira yetu pamoja."
+    },
+    "privacy": {
+      "title": "Taarifa ya Faragha",
+      "lede": "Jinsi JustGreenTz inavyoshughulikia taarifa binafsi."
+    },
+    "safeguarding": {
+      "title": "Ulinzi na Usalama",
+      "lede": "Jinsi tunavyowalinda watoto na watu wazima katika shughuli zetu."
     }
   },
   "NotFound": {
@@ -198,5 +236,132 @@
   },
   "Events": {
     "seatsLeft": "{count, plural, =0 {Imejaa — jiunge na orodha ya kusubiri} one {Nafasi # imebaki} other {Nafasi # zimebaki}}"
+  },
+  "About": {
+    "story": "Historia yetu",
+    "milestones": "Hatua muhimu",
+    "mission": "Dhamira",
+    "vision": "Dira",
+    "values": "Maadili",
+    "founderMessage": "Ujumbe wa mwanzilishi",
+    "team": "Timu yetu",
+    "groups": {
+      "leadership": "Uongozi",
+      "team": "Timu",
+      "advisors": "Washauri"
+    },
+    "details": "Taarifa za shirika",
+    "founded": "Ilianzishwa",
+    "registration": "Namba ya usajili",
+    "location": "Mahali",
+    "foundedValue": "Mei 2025",
+    "faq": "Maswali yanayoulizwa mara kwa mara",
+    "ctaTitle": "Uko tayari kushiriki?",
+    "ctaText": "Jitolee, shiriki usafi au shirikiana nasi.",
+    "ctaButton": "Shiriki nasi"
+  },
+  "OurWork": {
+    "programs": "Programu",
+    "whereTitle": "Tunapofanya kazi",
+    "places": {
+      "schools": "Shule",
+      "universities": "Vyuo vikuu",
+      "markets": "Masoko",
+      "hospitals": "Hospitali",
+      "publicSpaces": "Maeneo ya umma"
+    },
+    "problem": "Tatizo",
+    "approach": "Tunachofanya",
+    "where": "Wapi",
+    "sdgs": "Malengo ya Maendeleo Endelevu",
+    "sdg": "Lengo {number}",
+    "stats": "Kwa takwimu",
+    "stories": "Simulizi",
+    "volunteerTitle": "Kuwa sehemu ya programu hii",
+    "volunteerCta": "Jitolee",
+    "previous": "Programu iliyotangulia",
+    "next": "Programu inayofuata",
+    "pagerLabel": "Programu zaidi"
+  },
+  "Impact": {
+    "numbers": "Kwa takwimu",
+    "empty": "Takwimu za matokeo zitachapishwa hapa zikishathibitishwa.",
+    "mapTitle": "Tulipofanya kazi",
+    "mapLoading": "Ramani inapakia…",
+    "mapLabel": "Ramani ya maeneo ya shughuli",
+    "listTitle": "Maeneo yote",
+    "beforeAfter": "Kabla na baada",
+    "reports": "Ripoti na nyaraka",
+    "download": "Pakua PDF"
+  },
+  "GetInvolved": {
+    "rolesTitle": "Nafasi za kujitolea",
+    "schoolsTitle": "Ziara za shule na vyuo",
+    "schoolsText": "Tunatoa elimu shuleni na vyuoni kuhusu uchafuzi wa plastiki, maji na hatua za tabianchi. Tuulize kuhusu ziara.",
+    "schoolsCta": "Uliza kuhusu ziara",
+    "faq": "Maswali yanayoulizwa mara kwa mara",
+    "formSoon": "Usajili wa mtandaoni utafunguliwa hivi karibuni. Kwa sasa, tutumie ujumbe.",
+    "contactCta": "Wasiliana nasi",
+    "stepsTitle": "Nini cha kutarajia",
+    "steps": {
+      "one": "Jisajili",
+      "two": "Tunawasiliana nawe kwa WhatsApp",
+      "three": "Shiriki shughuli yako ya kwanza"
+    },
+    "partnerTypesTitle": "Njia za kushirikiana",
+    "partnerTypes": {
+      "events": "Ushirikiano katika matukio",
+      "inKind": "Msaada wa vifaa: vifaa, ukumbi au usafiri",
+      "expertise": "Utaalamu wa kiufundi",
+      "research": "Utafiti na takwimu",
+      "media": "Vyombo vya habari na mawasiliano",
+      "schools": "Programu za shule na vyuo"
+    }
+  },
+  "News": {
+    "filterLabel": "Chuja kwa aina",
+    "categories": {
+      "all": "Zote",
+      "news": "Habari",
+      "story": "Simulizi",
+      "campaign": "Kampeni",
+      "press": "Vyombo vya habari"
+    },
+    "empty": "Bado hakuna simulizi. Rudi tena hivi karibuni.",
+    "readingTime": "Dakika {minutes} za kusoma",
+    "by": "Na {name}",
+    "related": "Simulizi zinazohusiana",
+    "share": "Shiriki",
+    "shareOn": "Shiriki kwenye {network}",
+    "copy": "Nakili kiungo",
+    "copied": "Kiungo kimenakiliwa",
+    "linkCard": "Fungua kiungo"
+  },
+  "Contact": {
+    "formTitle": "Tutumie ujumbe",
+    "name": "Jina",
+    "email": "Barua pepe",
+    "phone": "Simu",
+    "subject": "Mada",
+    "message": "Ujumbe",
+    "choose": "Chagua mada",
+    "subjects": {
+      "general": "Swali la jumla",
+      "volunteering": "Kujitolea",
+      "school_visit": "Ziara ya shule au chuo",
+      "partnership": "Ushirikiano",
+      "media": "Vyombo vya habari",
+      "other": "Nyingine"
+    },
+    "send": "Tuma ujumbe",
+    "soon": "Kutuma ujumbe kupitia fomu hii kutafunguliwa hivi karibuni. Kwa sasa, tafadhali wasiliana nasi kupitia Instagram.",
+    "mediaNote": "Wanahabari: chagua Vyombo vya habari kama mada.",
+    "detailsTitle": "Mawasiliano",
+    "hours": "Saa za ofisi",
+    "whatsapp": "Ongea kwa WhatsApp"
+  },
+  "Legal": {
+    "lastUpdated": "Imesasishwa {date}",
+    "pending": "Ukurasa huu unakamilishwa pamoja na timu ya JustGreenTz."
   }
 }

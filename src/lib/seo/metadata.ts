@@ -14,3 +14,31 @@ export function alternatesFor(
     languages: { en: url("en"), sw: url("sw"), "x-default": url("en") },
   };
 }
+
+/** Standard page metadata: localized title/description, canonical, hreflang and Open Graph. */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  locale,
+  image,
+}: {
+  title?: string | null;
+  description?: string | null;
+  path: string;
+  locale: string;
+  image?: string | null;
+}): Metadata {
+  return {
+    ...(title ? { title } : {}),
+    ...(description ? { description } : {}),
+    alternates: alternatesFor(path, locale),
+    openGraph: {
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      url: alternatesFor(path, locale).canonical as string,
+      ...(image ? { images: [{ url: image }] } : {}),
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}

@@ -6,7 +6,7 @@
 import { createClient } from "next-sanity";
 import { auditDocuments } from "../src/lib/sanity/audit";
 import { auditQuery } from "../src/lib/sanity/queries";
-import { seedDocuments } from "./seed-data";
+import { seedDocuments } from "../src/sanity/seed-data";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
