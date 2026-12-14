@@ -4,8 +4,12 @@ import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
+/*
+ * Hover lifts the button slightly with a soft shadow (pointer devices only; the lift is
+ * skipped under reduced motion), and pressing settles it back down.
+ */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-pill font-sans font-bold whitespace-nowrap transition-[color,background-color,border-color,scale] duration-150 ease-brand active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 motion-reduce:active:scale-100 [&_svg]:size-5 [&_svg]:shrink-0",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-pill font-sans font-bold whitespace-nowrap transition-[color,background-color,border-color,scale,translate,box-shadow] duration-200 ease-brand hover:shadow-card-raised active:translate-y-0 active:scale-95 active:shadow-none disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none disabled:active:scale-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:translate-y-0 aria-disabled:hover:shadow-none motion-safe:hover:-translate-y-0.5 motion-reduce:active:scale-100 [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

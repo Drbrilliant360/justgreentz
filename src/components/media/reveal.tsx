@@ -14,13 +14,17 @@ import {
  * - default: fade + 16px rise; `index` staggers siblings in a row or grid
  * - `wipe`: uncovers a photo from the left
  * - `draw`: line art inside draws itself
+ * - `steps`: the blocks inside step down into place one after another
  */
 export function Reveal({
   variant,
   index,
   style,
   ...props
-}: ComponentProps<"div"> & { variant?: "wipe" | "draw"; index?: number }) {
+}: ComponentProps<"div"> & {
+  variant?: "wipe" | "draw" | "steps";
+  index?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

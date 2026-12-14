@@ -13,7 +13,7 @@ type Labels = {
 };
 
 const itemClasses =
-  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-ink-600 px-4 text-sm font-bold text-forest-900 hover:bg-leaf-100";
+  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill border border-ink-600 px-4 text-sm font-bold text-forest-900 transition-[color,background-color,translate,box-shadow] duration-200 ease-brand hover:shadow-card motion-safe:hover:-translate-y-0.5 active:translate-y-0 hover:bg-leaf-100";
 
 /** Share links (WhatsApp first — SPEC §8.6) plus copy link. Plain links, no SDKs. */
 export function ShareButtons({
