@@ -10,10 +10,22 @@ const forms = {
   RATE_LIMIT_SALT: "salt",
 };
 
+/**
+ * Variables the runner may already have set (CI sets DATABASE_URL for the form
+ * tests). env.ts parses process.env on import, so they are blanked for every case
+ * or a partial form set from the runner would fail the import.
+ */
+const runnerVariables = [
+  ...Object.keys(forms),
+  "NEXT_PUBLIC_SITE_URL",
+  "VERCEL_PROJECT_PRODUCTION_URL",
+];
+
 /** env.ts reads VERCEL_ENV once at import, so each case loads a fresh copy. */
 async function load(vars: Record<string, string>) {
   vi.resetModules();
   vi.unstubAllEnvs();
+  for (const name of runnerVariables) vi.stubEnv(name, "");
   for (const [name, value] of Object.entries(vars)) vi.stubEnv(name, value);
   return import("@/lib/env");
 }
