@@ -2,10 +2,10 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * The official JustGreenTz mark (hands holding the globe and a seedling), cut from the
- * logo file the organization supplied: public/brand/logo.png is the full logo,
- * logo-mark.png the mark alone. The mark is green, so on dark backgrounds it sits on a
- * white disc to stay visible.
+ * The official JustGreenTz mark (the "JG" monogram with a leaf), cut from the logo
+ * file the organization supplied: public/brand/logo.png is the full logo with the
+ * wordmark, jg-mark.png the mark alone and jg-mark-light.png the same shape in
+ * sand for dark backgrounds, where the green would not stand out.
  */
 export function LogoMark({
   onDark,
@@ -15,21 +15,13 @@ export function LogoMark({
   className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        "inline-flex size-11 shrink-0 items-center justify-center rounded-pill",
-        onDark && "bg-white",
-        className,
-      )}
-    >
-      <Image
-        src="/brand/logo-mark.png"
-        alt=""
-        width={86}
-        height={86}
-        className={onDark ? "size-9" : "size-11"}
-      />
-    </span>
+    <Image
+      src={onDark ? "/brand/jg-mark-light.png" : "/brand/jg-mark.png"}
+      alt=""
+      width={240}
+      height={183}
+      className={cn("h-9 w-auto shrink-0", className)}
+    />
   );
 }
 
