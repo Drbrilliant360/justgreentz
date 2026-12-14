@@ -205,6 +205,34 @@
     opacity: 0;
     translate: 0 16px;
   }
+  /* Step-down: a section's blocks drop into place one after another. Blocks that
+     reveal themselves (headings, cards) keep their own animation. */
+  [data-variant="steps"] > :not([data-reveal]) {
+    transition:
+      opacity 600ms var(--ease-brand),
+      translate 600ms var(--ease-brand);
+    transition-delay: calc(var(--step, 0) * 130ms);
+  }
+  [data-reveal="pending"][data-variant="steps"] > :not([data-reveal]) {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+  /* Headings inside a stepping section drop from above too, to match. */
+  [data-variant="steps"] > [data-reveal="pending"]:not([data-variant]) {
+    translate: 0 -18px;
+  }
+  [data-variant="steps"] > :nth-child(2) {
+    --step: 1;
+  }
+  [data-variant="steps"] > :nth-child(3) {
+    --step: 2;
+  }
+  [data-variant="steps"] > :nth-child(4) {
+    --step: 3;
+  }
+  [data-variant="steps"] > :nth-child(n + 5) {
+    --step: 4;
+  }
   /* Photo wipe: the picture is uncovered from the left. */
   [data-variant="wipe"] {
     clip-path: inset(0);
