@@ -1,7 +1,7 @@
 import { Droplets } from "lucide-react";
 import { Container } from "@/components/layout/container";
-import { LineArt } from "@/components/media/line-art";
 import { BackgroundPhoto } from "@/components/media/background-photo";
+import { LineArt } from "@/components/media/line-art";
 import { WaveDivider } from "@/components/media/wave-divider";
 import type { PhotoSource } from "@/lib/constants/photos";
 import { Button } from "@/components/ui/button";
@@ -42,9 +42,9 @@ export function BlueCommunityBand({
       <Container className="grid items-center gap-8 py-16 md:grid-cols-[auto_1fr] md:gap-12 md:py-24">
         <span
           aria-hidden
-          className="flex size-24 items-center justify-center rounded-pill bg-water-800 md:size-32"
+          className="hidden size-32 items-center justify-center rounded-pill bg-water-800 md:flex"
         >
-          <Droplets strokeWidth={1.75} className="size-12 md:size-16" />
+          <Droplets strokeWidth={1.75} className="size-16" />
         </span>
         <div>
           <LineArt kind="water" className="mb-6 h-8 w-48 text-water-100" />

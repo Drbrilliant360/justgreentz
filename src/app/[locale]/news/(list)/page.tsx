@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/locale";
 import { getPosts } from "@/lib/content";
+import { naturePhotos } from "@/lib/constants/nature-photos";
 import { pageHeroPhotos, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { cn, formatDate } from "@/lib/utils";
@@ -111,6 +112,7 @@ export default async function NewsPage({ params, searchParams }: Props) {
               <CmsImage
                 image={featured.image}
                 placeholderLabel={featured.title ?? ""}
+                fallback={{ ...naturePhotos.kilimanjaro, alt: "" }}
                 ratio="3/2"
                 sizes="(min-width: 768px) 50vw, 100vw"
                 priority

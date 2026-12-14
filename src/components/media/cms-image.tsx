@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { Photo } from "@/lib/constants/photos";
 import { urlFor } from "@/lib/sanity/image";
 import { cn } from "@/lib/utils";
 import { PlaceholderImage } from "./placeholder-image";
@@ -31,8 +30,8 @@ const ratioClasses = {
 
 /**
  * A CMS photo via next/image (AVIF/WebP, hotspot-aware crop, blur-up). Until a photo
- * is uploaded it shows the `fallback` JGTZ photo when one is given, otherwise the
- * labelled placeholder — never a stock image.
+ * is uploaded it shows the `fallback` photo when one is given (a JGTZ photo, or a
+ * credited landscape from `naturePhotos`), otherwise the labelled placeholder.
  */
 export function CmsImage({
   image,
@@ -46,8 +45,8 @@ export function CmsImage({
 }: {
   image: CmsImageData | undefined;
   placeholderLabel: string;
-  /** A local JGTZ photo shown while the CMS has none. */
-  fallback?: Photo;
+  /** A local photo shown while the CMS has none. */
+  fallback?: { src: string; alt: string; blurDataURL?: string };
   ratio?: keyof typeof ratios;
   sizes: string;
   /** Above-the-fold (LCP) image: preload it and fetch it first. */
@@ -74,7 +73,7 @@ export function CmsImage({
           alt={fallback.alt}
           fill
           sizes={sizes}
-          placeholder="blur"
+          placeholder={fallback.blurDataURL ? "blur" : "empty"}
           blurDataURL={fallback.blurDataURL}
           className="object-cover"
           {...loading}

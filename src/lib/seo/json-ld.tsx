@@ -42,7 +42,7 @@ export function ngoJsonLd(
     name: site.name,
     alternateName: site.shortName,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/brand/logo-mark.svg"),
+    logo: absoluteUrl("/brand/logo.png"),
     foundingDate: site.founded,
     founder: { "@type": "Person", name: site.founder },
     areaServed: { "@type": "Country", name: "Tanzania" },
@@ -95,7 +95,7 @@ export function articleJsonLd(post: {
       name: site.name,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/brand/logo-mark.svg"),
+        url: absoluteUrl("/brand/logo.png"),
       },
     },
   };

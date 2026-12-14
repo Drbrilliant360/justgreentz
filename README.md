@@ -4,8 +4,27 @@ Official website for **JustGreenTz (JGTZ)**, a youth- and women-led environmenta
 in Tanzania. Bilingual (English / Kiswahili), mobile-first, content-managed.
 
 - Working rules: [`CLAUDE.md`](./CLAUDE.md)
-- Product & technical specification: `SPEC.md` (single source of truth)
+- Product & technical specification: [`SPEC.md`](./SPEC.md) (single source of truth)
 - **There is no payment or donation feature on this site.**
+
+## Repository layout
+
+The layout follows `SPEC.md` §4.
+
+| Path                                                 | What lives there                                                                                                                                                                       |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`                                           | Routes only: pages under `[locale]/`, API routes, the Sanity Studio, icons, sitemap and robots                                                                                         |
+| `src/features/<name>/actions.ts`                     | Server Actions for each form: `contact`, `events`, `newsletter`, `partners`, `volunteers`                                                                                              |
+| `src/components/`                                    | `ui` (primitives), `layout` (header, footer, shell), `sections` (page sections, including event lists), `cards`, `forms`, `media`, `utility`, `analytics`                              |
+| `src/lib/`                                           | `sanity` (queries, fetch), `db`, `validation` (Zod), `forms` (shared submit pipeline), `security` (headers, rate limit, Turnstile), `email`, `events`, `instagram`, `seo`, `constants` |
+| `src/sanity/`                                        | Studio schemas, desk structure and the seed content                                                                                                                                    |
+| `src/emails/`                                        | Email templates                                                                                                                                                                        |
+| `src/i18n/`, `messages/`                             | Locale routing and the English / Kiswahili strings                                                                                                                                     |
+| `public/brand/`, `public/images/`, `public/reports/` | Logo files, photos, portraits, partner logos and the annual report PDF                                                                                                                 |
+| `scripts/`                                           | `seed`, `content-audit`, `migrate`, `sw-review`                                                                                                                                        |
+| `drizzle/`                                           | Generated SQL migrations (never edit an applied one)                                                                                                                                   |
+| `tests/unit/`, `tests/e2e/`                          | Vitest and Playwright tests                                                                                                                                                            |
+| `docs/`                                              | Editor guide and operations notes                                                                                                                                                      |
 
 ## Setup
 

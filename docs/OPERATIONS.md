@@ -22,8 +22,14 @@ two people with access to each.
 ## Environment variables
 
 The full list with comments is `.env.example`. Set them in Vercel → Project → Settings →
-Environment Variables. The production build stops with a clear message if a required one is
-missing. Never commit `.env*` files or paste secrets in chat or tickets.
+Environment Variables. Never commit `.env*` files or paste secrets in chat or tickets.
+
+- **Forms (database, email, anti-spam):** the seven variables from `DATABASE_URL` to
+  `RATE_LIMIT_SALT` are all-or-nothing in production. With none set the site deploys with the
+  forms off (visitors are told they are unavailable, and the build log says `Forms are OFF`).
+  With only some set, the production build stops and names the missing ones.
+- **Site URL:** until `NEXT_PUBLIC_SITE_URL` is set, production uses the Vercel project
+  domain. Set it as soon as the real domain is connected.
 
 | Variable                                          | Rotate when                           |
 | ------------------------------------------------- | ------------------------------------- |

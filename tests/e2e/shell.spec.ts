@@ -13,7 +13,7 @@ const routes = [
   "/get-involved/volunteer",
   "/get-involved/partner",
   "/news",
-  "/sw/news/tbc-sample-post-1",
+  "/sw/news/annual-report-2025",
   "/contact",
   "/privacy",
   "/safeguarding",
@@ -59,7 +59,7 @@ test("home renders the hero, one h1 and no console errors", async ({
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Keeping Tanzania green — and its waters clean.",
+    "Safe, fair and green communities for everyone.",
   );
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   expect(errors).toEqual([]);

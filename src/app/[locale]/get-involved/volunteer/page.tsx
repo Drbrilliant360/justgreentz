@@ -64,16 +64,19 @@ export default async function VolunteerPage({ params }: Props) {
       </PageHero>
       <Section>
         <SectionHeading title={t("GetInvolved.stepsTitle")} />
-        <ol className="mb-12 grid gap-6 md:grid-cols-3">
+        <ol className="mb-12 grid gap-3 md:grid-cols-3 md:gap-6">
           {steps.map((step, index) => (
-            <li key={step} className="rounded-md bg-white p-6 shadow-card">
+            <li
+              key={step}
+              className="flex items-center gap-4 rounded-md bg-white p-4 shadow-card md:block md:p-6"
+            >
               <span
                 aria-hidden
-                className="flex size-10 items-center justify-center rounded-pill bg-leaf-100 font-display font-bold text-forest-900"
+                className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-leaf-100 font-display font-bold text-forest-900"
               >
                 {index + 1}
               </span>
-              <p className="mt-4 type-h4 text-forest-900">{step}</p>
+              <p className="type-h4 text-forest-900 md:mt-4">{step}</p>
             </li>
           ))}
         </ol>

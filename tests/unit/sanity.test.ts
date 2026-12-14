@@ -50,31 +50,30 @@ describe("seed data", () => {
     );
   });
 
-  it("matches SPEC §9.5: 5 programs, 4 null stats, Blue Community, founder", () => {
+  it("holds the annual-report facts and keeps unknown stats null", () => {
     const ofType = (type: string) =>
       seedDocuments.filter((doc) => doc._type === type);
     expect(ofType("program")).toHaveLength(5);
-    expect(ofType("impactStat")).toHaveLength(4);
-    expect(ofType("impactStat").every((stat) => stat.value === null)).toBe(
-      true,
-    );
-    expect(ofType("partner").map((partner) => partner.name)).toEqual([
+    const stats = ofType("impactStat");
+    expect(stats.filter((stat) => stat.value === null)).toHaveLength(4);
+    // Every published number names where it came from.
+    for (const stat of stats.filter((item) => item.value !== null))
+      expect(stat.sourceNote).toBeDefined();
+    expect(ofType("partner").map((partner) => partner.name)).toContain(
       "Blue Community",
-    ]);
-    expect(ofType("teamMember").map((member) => member.name)).toEqual([
-      "Maria Mukami",
-    ]);
+    );
+    expect(ofType("partner")).toHaveLength(8);
+    const members = ofType("teamMember");
+    expect(members[0]?.name).toBe("Maria Mukami");
+    expect(members.filter((m) => m.group === "ambassadors")).toHaveLength(7);
+    expect(members.filter((m) => m.group !== "ambassadors")).toHaveLength(9);
   });
 
-  it("never seeds unconfirmed contact details or payment wording", () => {
+  it("seeds only the contact details JustGreenTz published, and no payment wording", () => {
     const settings = seedDocuments.find((doc) => doc._type === "siteSettings");
-    for (const field of [
-      "email",
-      "phone",
-      "whatsappNumber",
-      "registrationNumber",
-      "address",
-    ]) {
+    expect(settings?.email).toBe("justgreentz@gmail.com");
+    expect(settings?.phone).toBe("+255 755 875 506");
+    for (const field of ["whatsappNumber", "registrationNumber"]) {
       expect(settings?.[field]).toBeUndefined();
     }
     expect(JSON.stringify(seedDocuments).toLowerCase()).not.toMatch(
@@ -112,7 +111,8 @@ describe("auditDocuments", () => {
     expect(
       findings.filter((finding) => finding.issue === "null stat"),
     ).toHaveLength(4);
-    expect(findings.length).toBeGreaterThan(30);
+    // The sample event and the four unknown stat labels are all that is still TBC.
+    expect(findings.length).toBeGreaterThan(8);
   });
 });
 

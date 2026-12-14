@@ -4,6 +4,7 @@ import { TeamCard } from "@/components/cards/cards";
 import { Section, SectionHeading } from "@/components/layout/section";
 import { CmsImage } from "@/components/media/cms-image";
 import { LeafFrame } from "@/components/media/leaf-frame";
+import { Reveal } from "@/components/media/reveal";
 import { BlueCommunityBand } from "@/components/sections/blue-community-band";
 import { PageHero } from "@/components/sections/hero";
 import {
@@ -15,8 +16,13 @@ import { hasRichText, RichText } from "@/components/utility/rich-text";
 import { toLocale } from "@/i18n/locale";
 import { getAboutPage, getSiteSettings } from "@/lib/content";
 import { site } from "@/lib/constants/site";
-import { pageHeroPhotos, photos } from "@/lib/constants/photos";
+import { pageHeroPhotos, personPhoto, photos } from "@/lib/constants/photos";
 import { pageMetadata } from "@/lib/seo/metadata";
+import {
+  blueCommunityPhoto,
+  ctaBandPhotos,
+  naturePhotos,
+} from "@/lib/constants/nature-photos";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -48,11 +54,14 @@ export default async function AboutPage({ params }: Props) {
   const founder = data?.founder;
   const team = data?.team ?? [];
   const values = (settings?.values ?? []).filter((value) => value.title);
+  const objectives = (settings?.objectives ?? []).filter(
+    (objective) => objective.title,
+  );
   const statements = [
     { title: t("About.mission"), text: settings?.mission },
     { title: t("About.vision"), text: settings?.vision },
   ].filter((item) => item.text);
-  const groups = (["leadership", "team", "advisors"] as const)
+  const groups = (["leadership", "team", "advisors", "ambassadors"] as const)
     .map((group) => ({
       group,
       members: team.filter((member) => member.group === group),
@@ -122,15 +131,47 @@ export default async function AboutPage({ params }: Props) {
         </Section>
       )}
 
+      {objectives.length > 0 && (
+        <Section>
+          <SectionHeading title={t("About.objectives")} />
+          <ol className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+            {objectives.map((objective, index) => (
+              <li key={objective._key}>
+                <Reveal
+                  index={index % 3}
+                  className="flex h-full gap-4 rounded-leaf bg-white p-5 shadow-card md:block md:p-8"
+                >
+                  <span
+                    aria-hidden
+                    className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-leaf-100 font-display text-lg font-extrabold text-forest-900 md:size-12 md:text-xl"
+                  >
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3 className="type-h4 text-forest-900 md:mt-4">
+                      {objective.title}
+                    </h3>
+                    {objective.text && (
+                      <p className="mt-2 text-ink-600">{objective.text}</p>
+                    )}
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+
       {hasRichText(about?.founderMessage) && founder?.name && (
         <Section>
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14">
-            <LeafFrame animated>
+            <LeafFrame animated className="max-md:max-w-56">
               <CmsImage
                 image={founder.photo}
+                fallback={personPhoto(founder.name)}
                 placeholderLabel={founder.name}
                 ratio="4/5"
-                sizes="(min-width: 768px) 288px, 100vw"
+                sizes="(min-width: 768px) 288px, 224px"
               />
             </LeafFrame>
             <div>
@@ -169,8 +210,9 @@ export default async function AboutPage({ params }: Props) {
                       photo={
                         <CmsImage
                           image={member.photo}
+                          fallback={personPhoto(member.name)}
                           placeholderLabel={member.name ?? ""}
-                          ratio="4/5"
+                          ratio="1/1"
                           sizes="(min-width: 1024px) 280px, 50vw"
                         />
                       }
@@ -191,7 +233,7 @@ export default async function AboutPage({ params }: Props) {
         cta={t("Home.BlueCommunity.cta")}
         href={site.blueCommunity.profileUrl}
         externalLabel={t("Common.externalLink")}
-        image={photos.beachCleanup}
+        image={naturePhotos[blueCommunityPhoto]}
       />
 
       <Section className="py-12 md:py-16 lg:py-20">
@@ -218,6 +260,7 @@ export default async function AboutPage({ params }: Props) {
         text={t("About.ctaText")}
         cta={t("About.ctaButton")}
         href="/get-involved"
+        image={naturePhotos[ctaBandPhotos.about]}
       />
     </>
   );

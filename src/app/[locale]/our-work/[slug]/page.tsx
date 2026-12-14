@@ -25,6 +25,7 @@ import { iconByName } from "@/lib/icons";
 import { getProgramPhotos } from "@/lib/photos";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { ctaBandPhotos, naturePhotos } from "@/lib/constants/nature-photos";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -271,6 +272,7 @@ export default async function ProgramPage({ params }: Props) {
         title={t("OurWork.volunteerTitle")}
         cta={t("OurWork.volunteerCta")}
         href="/get-involved/volunteer"
+        image={naturePhotos[ctaBandPhotos.program]}
       />
     </>
   );

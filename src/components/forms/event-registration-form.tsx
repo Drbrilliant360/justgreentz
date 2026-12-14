@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { submitEventRegistration } from "@/app/actions/event-registration";
+import { submitEventRegistration } from "@/features/events/actions";
 import {
   CheckField,
   ErrorSummary,

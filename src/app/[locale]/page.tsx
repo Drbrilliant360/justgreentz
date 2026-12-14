@@ -6,7 +6,7 @@ import { Section, SectionHeading } from "@/components/layout/section";
 import { CmsImage } from "@/components/media/cms-image";
 import { Reveal } from "@/components/media/reveal";
 import { InstagramGrid } from "@/components/media/instagram-grid";
-import { NextEventCard } from "@/components/events/next-event-card";
+import { NextEventCard } from "@/components/sections/next-event-card";
 import { BlueCommunityBand } from "@/components/sections/blue-community-band";
 import { FounderQuote } from "@/components/sections/founder-quote";
 import { Hero } from "@/components/sections/hero";
@@ -27,11 +27,15 @@ import { toLocale } from "@/i18n/locale";
 import { getHomePage } from "@/lib/content";
 import { getInstagramMedia } from "@/lib/instagram/fetch-media";
 import { joinCleanupHref } from "@/lib/constants/navigation";
-import { galleryPhotos, photos } from "@/lib/constants/photos";
+import { galleryPhotos, partnerLogos } from "@/lib/constants/photos";
 import { site } from "@/lib/constants/site";
 import { getPhotos, getProgramPhotos } from "@/lib/photos";
 import { urlFor } from "@/lib/sanity/image";
 import { pageMetadata } from "@/lib/seo/metadata";
+import {
+  blueCommunityPhoto,
+  naturePhotos,
+} from "@/lib/constants/nature-photos";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -140,6 +144,7 @@ export default async function HomePage({ params }: Props) {
             programs={programs}
             cta={t("Common.learnMore")}
             fallbacks={programPhotos}
+            scrollOnMobile
           />
         </Section>
       )}
@@ -176,7 +181,7 @@ export default async function HomePage({ params }: Props) {
         cta={t("Home.BlueCommunity.cta")}
         href={site.blueCommunity.profileUrl}
         externalLabel={t("Common.externalLink")}
-        image={photos.beachCleanup}
+        image={naturePhotos[blueCommunityPhoto]}
       />
 
       {quote?.quote && quote.person?.name && (
@@ -279,6 +284,14 @@ export default async function HomePage({ params }: Props) {
                       alt={partner.name ?? ""}
                       loading="lazy"
                       className="h-12 w-auto"
+                    />
+                  ) : partnerLogos[partner.name ?? ""] ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- small logo; next/image would not shrink it further
+                    <img
+                      {...partnerLogos[partner.name ?? ""]}
+                      alt={partner.name ?? ""}
+                      loading="lazy"
+                      className="h-12 w-auto mix-blend-multiply"
                     />
                   ) : (
                     <span

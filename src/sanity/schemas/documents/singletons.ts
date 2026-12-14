@@ -81,6 +81,14 @@ export const siteSettings = defineType({
       of: [titleText("value", "Value")],
     }),
     defineField({
+      name: "objectives",
+      title: "Objectives",
+      description: "Shown as a numbered list on the About page, in this order.",
+      type: "array",
+      group: "org",
+      of: [titleText("objective", "Objective")],
+    }),
+    defineField({
       name: "foundedDate",
       title: "Founded",
       type: "date",

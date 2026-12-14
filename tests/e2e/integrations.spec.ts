@@ -214,7 +214,9 @@ test.describe("motion", () => {
     page,
   }) => {
     await page.goto("/");
-    await expect(page.locator("h1")).toHaveText(/Keeping Tanzania green/);
+    await expect(page.locator("h1")).toHaveText(
+      /Safe, fair and green communities/,
+    );
     await page.evaluate(async () => {
       for (let y = 0; y <= document.body.scrollHeight; y += 300) {
         window.scrollTo(0, y);
@@ -247,7 +249,7 @@ test.describe("motion", () => {
   test("articles show reading progress that follows the scroll", async ({
     page,
   }) => {
-    await page.goto("/news/tbc-sample-post-1");
+    await page.goto("/news/annual-report-2025");
     const bar = page.locator(".reading-progress");
     const supported = await page.evaluate(() =>
       CSS.supports("animation-timeline: scroll()"),

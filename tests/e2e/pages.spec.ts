@@ -12,7 +12,7 @@ async function jsonLd(page: Page) {
   return blocks.map((block) => JSON.parse(block) as Record<string, unknown>);
 }
 
-test("home shows programs, Blue Community, stories and get-involved, but no empty stats", async ({
+test("home shows programs, Blue Community, stories, get-involved and only real stats", async ({
   page,
 }) => {
   await page.goto("/");
@@ -31,10 +31,15 @@ test("home shows programs, Blue Community, stories and get-involved, but no empt
   await expect(
     page.getByRole("heading", { level: 2, name: "There is a place for you." }),
   ).toBeVisible();
-  // All four seeded stats are null, so the impact band must be absent — never "0".
+  // Only the three annual-report figures show; the four unknown stats stay hidden.
   await expect(
     page.getByRole("heading", { name: "Action you can count." }),
-  ).toHaveCount(0);
+  ).toBeVisible();
+  await expect(page.getByText("Awards won in 2025")).toBeVisible();
+  await expect(page.getByText("Cleanups held")).toHaveCount(0);
+  await expect(
+    page.getByRole("img", { name: "Mojafam", exact: true }),
+  ).toBeVisible();
 });
 
 test("every page has exactly one h1 and NGO structured data", async ({
@@ -62,7 +67,7 @@ test("every page has exactly one h1 and NGO structured data", async ({
   }
 });
 
-test("about lists the two confirmed milestones and hides the unpublished team", async ({
+test("about lists the confirmed milestones, the core team and the ambassadors", async ({
   page,
 }) => {
   await page.goto("/about");
@@ -72,13 +77,20 @@ test("about lists the two confirmed milestones and hides the unpublished team", 
   await expect(
     page.getByRole("heading", { name: "Designated a Blue Community" }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Our team" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Our team" })).toBeVisible();
+  for (const name of ["Peter Mhando", "Rich Benedicto", "Luqmani Ally Seif"]) {
+    await expect(page.getByRole("heading", { name })).toBeVisible();
+    await expect(page.getByRole("img", { name })).toBeVisible();
+  }
+  await expect(
+    page.getByText("To our valued partners, supporters, and friends"),
+  ).toBeVisible();
 });
 
 test("program page has breadcrumbs, structured data and next/previous links", async ({
   page,
 }) => {
-  await page.goto("/our-work/water-justice");
+  await page.goto("/our-work/climate-education");
   const crumbs = page.getByRole("navigation", { name: "Breadcrumbs" });
   await expect(crumbs.getByRole("link", { name: "Our Work" })).toHaveAttribute(
     "href",
@@ -92,15 +104,23 @@ test("program page has breadcrumbs, structured data and next/previous links", as
   expect((await page.goto("/our-work/does-not-exist"))?.status()).toBe(404);
 });
 
-test("impact page explains missing figures instead of showing zeros", async ({
+test("impact page shows the report figures, never zeros, and offers the annual report", async ({
   page,
 }) => {
   await page.goto("/impact");
-  await expect(
-    page.getByText(
-      "Impact figures will be published here once they are verified.",
-    ),
-  ).toBeVisible();
+  await expect(page.getByText("Ambassadors recognised")).toBeVisible();
+  const download = page.getByRole("link", {
+    name: /JustGreenTz 2025 Annual Report/,
+  });
+  await expect(download).toHaveAttribute(
+    "href",
+    "/reports/justgreentz-annual-report-2025.pdf",
+  );
+  expect(
+    (
+      await page.request.head((await download.getAttribute("href")) ?? "")
+    ).status(),
+  ).toBe(200);
   await expect(page.locator("main")).not.toContainText(
     /\b0\+?\s*(cleanups|kg|people)/i,
   );
@@ -115,14 +135,14 @@ test("news list filters by category and the article has Article structured data"
     .getByRole("link", { name: "Story" })
     .click();
   await expect(page).toHaveURL(/category=story/);
-  await expect(page.locator("article")).toHaveCount(1);
+  await expect(page.locator("article")).toHaveCount(2);
 
-  await page.goto("/news/tbc-sample-post-1");
+  await page.goto("/news/annual-report-2025");
   const article = (await jsonLd(page)).find(
     (item) => item["@type"] === "Article",
   );
   expect(article).toMatchObject({
-    datePublished: "2026-12-01T09:00:00.000Z",
+    datePublished: "2026-12-13T09:00:00.000Z",
     inLanguage: "en",
   });
   await expect(
@@ -164,7 +184,7 @@ test("hreflang, canonical and sitemap cover both languages", async ({
     "/about<",
     "/sw/about<",
     "/our-work/water-justice<",
-    "/sw/news/tbc-sample-post-1<",
+    "/sw/news/annual-report-2025<",
   ]) {
     expect(sitemap).toContain(path);
   }
@@ -185,4 +205,25 @@ test("no payment or donation wording on any content page", async ({ page }) => {
       route,
     ).not.toMatch(/donat|m-pesa|payment|changia|mchango/);
   }
+});
+
+test("About lists the six objectives in order, in both languages", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const section = page
+    .locator("section")
+    .filter({ has: page.getByRole("heading", { name: "Our objectives" }) });
+  const titles = section.locator("ol > li h3");
+  await expect(titles).toHaveCount(6);
+  await expect(titles.first()).toHaveText("Empower Communities");
+  await expect(titles.last()).toHaveText(
+    "Inspire Environmental Responsibility",
+  );
+
+  await page.goto("/sw/about");
+  await expect(
+    page.getByRole("heading", { name: "Malengo yetu" }),
+  ).toBeVisible();
+  await expect(page.getByText("Kuwezesha Jamii")).toBeVisible();
 });

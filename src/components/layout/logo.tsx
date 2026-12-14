@@ -1,33 +1,27 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * PLACEHOLDER brand mark (leaf + water drop) until JGTZ supplies the real logo
- * (SPEC §23). Replace this component and public/brand/* — nothing else changes.
+ * The official JustGreenTz mark (the "JG" monogram with a leaf), cut from the logo
+ * file the organization supplied: public/brand/logo.png is the full logo with the
+ * wordmark, jg-mark.png the mark alone and jg-mark-light.png the same shape in
+ * sand for dark backgrounds, where the green would not stand out.
  */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({
+  onDark,
+  className,
+}: {
+  onDark?: boolean;
+  className?: string;
+}) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden className={cn("size-10", className)}>
-      <path
-        d="M20 3C10 6 5 14 5 22c0 8 6 15 15 15V3Z"
-        className="fill-leaf-500"
-      />
-      <path
-        d="M20 3c10 3 15 11 15 19 0 8-6 15-15 15V3Z"
-        className="fill-water-700"
-      />
-      <path
-        d="M20 9v28"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        className="stroke-sand-50"
-      />
-      <path
-        d="M20 22l-7-6M20 29l-8-6M20 22l7-6M20 29l8-6"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        className="stroke-sand-50/70"
-      />
-    </svg>
+    <Image
+      src={onDark ? "/brand/jg-mark-light.png" : "/brand/jg-mark.png"}
+      alt=""
+      width={240}
+      height={183}
+      className={cn("h-9 w-auto shrink-0", className)}
+    />
   );
 }
 
@@ -40,16 +34,15 @@ export function Logo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark />
+      <LogoMark onDark={onDark} />
       <span
         translate="no"
         className={cn(
           "font-display text-xl font-extrabold tracking-tight",
-          onDark ? "text-sand-50" : "text-forest-900",
+          onDark ? "text-sand-50" : "text-leaf-700",
         )}
       >
-        JustGreen
-        <span className={onDark ? "text-lime-300" : "text-leaf-700"}>Tz</span>
+        JustGreenTz
       </span>
     </span>
   );

@@ -7,7 +7,7 @@ import { site } from "@/lib/constants/site";
 
 /*
  * Default share image for every page without its own cover (SPEC §15): forest
- * background, the mark and the site name in Bricolage. The image renderer cannot read
+ * background, the official mark and the site name in Bricolage. The image renderer cannot read
  * CSS variables, so the three brand colours of globals.css are repeated here.
  */
 const FOREST_900 = "#0f3d2e";
@@ -32,7 +32,7 @@ export default async function OpenGraphImage({
         "src/assets/fonts/bricolage-grotesque-latin-700-normal.woff",
       ),
     ),
-    readFile(join(process.cwd(), "public/brand/logo-mark.svg"), "base64"),
+    readFile(join(process.cwd(), "public/brand/jg-mark-light.png"), "base64"),
   ]);
 
   return new ImageResponse(
@@ -51,9 +51,9 @@ export default async function OpenGraphImage({
     >
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
         <img
-          src={`data:image/svg+xml;base64,${mark}`}
-          width={88}
-          height={88}
+          src={`data:image/png;base64,${mark}`}
+          width={110}
+          height={84}
           alt=""
         />
         <div style={{ fontSize: 48 }}>{site.name}</div>
