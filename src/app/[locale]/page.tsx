@@ -6,7 +6,7 @@ import { Section, SectionHeading } from "@/components/layout/section";
 import { CmsImage } from "@/components/media/cms-image";
 import { Reveal } from "@/components/media/reveal";
 import { InstagramGrid } from "@/components/media/instagram-grid";
-import { NextEventCard } from "@/components/events/next-event-card";
+import { NextEventCard } from "@/components/sections/next-event-card";
 import { BlueCommunityBand } from "@/components/sections/blue-community-band";
 import { FounderQuote } from "@/components/sections/founder-quote";
 import { Hero } from "@/components/sections/hero";

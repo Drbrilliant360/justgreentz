@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { EventList } from "@/components/events/event-list";
+import { EventList } from "@/components/sections/event-list";
 import { FormField } from "@/components/forms/form-field";
 import { Pagination } from "@/components/layout/pagination";
 import { Section } from "@/components/layout/section";

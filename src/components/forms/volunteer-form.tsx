@@ -2,7 +2,7 @@
 
 import { MessageCircle } from "lucide-react";
 import { useTranslations, type Messages } from "next-intl";
-import { submitVolunteer } from "@/app/actions/volunteer";
+import { submitVolunteer } from "@/features/volunteers/actions";
 import {
   CheckField,
   ChoicesField,

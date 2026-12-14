@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { submitContact } from "@/app/actions/contact";
+import { submitContact } from "@/features/contact/actions";
 import {
   ErrorSummary,
   FormFooter,

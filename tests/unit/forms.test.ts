@@ -5,7 +5,7 @@ import {
   RATE_LIMIT_MAX,
   RATE_LIMIT_WINDOW_MS,
   rateLimitKey,
-} from "@/lib/forms/rate-limit";
+} from "@/lib/security/rate-limit";
 import {
   CONFIRM_TOKEN_TTL_MS,
   createToken,
@@ -13,7 +13,7 @@ import {
   isTokenExpired,
   safeEqual,
 } from "@/lib/forms/tokens";
-import { verifyTurnstile } from "@/lib/forms/turnstile";
+import { verifyTurnstile } from "@/lib/security/turnstile";
 import { formDataToObject } from "@/lib/validation/common";
 import { contactSchema } from "@/lib/validation/contact";
 import { newsletterSchema } from "@/lib/validation/newsletter";
