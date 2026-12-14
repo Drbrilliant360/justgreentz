@@ -25,7 +25,14 @@ export function Section({
       className={cn("py-16 md:py-24 lg:py-32", toneClasses[tone], className)}
       {...props}
     >
-      {contained ? <Container>{children}</Container> : children}
+      {contained ? (
+        <Container>
+          {/* The blocks of every section step into place in turn as it scrolls in. */}
+          <Reveal variant="steps">{children}</Reveal>
+        </Container>
+      ) : (
+        children
+      )}
     </section>
   );
 }

@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { googleCalendarUrl, type CalendarEvent } from "@/lib/events/calendar";
 
 const linkClasses =
-  "inline-flex min-h-11 items-center gap-2 rounded-pill border border-ink-600 px-4 text-sm font-bold text-forest-900 hover:bg-leaf-100";
+  "inline-flex min-h-11 items-center gap-2 rounded-pill border border-ink-600 px-4 text-sm font-bold text-forest-900 transition-[color,background-color,translate,box-shadow] duration-200 ease-brand hover:shadow-card motion-safe:hover:-translate-y-0.5 active:translate-y-0 hover:bg-leaf-100";
 
 /** "Add to calendar": the .ics file (Apple, Outlook, phones) and Google Calendar. */
 export async function CalendarButtons({
