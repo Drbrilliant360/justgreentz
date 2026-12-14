@@ -19,7 +19,7 @@ export async function WhatsAppButton({
       rel="noopener noreferrer"
       aria-label={t("label")}
       data-analytics="whatsapp_click"
-      className="fixed right-4 bottom-[calc(1rem+var(--sticky-bar-offset,0px))] z-30 inline-flex size-14 items-center justify-center rounded-pill bg-leaf-700 text-white shadow-card transition-colors duration-150 ease-brand hover:bg-forest-900 md:right-6 md:bottom-6"
+      className="fixed right-4 bottom-[calc(1rem+var(--sticky-bar-offset,0px))] z-30 inline-flex size-14 items-center justify-center rounded-pill bg-leaf-700 text-white shadow-card transition-[color,background-color,scale,box-shadow] duration-200 ease-brand hover:bg-forest-900 hover:shadow-card-raised motion-safe:hover:scale-110 md:right-6 md:bottom-6"
     >
       <MessageCircle aria-hidden strokeWidth={1.75} className="size-7" />
     </a>
