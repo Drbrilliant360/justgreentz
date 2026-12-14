@@ -14,6 +14,14 @@ export type PhotoSource = {
 export type Photo = PhotoSource & { alt: string };
 
 export const photos = {
+  // Supplied by JustGreenTz: Mabibo Safi Initiative, Mabibo market, October 2026.
+  mabiboSafi: {
+    src: "/images/photos/mabibo-safi-volunteers.jpg",
+    width: 1920,
+    height: 1280,
+    blurDataURL:
+      "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoMAAgABABoJbACdADhjnvttOAA8D0XFmO1j1gAzmfxYJ+U9e20v+ZxvLfYWA45RxlKUuAPEGFn0PfLw/rJnlmAAAA=",
+  },
   cleanupCrew: {
     src: "/images/photos/cleanup-crew-mabibo.jpg",
     width: 1080,

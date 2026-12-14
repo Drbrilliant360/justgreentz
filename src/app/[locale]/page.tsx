@@ -97,7 +97,7 @@ export default async function HomePage({ params }: Props) {
           <CmsImage
             image={hero?.image}
             placeholderLabel={t("Home.Hero.imageLabel")}
-            fallback={photo("cleanupCrew")}
+            fallback={photo("mabiboSafi")}
             sizes="100vw"
             priority
             fill
