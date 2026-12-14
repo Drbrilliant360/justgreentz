@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations, type Messages } from "next-intl";
-import { submitPartner } from "@/app/actions/partner";
+import { submitPartner } from "@/features/partners/actions";
 import {
   ChoicesField,
   ErrorSummary,

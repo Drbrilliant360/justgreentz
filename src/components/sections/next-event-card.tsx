@@ -1,7 +1,7 @@
 import { MapPin } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { CalendarButtons } from "@/components/events/calendar-buttons";
-import { Countdown } from "@/components/events/countdown";
+import { CalendarButtons } from "@/components/sections/calendar-buttons";
+import { Countdown } from "@/components/sections/countdown";
 import { Section, SectionHeading } from "@/components/layout/section";
 import { ArrowLink } from "@/components/sections/page-sections";
 import { Badge } from "@/components/ui/badge";

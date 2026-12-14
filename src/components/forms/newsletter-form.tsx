@@ -8,7 +8,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { subscribeNewsletter } from "@/app/actions/newsletter";
+import { subscribeNewsletter } from "@/features/newsletter/actions";
 import { Honeypot } from "@/components/forms/form-field";
 import { TurnstileField } from "@/components/forms/turnstile-field";
 import { Button } from "@/components/ui/button";

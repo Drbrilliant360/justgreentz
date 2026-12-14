@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { unsubscribeNewsletter } from "@/app/actions/newsletter";
+import { unsubscribeNewsletter } from "@/features/newsletter/actions";
 import { FormStatus } from "@/components/forms/form-field";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { Section } from "@/components/layout/section";

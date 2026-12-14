@@ -31,7 +31,10 @@ export function ProgramsGrid({
   fallbacks?: Partial<Record<string, Photo>>;
   scrollOnMobile?: boolean;
 }) {
-  return (
+  // In the mobile swipe strip, cards start off-screen sideways and would never be
+  // scrolled into view vertically, so the strip is revealed as one piece.
+  const Card = scrollOnMobile ? "div" : Reveal;
+  const list = (
     <ul
       className={cn(
         "flex gap-6 md:flex-wrap md:justify-center md:gap-8",
@@ -48,7 +51,10 @@ export function ProgramsGrid({
             scrollOnMobile ? "w-[82%] shrink-0 snap-start" : "w-full",
           )}
         >
-          <Reveal index={index % 3} className="h-full">
+          <Card
+            {...(scrollOnMobile ? {} : { index: index % 3 })}
+            className="h-full"
+          >
             <ProgramCard
               title={program.title ?? ""}
               summary={program.summary ?? ""}
@@ -64,11 +70,12 @@ export function ProgramsGrid({
                 />
               }
             />
-          </Reveal>
+          </Card>
         </li>
       ))}
     </ul>
   );
+  return scrollOnMobile ? <Reveal>{list}</Reveal> : list;
 }
 
 export const publishablePrograms = (

@@ -5,8 +5,12 @@ import type { z } from "zod";
 import { getDb, type Db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { formDataToObject } from "@/lib/validation/common";
-import { checkRateLimit, postgresStore, rateLimitKey } from "./rate-limit";
-import { verifyTurnstile } from "./turnstile";
+import {
+  checkRateLimit,
+  postgresStore,
+  rateLimitKey,
+} from "@/lib/security/rate-limit";
+import { verifyTurnstile } from "@/lib/security/turnstile";
 import type { ActionResult } from "./types";
 
 type Locale = "en" | "sw";
