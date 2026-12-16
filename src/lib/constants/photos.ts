@@ -234,33 +234,60 @@ export function personPhoto(name: string | null | undefined) {
     : undefined;
 }
 
-/** Partner logos as printed in the 2025 Annual Report, keyed by partner name. */
+/** Partner logos supplied by JustGreenTz (December 2026), keyed by partner name. */
 export const partnerLogos: Partial<
   Record<string, { src: string; width: number; height: number }>
 > = {
-  "AfriLead EduTourism Network": {
-    src: "/images/partners/afrilead.png",
-    width: 372,
-    height: 162,
+  "Ufaulu Project": {
+    src: "/images/partners/ufaulu-project.png",
+    width: 388,
+    height: 240,
   },
-  ImpactMakers: {
-    src: "/images/partners/impactmakers.png",
-    width: 352,
-    height: 195,
+  EmpowerHer: {
+    src: "/images/partners/empowerher.png",
+    width: 250,
+    height: 80,
   },
-  "Social Aid Organization (SAO)": {
-    src: "/images/partners/sao.png",
-    width: 255,
-    height: 210,
+  "Kilimo Smart": {
+    src: "/images/partners/kilimo-smart.png",
+    width: 230,
+    height: 70,
   },
-  Mojafam: { src: "/images/partners/mojafam.png", width: 237, height: 204 },
-  "YUNA UDSM Chapter": {
-    src: "/images/partners/yuna-udsm.png",
-    width: 204,
-    height: 198,
+  "Environmental Conservation Community of Tanzania (ECCT)": {
+    src: "/images/partners/ecct.png",
+    width: 240,
+    height: 240,
   },
-  AfriNova: { src: "/images/partners/afrinova.png", width: 401, height: 180 },
-  MTanzania: { src: "/images/partners/mtanzania.png", width: 442, height: 132 },
+  "Green Conservers": {
+    src: "/images/partners/green-conservers.png",
+    width: 269,
+    height: 240,
+  },
+  "Mo Dewji Foundation": {
+    src: "/images/partners/mo-dewji-foundation.png",
+    width: 330,
+    height: 240,
+  },
+  "RePower Tanzania": {
+    src: "/images/partners/repower-tanzania.png",
+    width: 480,
+    height: 171,
+  },
+  "350": {
+    src: "/images/partners/350.png",
+    width: 434,
+    height: 240,
+  },
+  SafeSip: {
+    src: "/images/partners/safesip.png",
+    width: 265,
+    height: 240,
+  },
+  "The Climate Hub": {
+    src: "/images/partners/the-climate-hub.png",
+    width: 480,
+    height: 186,
+  },
 };
 
 /** Reports served from /public while none is uploaded in the CMS. */
