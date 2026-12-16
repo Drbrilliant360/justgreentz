@@ -353,15 +353,18 @@ const team: { name: string; role: Localized; group: string }[] = [
 const teamId = (name: string) =>
   `teamMember-${name.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 
-// Named in the 2025 Annual Report's acknowledgements.
+// The partner list JustGreenTz supplied in December 2026.
 const partners = [
-  "AfriLead EduTourism Network",
-  "ImpactMakers",
-  "Social Aid Organization (SAO)",
-  "Mojafam",
-  "YUNA UDSM Chapter",
-  "AfriNova",
-  "MTanzania",
+  "Ufaulu Project",
+  "EmpowerHer",
+  "Kilimo Smart",
+  "Environmental Conservation Community of Tanzania (ECCT)",
+  "Green Conservers",
+  "Mo Dewji Foundation",
+  "RePower Tanzania",
+  "350",
+  "SafeSip",
+  "The Climate Hub",
 ];
 
 // Describes what this website actually does with data and how it handles young people.
@@ -810,15 +813,18 @@ export const seedDocuments: Doc[] = [
       value: 7,
     },
     {
+      // Counts the partner list JustGreenTz supplied in December 2026.
       label: { en: "Partner organizations", sw: "Mashirika wadau" },
-      value: 7,
+      value: partners.length,
+      asOfDate: "2026-12-16",
+      sourceNote: { en: "JustGreenTz", sw: "JustGreenTz" },
     },
   ].map((stat, index) => ({
     _id: `impactStat-report-${index + 1}`,
     _type: "impactStat",
-    ...stat,
     asOfDate: "2025-12-31",
     sourceNote: REPORT_SOURCE,
+    ...stat,
     featured: true,
     order: index + 1,
   })),

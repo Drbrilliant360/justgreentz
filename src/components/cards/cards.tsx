@@ -175,7 +175,9 @@ export function PartnerLogo({
   children: ReactNode;
 }) {
   const classes =
-    "ease-brand inline-flex h-12 min-w-11 items-center grayscale transition duration-250 hover:grayscale-0 focus-visible:grayscale-0";
+    // The filter sits on the image, not the wrapper, so the image can still blend its
+    // white background into the page.
+    "inline-flex h-12 min-w-11 items-center [&_img]:grayscale [&_img]:transition [&_img]:duration-250 [&_img]:ease-brand hover:[&_img]:grayscale-0 focus-visible:[&_img]:grayscale-0";
   return href ? (
     <a
       href={href}
