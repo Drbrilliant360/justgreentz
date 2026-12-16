@@ -57,7 +57,7 @@ export function StatCounter({
 
   return (
     <div ref={ref}>
-      <p className="type-display text-lime-300">
+      <p className="type-display text-lime-300 tabular-nums">
         <span aria-hidden>
           {prefix}
           {format(shown)}

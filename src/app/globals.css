@@ -128,6 +128,24 @@
     background: var(--color-lime-300);
     color: var(--color-forest-900);
   }
+  /* Headlines break into even lines; paragraphs avoid a lone last word. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Any display utility would otherwise override the hidden attribute. */
+  [hidden] {
+    display: none !important;
+  }
+  /* Every link answers a press, on touch screens too, where hover never shows. */
+  a:active {
+    opacity: 0.7;
+  }
 }
 
 /*
@@ -157,23 +175,42 @@
       translate 250ms var(--ease-brand),
       box-shadow 250ms var(--ease-brand);
   }
-  .card-lift:hover,
+  .card-media > * {
+    transition: scale 500ms var(--ease-brand);
+  }
   .card-lift:focus-within {
     translate: 0 -4px;
     box-shadow: var(--shadow-card-raised);
   }
-  .card-media > * {
-    transition: scale 500ms var(--ease-brand);
-  }
-  .card-lift:hover .card-media > *,
   .card-lift:focus-within .card-media > * {
     scale: 1.05;
   }
-  .card-title {
-    transition: translate 250ms var(--ease-brand);
+  /* A pressed card settles back down, so a tap is felt before the page changes. */
+  .card-lift:active {
+    translate: 0 0;
+    box-shadow: var(--shadow-card);
   }
-  .card-lift:hover .card-title {
-    translate: 2px 0;
+  /* Hover only where a pointer can hover: on touch it would stick after a tap. */
+  @media (hover: hover) and (pointer: fine) {
+    .card-lift:hover {
+      translate: 0 -4px;
+      box-shadow: var(--shadow-card-raised);
+    }
+    .card-lift:hover .card-media > * {
+      scale: 1.05;
+    }
+  }
+  /* The tick on a sent form draws itself once (the tick is under 10 units long). */
+  .success-check path {
+    stroke-dasharray: 10;
+    stroke-dashoffset: 10;
+    animation: draw-check 400ms var(--ease-brand) 150ms forwards;
+  }
+}
+
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 

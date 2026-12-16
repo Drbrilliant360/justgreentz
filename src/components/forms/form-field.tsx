@@ -93,7 +93,14 @@ export function FormStatus({
       )}
     >
       <p className="flex items-center gap-2 type-h4">
-        <Icon aria-hidden strokeWidth={1.75} className="size-6 shrink-0" />
+        <Icon
+          aria-hidden
+          strokeWidth={1.75}
+          className={cn(
+            "size-6 shrink-0",
+            variant === "success" && "success-check",
+          )}
+        />
         {title}
       </p>
       {children && <div className="mt-2 text-ink-900">{children}</div>}

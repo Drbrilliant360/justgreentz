@@ -49,7 +49,11 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between gap-4 px-5 md:px-8">
-        <Link href="/" aria-label={t("homeLink")} className="rounded-sm">
+        <Link
+          href="/"
+          aria-label={t("homeLink")}
+          className="inline-flex min-h-11 items-center rounded-sm"
+        >
           <Logo onDark={onDark} />
         </Link>
 

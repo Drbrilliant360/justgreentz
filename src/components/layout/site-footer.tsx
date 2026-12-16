@@ -8,7 +8,7 @@ import { Container } from "./container";
 import { Logo } from "./logo";
 
 const linkClasses =
-  "inline-flex min-h-11 items-center text-sand-50 underline-offset-4 hover:text-lime-300 hover:underline";
+  "inline-flex min-h-11 min-w-11 items-center text-sand-50 underline-offset-4 hover:text-lime-300 hover:underline";
 
 type FooterSettings = {
   email?: string | null;
