@@ -38,7 +38,7 @@ test("home shows programs, Blue Community, stories, get-involved and only real s
   await expect(page.getByText("Awards won in 2025")).toBeVisible();
   await expect(page.getByText("Cleanups held")).toHaveCount(0);
   await expect(
-    page.getByRole("img", { name: "Mojafam", exact: true }),
+    page.getByRole("img", { name: "The Climate Hub", exact: true }),
   ).toBeVisible();
 });
 

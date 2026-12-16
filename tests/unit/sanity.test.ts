@@ -62,7 +62,7 @@ describe("seed data", () => {
     expect(ofType("partner").map((partner) => partner.name)).toContain(
       "Blue Community",
     );
-    expect(ofType("partner")).toHaveLength(8);
+    expect(ofType("partner")).toHaveLength(11);
     const members = ofType("teamMember");
     expect(members[0]?.name).toBe("Maria Mukami");
     expect(members.filter((m) => m.group === "ambassadors")).toHaveLength(7);
