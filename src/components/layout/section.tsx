@@ -1,5 +1,4 @@
 import type { ComponentProps, ReactNode } from "react";
-import { Reveal } from "@/components/media/reveal";
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
 
@@ -76,7 +75,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <Reveal
+    <div
       className={cn(
         "mb-10 max-w-[68ch] md:mb-14",
         align === "center" && "mx-auto text-center",
@@ -100,6 +99,6 @@ export function SectionHeading({
       {lede && (
         <p className={cn("mt-4 type-body-lg", ledeClasses[tone])}>{lede}</p>
       )}
-    </Reveal>
+    </div>
   );
 }

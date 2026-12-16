@@ -23,7 +23,10 @@ export function Countdown({ start }: { start: string }) {
   if (remaining <= 0) return null;
   const totalHours = Math.floor(remaining / 3_600_000);
   return (
-    <p aria-live="off" className="type-small font-bold text-forest-900">
+    <p
+      aria-live="off"
+      className="type-small font-bold text-forest-900 tabular-nums"
+    >
       {t("startsIn")} {t("days", { count: Math.floor(totalHours / 24) })} ·{" "}
       {t("hours", { count: totalHours % 24 })}
     </p>

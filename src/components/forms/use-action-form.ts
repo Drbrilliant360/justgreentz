@@ -59,6 +59,9 @@ export function useActionForm<Input extends FieldValues, Output>({
     resolver: zodResolver(schema),
     defaultValues: defaultValues as never,
     shouldFocusError: false,
+    // Check a field when the visitor leaves it, then as they correct it, so a
+    // mistake is caught beside the field and its message clears while they type.
+    mode: "onTouched",
   });
   // True once React has attached to the form; lets tests (and CSS) know it is interactive.
   const hydrated = useSyncExternalStore(
@@ -77,6 +80,15 @@ export function useActionForm<Input extends FieldValues, Output>({
     // A repeat sign-up is not a new conversion.
     if (state.ok && state.notice !== "duplicate") trackEvent(successEvent);
   }, [state, successEvent]);
+
+  // Ask before a half-filled form is lost to a closed tab or a reload.
+  const unsent = form.formState.isDirty && !state?.ok;
+  useEffect(() => {
+    if (!unsent) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsent]);
 
   const translate = (code: string) => {
     const [key = "invalid", count] = code.split(":");

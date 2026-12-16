@@ -30,7 +30,7 @@ export function Breadcrumbs({
               <Link
                 href={item.href}
                 className={cn(
-                  "inline-flex min-h-11 items-center font-bold underline underline-offset-4",
+                  "inline-flex min-h-11 min-w-11 items-center font-bold underline underline-offset-4",
                   onDark
                     ? "text-lime-300 hover:text-sand-50"
                     : "text-leaf-700 hover:text-forest-900",

@@ -34,7 +34,7 @@ export function ProgramCard({
       <LeafFrame className="card-media">{image}</LeafFrame>
       <div className="flex flex-1 flex-col p-6">
         <Icon aria-hidden strokeWidth={1.75} className="size-6 text-leaf-700" />
-        <h3 className="card-title mt-3 type-h3">
+        <h3 className="mt-3 type-h3">
           <Link href={href} className={cardLink}>
             {title}
           </Link>
@@ -77,7 +77,7 @@ export function StoryCard({
       <div className="card-media overflow-hidden">{image}</div>
       <div className="flex flex-1 flex-col p-6">
         <Badge className="self-start">{category}</Badge>
-        <h3 className="card-title mt-3 type-h3">
+        <h3 className="mt-3 type-h3">
           <Link href={href} className={cardLink}>
             {title}
           </Link>
@@ -125,7 +125,7 @@ export function EventCard({
       </time>
       <div className="min-w-0">
         <Badge variant="water">{type}</Badge>
-        <h3 className="card-title mt-2 type-h4">
+        <h3 className="mt-2 type-h4">
           <Link href={href} className={cardLink}>
             {title}
           </Link>
@@ -216,7 +216,7 @@ export function ActionCard({
         className="size-8 shrink-0 text-leaf-700"
       />
       <div className="flex flex-1 flex-col">
-        <h3 className="card-title type-h3 md:mt-4">
+        <h3 className="type-h3 md:mt-4">
           <Link href={href} className={cardLink}>
             {title}
           </Link>
